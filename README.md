@@ -20,6 +20,17 @@ it is derived from this tree at build time rather than typed in, so it cannot
 quietly disagree with the repository it describes. Its generator lives in a
 separate repository; this one holds the record, not the presentation of it.
 
+## External adoption and citations
+
+MIT-licensed Lean modules and registered results from this repository have been reused or cited downstream:
+
+- **Google DeepMind `formal-conjectures` ([PR #8466](https://github.com/google-deepmind/formal-conjectures/pull/8466)):** marks `riemannZeta.simple_prop_lt` as `research solved`, linking `@[formal_proof]` directly to [`PALOMAR-2026-08-25-000005`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-25-000005) (the unconditional three- and four-point extensions built on Anthropic's `zeta-23-lean`).
+- **Wolfram MathWorld ([Riemann Zeta Function Zeros](https://mathworld.wolfram.com/RiemannZetaFunctionZeros.html)):** cites `Lince (2026)` and displays the four-point estimate (`0.6728470197...`) as Equation (5).
+- **Height-100 zero certificate (`RHHeight100`, 29 zeros):** vendored into Harald Helfgott's [`Garald1/RSBounds`](https://github.com/Garald1/RSBounds), merged by Terence Tao into [`teorth/IEANTN`](https://github.com/teorth/IEANTN/tree/main/Solutions/RosserSchoenfeld.v2/upstream/rh100) ([PR #213](https://github.com/teorth/IEANTN/pull/213), [PR #249](https://github.com/teorth/IEANTN/pull/249)), and reused downstream via `RSBounds` in [`calr3/ternary-goldbach`](https://github.com/calr3/ternary-goldbach) and [`senamakel/schoenfeld-rh`](https://github.com/senamakel/schoenfeld-rh).
+- **`mccorvie/riemann-masullo` ([PR #6153](https://github.com/mccorvie/riemann-masullo/pull/6153), [PR #6225](https://github.com/mccorvie/riemann-masullo/pull/6225)):** uses vendored `zeta-lab` zero certificates (`RiemannMasullo/External/ZetaLab/`) to refute a printed bound.
+- **Dirichlet L-functions ([`ToukoUrsin/simple-zeros`](https://github.com/ToukoUrsin/simple-zeros)):** credits Zeta Lab's four-point bridge (via `josusanmartin/riemann`) for extending the strict simple-zero bound to primitive Dirichlet characters.
+- **Literature and datasets:** hunt #124 (PR #279) is cited in P. W. Murphy (Zenodo `23932214`, Nov 2026), and `PALOMAR-2026-08-21-000004` is indexed in ETH Zurich SRI's [`eth-sri/lean-lean`](https://huggingface.co/datasets/eth-sri/lean-lean) dataset.
+
 ## Current results (October 2026)
 
 **RH to height 100, kernel-checked** ([docs/45](docs/45-rh-to-height-fifty.md),
@@ -202,7 +213,7 @@ for `c*`.
 of Davenport–Heilbronn (`lean/palomar-dh/`). The registry classifies it *source-based*:
 it formalizes an existing theorem rather than establishing a new one.
 
-None of this is peer review. No person read any of them.
+Palomar registration is mechanical kernel verification, not journal peer review.
 
 Check any of them yourself:
 
