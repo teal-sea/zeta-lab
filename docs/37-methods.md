@@ -6052,8 +6052,22 @@ primes refute one cheaply.
 Explicit short-interval prime counts from a smoothed explicit formula, with the sums over
 zeros bounded in closed form and the zeros split at a verified Riemann-hypothesis height.
 
+- control: Keep the signs when pricing prime pairs near a product (`grh_dispersion_ceiling`)
 - lemma: Height-split B-spline explicit formula with closed-form zero sums
   (`qrh_prime_powers`)
+
+### Keep the signs when pricing prime pairs near a product
+
+control | [fixed prime-phase study](../hunts/grh_dispersion_ceiling/fixed_phase/README.md) | grade: written derivation and finite arithmetic checks; signed error open
+
+An unsmoothed prime-pair singular-series sum cannot have a constant remainder
+up to a vanishing error after subtracting its smooth main terms: it jumps at
+odd integers. Smooth before extracting the logarithm. To shorten the range of
+prime products, remove an entire upper square of the two log-prime variables.
+Its ordinary square is bounded above in real part by a Hermitian norm that
+remains in the short range. Subtract the square's reference from the residual
+budget as well. A triangular truncation need not be a square, and computing
+the reference alone says nothing about cancellation in the signed error.
 
 ### Height-split B-spline explicit formula with closed-form zero sums
 

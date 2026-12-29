@@ -1,0 +1,3 @@
+Reference, removed square, residual budget, odd jumps, Euler factors: PASS
+Divisor cancellation, including nonsquarefree inputs: PASS
+Poisson orientation passes, reversed phase fails

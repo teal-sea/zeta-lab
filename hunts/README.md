@@ -75,6 +75,15 @@ control roles, and the checks are the ones the tree already owns:
 
 ## Case log
 
+### Hunt #159: what the phase of a prime sum adds (`grh_dispersion_ceiling/`, 2026-12-29)
+
+[Results and replay](grh_dispersion_ceiling/RESULTS.md). The short linear
+prime averages alone force only 1/400 for the mean squared imaginary part
+at the fixed cutoff. Four windows of cached ordinates give values near 0.16,
+but two finite-height discrepancies nearly cancel. The 0.14 target is open.
+The signed prime-product estimate and the longer detector moments are separate
+requirements. No improvement for actual zeta zeros is claimed.
+
 ### Hunt #158: is the covering margin's decay the same across two families? (`decay_law/`, 2026-10-30)
 
 **Status: measured, kill fired, no claim promoted.** The covering margin is
