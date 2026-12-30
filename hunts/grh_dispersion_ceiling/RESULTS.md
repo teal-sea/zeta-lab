@@ -31,6 +31,10 @@ The proposed unsmoothed constant term fails at every odd jump. The calculation i
 
 [Run log and replay commands](RUNS.md) · [Scope and stop conditions](MISSION.md)
 
+## Separate multiplicity notes
+
+[Four controls](multiplicity_controls/README.md) separate repeated zeros from three related questions about phases, matrix spectra and prime shifts. The two-width calculation assumes RH and reduces the contribution of well-separated pairs. Its energy bound remains open, as does the separate signed discrepancy estimate above.
+
 ## The doors
 
 **Active constraints.** The first obstruction is the amount of phase information the linear averages contain. Their sharp abstract lower bound is $1/400$, so optimizing those same averages cannot reach $7/50$. The next constraint is cancellation in the signed difference between the prime weights near a product and the comparison series. Even solving that problem would leave the three long detector moments. The arithmetic transition estimate removes only one part of one moment.
