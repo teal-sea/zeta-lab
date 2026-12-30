@@ -1,0 +1,5 @@
+T 14.0 a 0.1 R 4 bounds 13.6 28.4
+normalized squared integral, trapezoids 500 and 1000: 3.00000290497 3.00000301237
+with tail allowance, numerical only: 3.00065715068
+reference label count from mpmath: 3
+PASS: small-height sanity test only; no rigorous quadrature enclosure

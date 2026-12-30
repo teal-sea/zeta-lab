@@ -31,6 +31,10 @@ The proposed unsmoothed constant term fails at every odd jump. The calculation i
 
 [Run log and replay commands](RUNS.md) · [Scope and stop conditions](MISSION.md)
 
+## Separate multiplicity notes
+
+[Four controls](multiplicity_controls/README.md) are recorded next to this phase calculation. They are four different finite or conditional calculations. They are not one detector, and the trigonometric pair ambiguity is not a statement about zeta. None of them supplies the missing energy bound on the signed discrepancy.
+
 ## The doors
 
 **Active constraints.** The first obstruction is the amount of phase information the linear averages contain. Their sharp abstract lower bound is $1/400$, so optimizing those same averages cannot reach $7/50$. The next constraint is cancellation in the signed difference between the prime weights near a product and the comparison series. Even solving that problem would leave the three long detector moments. The arithmetic transition estimate removes only one part of one moment.
