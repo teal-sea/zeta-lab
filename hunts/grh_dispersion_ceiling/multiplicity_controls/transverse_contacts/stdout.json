@@ -1,0 +1,56 @@
+{
+  "bad_A": "201/100",
+  "bad_abs_B": "1/20",
+  "bad_label_mass": "1/4",
+  "changed_abs_B": "1/40",
+  "changed_case": "not excluded by transverse first-moment budget",
+  "changed_required_mean_C": {
+    "decimal": 0.015625,
+    "exact": "1/64"
+  },
+  "covariance_AB": "0",
+  "evidence": "exact finite moment checks; ordinary analytic proof in README; no zeta simulation",
+  "expected_lesion_rejections": 2,
+  "good_A_mean": {
+    "decimal": 2.841111111111111,
+    "exact": "2557/900"
+  },
+  "good_A_variance": {
+    "decimal": 0.025832098765432097,
+    "exact": "5231/202500"
+  },
+  "good_B_variance": {
+    "decimal": 0.0009444444444444445,
+    "exact": "17/18000"
+  },
+  "mean_A": {
+    "decimal": 2.6333333333333333,
+    "exact": "79/30"
+  },
+  "mean_C": {
+    "decimal": 0.032266666666666666,
+    "exact": "121/3750"
+  },
+  "psi": "2/5",
+  "required_mean_C": {
+    "decimal": 0.0625,
+    "exact": "1/16"
+  },
+  "script_sha256": "f8ec8e5bab3d870b80203f173457ff8b7da0dd3298af8f857d896d67ada8eee1",
+  "self_only_required_mean_C": {
+    "decimal": 0.00100649779444542,
+    "exact": "1384927/1375986125"
+  },
+  "transverse_population_ceiling": {
+    "decimal": 0.12906666666666666,
+    "exact": "242/1875"
+  },
+  "variance_A": {
+    "decimal": 0.14888888888888888,
+    "exact": "67/450"
+  },
+  "variance_B": {
+    "decimal": 0.0013333333333333333,
+    "exact": "1/750"
+  }
+}

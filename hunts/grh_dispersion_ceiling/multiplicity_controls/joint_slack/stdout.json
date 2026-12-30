@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "e8be39aea5de9a9fd7bb31efd5e5904a3e041b1786d94d5568b4af63b2cb34e4",
+  "arithmetic_density_bound_improved": false,
+  "box_lower_decimal": 4.275823945932007e-06,
+  "box_lower_exact": "427582394593200734146788430973383547219448650500169/100000000000000000000000000000000000000000000000000000000",
+  "center_complement_decimal": 7.154918014200429e-06,
+  "center_complement_polynomial": "715491801420042944664707595515566394180935057368353/100000000000000000000000000000000000000000000000000000000",
+  "center_parts_decimal": [
+    2.878535144939345e-06,
+    4.276382869261084e-06,
+    0.0,
+    0.0
+  ],
+  "changed_radius_rejected": true,
+  "complex_box_radius": "1/1000000",
+  "evidence": "exact rational polynomial, identity checks and local lower certificate",
+  "full_gram_feasibility_proved": false,
+  "global_lower_bound_proved": false,
+  "member_sha256": "443704d4e4f5f315335749419730a5d726bf8a3eecce23b3f63cd22a0a20f164",
+  "nonreal_point_pass": true,
+  "reshuffle_identities": 2080,
+  "safe_box_lower": "1/250000"
+}

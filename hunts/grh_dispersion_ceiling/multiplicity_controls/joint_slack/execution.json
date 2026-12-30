@@ -1,0 +1,16 @@
+{
+  "checker_exit": 0,
+  "expected_success_runs": 3,
+  "expected_changed_control_rejections": 3,
+  "unexpected_failures": 0,
+  "resource_cap_first_run_MiB": 640,
+  "one_core_first_run": true,
+  "exact_reshuffle_assertions_per_run": 2080,
+  "upstream_code_executed": false,
+  "scout_only": {
+    "starts": 8,
+    "global_certificate_found": false
+  },
+  "missing_optional_solver": "cvxpy not installed; no installation attempted",
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json."
+}

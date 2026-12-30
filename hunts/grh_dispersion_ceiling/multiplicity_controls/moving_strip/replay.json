@@ -1,0 +1,152 @@
+{
+  "changed_controls_rejected": [
+    "exclude_height_one_loses_ties",
+    "count_points_instead_of_order",
+    "one_fixed_strip_detects_every_M",
+    "eta_fourth_strip_is_sufficient",
+    "wrong_quadratic_coefficient_1_over_16",
+    "pairs_bounded_linearly_by_edges",
+    "bounded_first_contact_moment_implies_UI"
+  ],
+  "elapsed_seconds": 0.058356,
+  "exact_and_numeric_assertions": 1592,
+  "limits": {
+    "address_space_bytes": 587202560,
+    "affinity": [
+      0
+    ],
+    "cpu_seconds": 45
+  },
+  "linear_strip_excesses": [
+    0.0014335553721823888,
+    1.3278582573661376e-05,
+    1.3110456769212235e-07,
+    1.3092871838602282e-09
+  ],
+  "max_rss_kib": 12320,
+  "multisite_diagnostics": [
+    {
+      "H_residual": 0.0,
+      "gap": [
+        -0.01,
+        0.01
+      ],
+      "h": 4.99987500624961e-05,
+      "h_over_d2": 0.12499687515624024,
+      "sampled_Rouche_ratio_max": 0.12659724968590583,
+      "x": 5.537863025514291e-19
+    },
+    {
+      "H_residual": 8.842942072241635e-14,
+      "gap": [
+        0,
+        0.003
+      ],
+      "h": 1.964984604271902e-06,
+      "h_over_d2": 0.218331622696878,
+      "sampled_Rouche_ratio_max": 0.12570187367006738,
+      "x": 0.0014705419604113953
+    },
+    {
+      "H_residual": 1.8906416838689214e-15,
+      "gap": [
+        0.003,
+        0.04
+      ],
+      "h": 0.00019182875873060664,
+      "h_over_d2": 0.14012327153440954,
+      "sampled_Rouche_ratio_max": 0.1929240540453894,
+      "x": 0.027168139803516643
+    },
+    {
+      "H_residual": 3.877677421897348e-14,
+      "gap": [
+        0,
+        0.01
+      ],
+      "h": 1.651227194072127e-05,
+      "h_over_d2": 0.1651227194072127,
+      "sampled_Rouche_ratio_max": 0.14783473486428647,
+      "x": 0.003280143394866655
+    },
+    {
+      "H_residual": 1.0559220165646093e-11,
+      "gap": [
+        0.01,
+        0.0105
+      ],
+      "h": 6.939669708270437e-08,
+      "h_over_d2": 0.27758678833081696,
+      "sampled_Rouche_ratio_max": 0.12506800335814117,
+      "x": 0.010252422282538493
+    },
+    {
+      "H_residual": 3.270530292184102e-14,
+      "gap": [
+        0.0105,
+        0.06
+      ],
+      "h": 0.000287112650360509,
+      "h_over_d2": 0.11717688005734478,
+      "sampled_Rouche_ratio_max": 0.26055419385476025,
+      "x": 0.0468528938933025
+    },
+    {
+      "H_residual": 2.994919533357664e-14,
+      "gap": [
+        0,
+        0.02
+      ],
+      "h": 6.422645089285996e-05,
+      "h_over_d2": 0.16056612723214989,
+      "sampled_Rouche_ratio_max": 0.13351081025817182,
+      "x": 0.009585978315384571
+    },
+    {
+      "H_residual": 4.586279654865977e-14,
+      "gap": [
+        0.02,
+        0.07
+      ],
+      "h": 0.00027729484699496964,
+      "h_over_d2": 0.11091793879798784,
+      "sampled_Rouche_ratio_max": 0.2914083068659164,
+      "x": 0.058407616513880545
+    }
+  ],
+  "python": "3.13.5",
+  "rare_cluster_controls": [
+    {
+      "boundary_order_fraction": 0.09,
+      "contact_square_average": 8.1,
+      "m": 10,
+      "tie_excess": 0.9
+    },
+    {
+      "boundary_order_fraction": 0.0099,
+      "contact_square_average": 98.01,
+      "m": 100,
+      "tie_excess": 0.99
+    },
+    {
+      "boundary_order_fraction": 0.000999,
+      "contact_square_average": 998.001,
+      "m": 1000,
+      "tie_excess": 0.999
+    },
+    {
+      "boundary_order_fraction": 9.999e-05,
+      "contact_square_average": 9998.0001,
+      "m": 10000,
+      "tie_excess": 0.9999
+    }
+  ],
+  "scope": "finite exact identities and floating diagnostics; no high-height zeta data",
+  "status": "PASS",
+  "two_site_monotonicity_coefficients": [
+    "-10160",
+    "-2552",
+    "-161",
+    "-2"
+  ]
+}

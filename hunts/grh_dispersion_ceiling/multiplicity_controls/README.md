@@ -29,3 +29,7 @@ python3 -IB even_cell/check_even_cell.py
 ## What remains unresolved
 
 The energy bound that would turn the two-width localization into a density statement. A uniform constraint on simple counts in growing height windows. Any passage from the finite matrix spectrum, or from one prime-pair cell, to zeros of zeta.
+
+## Contact-price result (30 December 2026)
+
+The [reader overview](CONTACT_OVERVIEW.md) gives the conditional ordered-contact and prime-energy ceiling 0.288128519585, its hypotheses, exact every-refit scalar separation, executable checks and limits. It is not a new proportion of simple zeros or an upstream proof.

@@ -35,6 +35,10 @@ The proposed unsmoothed constant term fails at every odd jump. The calculation i
 
 [Four controls](multiplicity_controls/README.md) separate repeated zeros from three related questions about phases, matrix spectra and prime shifts. The two-width calculation assumes RH and reduces the contribution of well-separated pairs. Its energy bound remains open, as does the separate signed discrepancy estimate above.
 
+## Contact-price result (30 December 2026)
+
+The [reader overview](multiplicity_controls/CONTACT_OVERVIEW.md) gives the conditional ordered-contact and prime-energy ceiling 0.288128519585, its hypotheses, exact every-refit scalar separation, executable checks and limits. It is not a new proportion of simple zeros or an upstream proof.
+
 ## The doors
 
 **Active constraints.** The first obstruction is the amount of phase information the linear averages contain. Their sharp abstract lower bound is $1/400$, so optimizing those same averages cannot reach $7/50$. The next constraint is cancellation in the signed difference between the prime weights near a product and the comparison series. Even solving that problem would leave the three long detector moments. The arithmetic transition estimate removes only one part of one moment.
@@ -42,3 +46,5 @@ The proposed unsmoothed constant term fails at every odd jump. The calculation i
 **Frozen choices.** The prime cutoff is $9/10$ and the detector taper is $6(1-u^2)$. The weight $19/20$ in the Cauchy inequality gives an explicit sufficient bound, not an optimum. The cutoff $43/50$ for discarding the square of the largest primes reduces the largest product exponent from $9/5$ to $44/25$. Its cost is a tighter discrepancy allowance of $2131/375000$ on the retained region. Keeping the full square is also possible. The shift truncation exponent $1/100$ is a technical choice for the transform error.
 
 **Information class.** Changing the cutoff and taper rearranges the existing data. Controlling the signed difference needs new information about primes near products of two primes. The first useful test is to retain both signs of each shift and compare their sum with the smooth reference by product size. A bound on absolute values separately cannot supply that cancellation. A finite comparison can reject a proposed error estimate at a stated height, but cannot establish it in the limit.
+
+For the contact-price supplement, the [separate doors inventory](multiplicity_controls/CONTACT_OVERVIEW.md#the-doors) identifies the binding square/center-price intersection, its combining weights, frozen kernels and radii, and the extra arithmetic information still needed for a zero-density conclusion.

@@ -1,0 +1,154 @@
+{
+  "evidence": "Fresh public replay, exact finite arithmetic and interval checks, not independent analytic review.",
+  "one_core": true,
+  "address_space_MiB": 630,
+  "cpu_seconds_limit_per_process": 45,
+  "timeout_seconds_per_process": 60,
+  "runs": [
+    {
+      "script": "contact_environment/check_environment.py",
+      "exit": 0,
+      "seconds": 0.454345,
+      "stdout_sha256": "0adfac793c45a7c50f38bc4c6ba805f594dd7f7c77c9131713d4f87317bf1bf1",
+      "stderr": ""
+    },
+    {
+      "script": "contact_price/check_price.py",
+      "exit": 0,
+      "seconds": 3.079102,
+      "stdout_sha256": "7775aad6a41f01af2059298b52ca87b87e1504017c65a8f6b4ce1b9b3e3da528",
+      "stderr": ""
+    },
+    {
+      "script": "contact_price/check_scalar_comparison.py",
+      "exit": 0,
+      "seconds": 0.057479,
+      "stdout_sha256": "08e0268c7604a1e2bd8fde30b6611d6f41b0899f1f01356a87ea0a8ffadcb124",
+      "stderr": ""
+    },
+    {
+      "script": "mean_scale_transfer/check_mean_scale.py",
+      "exit": 0,
+      "seconds": 0.686316,
+      "stdout_sha256": "94561c7c7862c3a4bbd7d5e1e1920a4957acd81170448fc72d922224bd62a2eb",
+      "stderr": ""
+    },
+    {
+      "script": "mixed_neighbors/check_mixed.py",
+      "exit": 0,
+      "seconds": 0.562097,
+      "stdout_sha256": "44d588c856f2c44fe8071ddc163f7ccba544ac9ddfa045981b4e3b5c5f761890",
+      "stderr": ""
+    },
+    {
+      "script": "joint_merger_cost/check_joint.py",
+      "exit": 0,
+      "seconds": 0.901095,
+      "stdout_sha256": "6ebf800bc521fd33b08fd1cb77d17119d758e7d746d09dbb0778d80e731e4318",
+      "stderr": ""
+    },
+    {
+      "script": "joint_slack/check_slack.py",
+      "exit": 0,
+      "seconds": 0.268441,
+      "stdout_sha256": "aba534e29ff5a3ced6c7d4dea6e99985d730641af033185f170ed381ce9182c7",
+      "stderr": ""
+    },
+    {
+      "script": "contact_environment/check_environment.py",
+      "exit": 0,
+      "seconds": 0.497243,
+      "stdout_sha256": "0adfac793c45a7c50f38bc4c6ba805f594dd7f7c77c9131713d4f87317bf1bf1",
+      "stderr": ""
+    },
+    {
+      "script": "contact_price/check_price.py",
+      "exit": 0,
+      "seconds": 3.150722,
+      "stdout_sha256": "7775aad6a41f01af2059298b52ca87b87e1504017c65a8f6b4ce1b9b3e3da528",
+      "stderr": ""
+    },
+    {
+      "script": "contact_price/check_scalar_comparison.py",
+      "exit": 0,
+      "seconds": 0.047,
+      "stdout_sha256": "08e0268c7604a1e2bd8fde30b6611d6f41b0899f1f01356a87ea0a8ffadcb124",
+      "stderr": ""
+    },
+    {
+      "script": "joint_merger_cost/check_joint.py",
+      "exit": 2,
+      "seconds": 0.077923,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: XU_SOURCE is required"
+    },
+    {
+      "script": "joint_merger_cost/check_joint.py",
+      "exit": 2,
+      "seconds": 0.083789,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: XU_SOURCE must name a .tgz archive"
+    },
+    {
+      "script": "joint_merger_cost/check_joint.py",
+      "exit": 2,
+      "seconds": 0.080877,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: archive SHA256 mismatch"
+    },
+    {
+      "script": "joint_slack/check_slack.py",
+      "exit": 1,
+      "seconds": 0.073839,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: XU_SOURCE is required"
+    },
+    {
+      "script": "joint_slack/check_slack.py",
+      "exit": 1,
+      "seconds": 0.060505,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: XU_SOURCE must name a .tgz archive"
+    },
+    {
+      "script": "joint_slack/check_slack.py",
+      "exit": 1,
+      "seconds": 0.097479,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: archive SHA256 mismatch"
+    },
+    {
+      "script": "joint_slack/check_slack.py",
+      "exit": 0,
+      "seconds": 0.243327,
+      "stdout_sha256": "aba534e29ff5a3ced6c7d4dea6e99985d730641af033185f170ed381ce9182c7",
+      "stderr": ""
+    },
+    {
+      "script": "joint_slack/check_slack.py",
+      "exit": 1,
+      "seconds": 0.069075,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Expected refusal: archive SHA256 mismatch"
+    }
+  ],
+  "success_runs": 11,
+  "expected_refusals": 7,
+  "unexpected_failures": 0,
+  "scientific_output_values_preserved": true,
+  "primary_replay_byte_equal": true,
+  "upstream_code_executed": false,
+  "original_vs_public": "ORIGINAL_SHA256.json identifies pre-conversion bytes; PUBLIC_SHA256SUMS identifies these public bytes.",
+  "source_anchor_check": "ordered_contacts/check_contacts.py reproduced the original exact scalar anchors; the comparison asserts the same delta, t0 and lambda. Original stdout has a leading JSON object and trailing run-status text.",
+  "source_anchor_stdout_sha256": "ee3a9d33a12cf5d2e6f0390af40a3ea9bbdec5098025cacc2084e10cb5e019d3",
+  "public_inputs_sha256": {
+    "contact_environment/check_environment.py": "e788f8c6517cdc3d30a142499dc9fdbe861dac29c008cdaa6cf7ce127735fae3",
+    "contact_price/check_price.py": "7fa95773683a59b6cc63b30dc84ee40a0947dfb2bd145d6d1f9bbdbb0c067a7d",
+    "contact_price/check_scalar_comparison.py": "519217c9c9310bc6f38693211e1cdad5ce45f4d7e10ac57581e2580c17bcd797",
+    "joint_merger_cost/check_joint.py": "8351f571bb9891982744e5cb55712c167487f549402481431b32c7335a0a2ef9",
+    "joint_slack/check_slack.py": "4b672649c10a51a20fa922c99772f961276077b7752a57b70b7ee7571a9794b2",
+    "mean_scale_transfer/check_mean_scale.py": "34cf1ea36cdf8260727df51f1f9be4c0665512873b55940881b4fe2dcc9acd03",
+    "mixed_neighbors/check_mixed.py": "077130c580f993d7945bcf4a0f8389b74a695790f424c0c7911269d2ea71347f",
+    "ordered_contacts/check_contacts.py": "f419babbd6e0a9d106374cad6e1967a6f40530fa99f31360c9c383194451bae8"
+  }
+}

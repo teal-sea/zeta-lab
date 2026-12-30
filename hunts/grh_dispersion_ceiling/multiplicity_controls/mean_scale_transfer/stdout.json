@@ -1,0 +1,101 @@
+{
+  "evidence": "finite diagnostics only",
+  "status": "PASS",
+  "tests": {
+    "adverse_controls_rejected": [
+      "no geometric factors: occupancy 100 exceeds 2",
+      "naive size-4 split of size-5 chain loses one bad label",
+      "lambda=1/2 fails the triple merger price",
+      "polynomial height loss does not follow from a->0"
+    ],
+    "balanced_groups": {
+      "cases": 12000,
+      "largest_tested_block": 2000,
+      "mask_retained": true,
+      "pointwise_cost_loss_max": "1996/5997"
+    },
+    "blaschke": {
+      "crowding_max": "2",
+      "derivative": "16/63",
+      "other_factor": "12/31 < 1/2",
+      "partner": "8a/31",
+      "tail_ratio_at_most": "3/8"
+    },
+    "constants": {
+      "C_upper": "0.1436296658",
+      "P_upper": "0.2872593316",
+      "lambda": "88394823289/50000000000",
+      "lambda_decimal": "1.76789646578",
+      "sizes_tested": 9999
+    },
+    "exact_blaschke_products": [
+      {
+        "a": "1/2",
+        "energy_over_a_squared": "0.007937492126480221718316956412194507432603",
+        "labels": 2
+      },
+      {
+        "a": "1/2",
+        "energy_over_a_squared": "0.00003516024937262132187405884138810641407756",
+        "labels": 3
+      },
+      {
+        "a": "1/2",
+        "energy_over_a_squared": "4.649701134561662463170512190665898244421E-18",
+        "labels": 8
+      },
+      {
+        "a": "1/2",
+        "energy_over_a_squared": "2.708330088639033935205566642861625209409E-60",
+        "labels": 24
+      },
+      {
+        "a": "1/10",
+        "energy_over_a_squared": "0.007817387393954398484668928086307851099871",
+        "labels": 2
+      },
+      {
+        "a": "1/10",
+        "energy_over_a_squared": "0.000001374579933924858371908049607287470711156",
+        "labels": 3
+      },
+      {
+        "a": "1/10",
+        "energy_over_a_squared": "1.789494815883205932099427723661041695111E-26",
+        "labels": 8
+      },
+      {
+        "a": "1/10",
+        "energy_over_a_squared": "3.906214102210105818386594873552976225345E-91",
+        "labels": 24
+      }
+    ],
+    "near_pair_polynomial": [
+      {
+        "a": "1/2",
+        "derivative_at_zero": "-1/2",
+        "derivative_squared_over_a_squared": "1"
+      },
+      {
+        "a": "1/10",
+        "derivative_at_zero": "-1/10",
+        "derivative_squared_over_a_squared": "1"
+      },
+      {
+        "a": "1/100",
+        "derivative_at_zero": "-1/100",
+        "derivative_squared_over_a_squared": "1"
+      },
+      {
+        "a": "1/10000",
+        "derivative_at_zero": "-1/10000",
+        "derivative_squared_over_a_squared": "1"
+      }
+    ],
+    "source_sha256": {
+      "xu-2611.34546v3.tgz": "e8be39aea5de9a9fd7bb31efd5e5904a3e041b1786d94d5568b4af63b2cb34e4",
+      "xu-2611.34546v3.txt": "3b11b8e0d06d713bc9d977bbdaace7ce08e8eaa46c7db52466db84ee5fc95c3a",
+      "young-1002.4403v1.txt": "adb02fdee5b4126991fe2d80ebb351f5acca3133fc9c8c3a5046643ec1ba7ca3"
+    }
+  }
+}

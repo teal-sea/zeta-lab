@@ -1,0 +1,22 @@
+{
+  "runs": [
+    0,
+    0
+  ],
+  "equal": true,
+  "stderr": [
+    "",
+    ""
+  ],
+  "seconds": 1.0396383149927715,
+  "max_child_rss_KiB": 12200,
+  "cpu": [
+    0
+  ],
+  "address_cap_MiB": 600,
+  "development_failed_runs": 1,
+  "final_success_runs": 2,
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json.",
+  "original_source_sha256": "6b40a296d883e610034c3b9b985a9d636ceda88cff6c63055bc4ac6c37220048",
+  "original_stdout_sha256": "dd8cb808f3a2855d8ba70d7f447fd78e5b938b1b2cb8dc164bc2b57ea559eacd"
+}

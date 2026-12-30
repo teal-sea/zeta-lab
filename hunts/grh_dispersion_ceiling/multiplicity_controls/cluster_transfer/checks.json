@@ -1,0 +1,14 @@
+{
+  "adverse_cases_rejected": 3,
+  "all_assertions_passed": true,
+  "bad_label_ceiling_safe": "0.2872593316",
+  "dual_lower_constraint_bonus": "1/2",
+  "evidence": "stdlib exact finite controls, not analytic verification",
+  "growing_m_square_loss": "0.738848493907368",
+  "merger_ceiling_from_p0": "0.146317696956236436185375343924137300363782799",
+  "multiplicity_values_checked": 1000,
+  "p0_source_rational_decimal": "0.707364606087527127629249312151725399272434402",
+  "positive_gap": "1/1000000000000000000000000000000",
+  "t_rational_control": "18469906579/25000000000",
+  "unit_count_contradiction_labels": 101
+}

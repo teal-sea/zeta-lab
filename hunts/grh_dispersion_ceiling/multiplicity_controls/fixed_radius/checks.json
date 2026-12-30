@@ -1,0 +1,33 @@
+{
+  "classical_witness_float": {
+    "C0_ceiling": 0.16374964816029425,
+    "Fejer_ceiling": 0.16666666666666666,
+    "J_formula": 1.3274992963205885,
+    "J_quadrature": 1.3274992377410302,
+    "mass": 1.0000000578703727
+  },
+  "dropping_far_tail_rejected": true,
+  "escape_case": {
+    "P_cell_center_0": "224/25",
+    "critical_modulus_exact": "1/4782969",
+    "critical_order_in_box": 13,
+    "dropping_bad_potential_term_rejected": true,
+    "gap_budget_cutoff_1_over_10": 12,
+    "path_to_top_in_sublevel": true,
+    "r_exact": "1/100000",
+    "top_modulus_exact": "6103515625/1962637152460137"
+  },
+  "evidence_grade": "exact rational fixtures plus finite floating controls; not analytic or kernel verification",
+  "exact_two_site_cases": 12,
+  "explicit_radius_parameter_checks": 4,
+  "finite_convolution": {
+    "25_sum_n2": 46625,
+    "cells": 601,
+    "sum_P2": 3542.4841374145285
+  },
+  "local_rectangle_samples": {
+    "count": 808,
+    "minimum_log_slack": 2470.5036094602374
+  },
+  "reference_and_disk_grid": 901
+}
