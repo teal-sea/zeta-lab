@@ -1,0 +1,12 @@
+A,V,K: (Fraction(7, 1), Fraction(7, 1), Fraction(1, 1)) (Fraction(1, 1), Fraction(11, 60), Fraction(11, 60)) cross V = 1; critical cap 2/7
+cap 1/4 mu 9/10 b 120/143 p >= 10089/11519 gain 79/92152
+cap 1/5 mu 4/5 b 15/7 p >= 256/291 gain 11/2328
+cap 1/6 mu 3/4 b 60/19 p >= 579/655 gain 47/5240
+reduced data have a 7/8 law at 2/7, and all-simple laws at all three caps
+CUE full sum / N^3 1 1
+CUE full sum / N^3 2 1/2
+CUE full sum / N^3 7 12/49
+CUE full sum / N^3 20 77/400
+CUE full sum / N^3 50 221/1250
+CUE full sum / N^3 100 1717/10000
+Conditional algebra only. Both long detector input and zeta phase cap unproved.

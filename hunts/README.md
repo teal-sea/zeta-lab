@@ -36,6 +36,11 @@ A hunt that wants its claim to count takes it through the battery
 (`docs/doors/refute.md`) or the funnel (`docs/doors/discover.md`). Those are
 the two routes that can say "yes", and neither of them is the hunt itself.
 
+**Methods travel even when claims do not.** An identity, lemma, control or
+technique a hunt produces goes in `docs/37-methods.md`, the cross-hunt methods
+index, in the same change that records it here. Check that index before
+building an instrument; several hunts have hand-rolled the same one.
+
 ## HuntSpec (new hunts, from 2026-08-11)
 
 A hunt opened after 2026-08-11 carries a **HuntSpec**, a fenced contract
@@ -70,6 +75,1049 @@ control roles, and the checks are the ones the tree already owns:
 
 ## Case log
 
+### Hunt #159: what the phase of a prime sum adds (`grh_dispersion_ceiling/`, 2026-12-29)
+
+[Results and replay](grh_dispersion_ceiling/RESULTS.md). The short linear
+prime averages alone force only 1/400 for the mean squared imaginary part
+at the fixed cutoff. Four windows of cached ordinates give values near 0.16,
+but two finite-height discrepancies nearly cancel. The 0.14 target is open.
+The signed prime-product estimate and the longer detector moments are separate
+requirements. No improvement for actual zeta zeros is claimed.
+
+### Hunt #158: is the covering margin's decay the same across two families? (`decay_law/`, 2026-10-30)
+
+**Status: measured, kill fired, no claim promoted.** The covering margin is
+`W_zeros` over the prime cost. On `b = 2` against `b = 8` the rectangle
+endpoint exponents are 3.790 (margin), 1.395 (zero-side sum) and -2.395 (prime
+cost). A tent of the same support width, with `h` a fourth power of a sinc,
+gives 5.731, 3.470 and -2.262. The universal reading, withdrawn if any of the
+three differs by more than 0.5, fired on the margin and on the zero-side sum.
+The prime-cost exponents differ by 0.13 and do not fire. A single power is not
+a defensible summary of either family: on the 25-point grid the local margin
+exponents span 34 and 103, and that span is the zero side oscillating, not the
+prime cost. All of this is on the window `b` from 2 to 8: by the prime number
+theorem the prime cost grows like `e^{b/2}` times a family-dependent power, so
+log-log exponents depend on the window, and heuristically both margins decay like
+`e^{-b/2}`. The kill was committed before the recorded run but after two tent
+margins were printed, so it was not blind on the margin exponent. (Scope added at
+landing, 2026-10-30.) Nothing here is evidence for RH. Record:
+[MISSION.md](decay_law/MISSION.md), [RESULTS.md](decay_law/RESULTS.md).
+
+### Hunt #155: the three pieces of the Weil functional and how deep they cancel (`arch_cover/`, 2026-10-30)
+
+**Status: measured, no claim promoted.** Pole, archimedean and prime pieces are
+evaluated separately with Arb enclosures for the Gaussian, Fejer and
+autocorrelation families, and each value is checked against the zero side of the
+explicit formula. The cancellation depth, the number of digits by which the three
+O(1) pieces cancel to give W, equals `a (gamma_1^2 + 1/4) / ln 10` on the Gaussian
+family to every recorded digit (17.375 at a = 0.2, 39.094 at a = 0.45), so the
+statistic measures how far the test function sits from the first zero and nothing
+deeper. (Corrected at landing, 2026-10-30: this entry first gave
+`a gamma_1^2 / ln 10` with "predicted" values matching neither form; against that
+form the hunt's own kill condition fired, now recorded in RESULTS.md 4(b). This
+hunt was opened as #154, which `gabcke_remainder/` holds.) Two consequences are recorded: the prime side
+grows with a where the zero sum collapses, so the hard regime sits inside the
+family, and W goes to zero with every piece at O(1), so no inequality
+`W >= c ||f||^2` with fixed `c > 0` holds over the class. The enclosure floor is 33
+digits and is set by the prime truncation cap at `n_max = 2e6`, not by precision
+(the 512-bit run behind "raising the bit count changes nothing" is not committed);
+RESULTS.md ends with its doors. Nothing here is
+evidence for RH. Record: [MISSION.md](arch_cover/MISSION.md),
+[RESULTS.md](arch_cover/RESULTS.md).
+
+### Hunt #156: the Gram matrix of the Weil form and its bottom eigenvalue (`weil_gram/`, 2026-10-30)
+
+**Status: measured, no claim promoted.** The bilinear Gram `M_jk = W(h_jk)` on a
+Gaussian basis, solved against the L2 Gram as a generalized eigenproblem, with
+every entry checked against the zero side (residual at the zero table's 30 digit
+floor; a dps 50 against dps 90 run is a null test, rerun at landing because the
+first "dps 90" file had been computed at dps 50). Adding one concentrated
+element drops the bottom eigenvalue by 18 orders, and the bottom eigenvector
+there is the coordinate vector, so that drop is the single element degeneracy
+`arch_cover` measured. Refining a purely broad span, where every element is
+individually healthy at 3.1e-8 or better, still drops it from 2.4e-3 to 5.0e-22
+across six dimensions, so the gap is created by the subspace choice and destroyed
+by enlargement. The recorded consequence is that a gap bounded below uniformly in
+the subspace cannot be had on these spans; nonnegativity on each subspace of an
+exhausting sequence, which does pass to the limit, is untouched. (Scope and
+numbering corrected at landing, 2026-10-30; opened as #155.) Nothing here is evidence for RH.
+Record: [MISSION.md](weil_gram/MISSION.md), [RESULTS.md](weil_gram/RESULTS.md).
+
+### Hunt #157: the prime side split by place, exactly, for a compact test function (`weil_split/`, 2026-10-30)
+
+**Status: measured, one exact identity, no claim promoted.** For a rectangle test
+function the shift operator has finitely many overlapping terms, so each place
+carries an exact closed-form cost (not rational: it carries `log p` and
+`p^{-1/2}`) and the per place sum reproduces the explicit formula prime term to
+1e-16 (that identity holds place by place by construction, a regrouping of the prime
+sum; see RESULTS.md). Two findings on five widths, monotone there (hunt #158's denser
+grid shows the margin rising on 5 of 24 steps): the cost spreads from three places
+carrying 98 percent at b=2 to 429 places with the top three carrying 13 percent at
+b=8, and the covering margin falls from 3.0e-2 to 1.6e-4 over the same range,
+about `b^{-3.8}`. That margin is `W_zeros` over the prime cost by construction, so
+it normalizes `W` rather than testing the archimedean term separately. (Corrected
+and renumbered at landing, 2026-10-30; opened as #156.) Compact support costs a slow quadrature, so every covering ratio is quoted
+from the verified zeros with the prime side exact, and the quadrature column is
+printed beside it rather than absorbed. Nothing here is evidence for RH. Record:
+[MISSION.md](weil_split/MISSION.md), [RESULTS.md](weil_split/RESULTS.md).
+
+### Hunt #154: Gabcke's remainder, opened (`gabcke_remainder/`, 2026-10-29)
+
+**Status: opened. The remainder is not proved.** The height cap on the
+kernel-checked strip proof is the order-4 Euler-Maclaurin error bar. This
+hunt is the formalization of Gabcke's explicit Riemann-Siegel remainder, the
+alternative already recorded and left unformalized by hunts #132 and #133.
+The first check is the coefficient recursion in Satz 2.1.1: Lean's kernel
+accepts the seven printed `λ_n` with no axioms. That is not the remainder
+bound. Record: `gabcke_remainder/MISSION.md`, `gabcke_remainder/RESULTS.md`.
+(Landed 2026-10-30. The `module` header every tracked `.lean` file needs was added
+at landing, after the recorded kernel run; `full.yml`'s Lean job re-elaborates the file
+as committed, first in run 41057260555, where both theorems printed no axioms.)
+
+### Hunt #153: Requirement A as a static provenance scan (`ontology_provenance/`, 2026-10-24)
+
+**Status: measured, static scan, no claim promoted.** A name and import-graph
+scan of whether a proposed frame reaches a zero-derived name (`docs/09` section
+5.1, Requirement A). It is a floor, not a proof that a clean frame is
+prime-derived. Of the fifteen numbered ontology frames, the scan flags five
+files as reaching a zero-derived name. Reading those files: two construct from
+zeros (03, 08); two build from primes and mention zeros only as a printed
+comparison (05, 06); one compares GUE spacings with zero spacings (11). Frame
+07 imports only `dh_coefficient` and is clean at symbol granularity. Nothing
+here is evidence for RH. Record: `ontology_provenance/MISSION.md`,
+`ontology_provenance/RESULTS.md`. The same change records an additional defect
+in `factorization_vs_position/DIAGNOSIS.md`, independent of the Hunt #2
+withdrawal: the kappa scanner's output is `(1 + 0.284079*kappa)` times one
+fixed function, so its sign changes cannot depend on kappa.
+
+### Hunt #146: the out-of-band reduction priced at the Davenport-Heilbronn line (`weil_dh_line/`, 2026-10-21)
+
+**Status: open; landed on main in #356 on 2026-10-27, with the raise recorded below
+(updated 2026-10-30: this line first read "open, on a draft pull request"). Resumed in place on 2026-10-26 by the owner's
+decision. No-go at the gate for the searched envelopes (attempt unresolved, measured);
+K2 on DH at the DH line run on 2026-10-26 (streamed): the pipeline refuses at every
+checkpoint to `T# = 800`, so the binding kill condition did not fire (measured, stage A only).** Asks whether zeta's Weil window
+positivity can be proved with enclosures on a window where the Davenport-Heilbronn form is
+provably negative, half-width `L >= (log 30.617188)/2 = 1.7107808`, through the out-of-band
+reduction of `oob_envelope/`. The comb floor `S*_L` at `L_DH` lies in `[5.637302, 5.643859]`
+(hardened), so weak duality allows the gate `S <= about 6.2`; the best evaluable joint
+envelope found gives `6.418111`, and the best partition into three-prime clusters has the
+Arb floor `6.174396`. A measured stage-A scout at `L = 7/5` (envelope `S = 4.117981`) has
+negative pivots at `T# = 400` to `440` and none from `460` to `640`, stable under the mode
+and precision responses. K2 refuses Epstein `(1,1,6)` wherever its form is known negative,
+and DH at `L_DH` (`N = 856`, 1280 bits): one negative pivot at all 14 checkpoints with
+`beta* > 0`, `lambda_min` about `-5e-30` and shrinking in magnitude as `T#` grows.
+Nothing here is kernel-checked, no novelty is claimed, and nothing bears on RH. Record:
+`weil_dh_line/PRICE.md`, `weil_dh_line/RUNS.md`, `weil_dh_line/MISSION.md`.
+**Raised 2026-10-27 (dated addition; the entry above is left as written).** The
+`T# -> infinity` limit of the stage-A block, the DH form on the scout's even Legendre
+modes, has a negative eigenvalue on every leading block of 101 or more modes (`-1.943e-30`
+at 856; hardened, resting on enclosed Rayleigh quotients; a reviewer's separate
+implementation reproduces them). So the stage-A block refuses DH at `L_DH` at every `T#`
+and every `N >= 101` when `S` is valid (the composite is measured at that assumption,
+through two unreviewed derivations). The `T# = 800` eigenvector itself is not a witness,
+and K2 at `T# = 800` keeps its verdict with `S` understated by up to 43, so it does not
+test `S`. The responses called "mode and precision responses" above are not refinements
+(`PRICE.md` items 5 to 7).
+Later the same day `S` itself was bounded in Arb (`sup(P_DH - H) <= S + 34/5`), which
+lies inside the witness's margin for `T# >= 540` and `N >= 856`: there every numerical
+step is enclosed, and the refusal rests on two unreviewed derivations (`PRICE.md` item 7,
+link 6).
+**Added 2026-10-31.** The algebraic step of the DH negative-cell certificate at
+`(c, N) = (1541/50, 64)` is kernel-checked (`Cert65.lean`, `decide +kernel`, built in CI;
+`RESULTS-negative-cell-kernel.md`): for the integer midpoint matrix and the listed vector the
+quadratic form is negative with margin far above the Arb radii. The statement about the DH form
+itself stays hardened, since the Arb enclosure and the perturbation bound are outside Lean.
+
+### Hunt #145: the Davenport-Heilbronn zero off the critical line, kernel-checked (`rung3_ball_production/`, 2026-10-21 to 2026-10-26)
+
+**Status: closed 2026-10-26. `dh_separation_hundred` (below height 100, `DH` has a zero
+in the open strip off the line and `riemannZeta` has none, from hunt #137's RH to height
+100) and `dh_zero_located` (a zero of `DH` in the plan's closed square), read with
+`dh_analytic_half`, are kernel-checked (Lean v4.35.0-rc2, Mathlib 065356127b1d, zero
+`sorry`, only `propext`, `Classical.choice` and `Quot.sound`), pending external
+verification. The assembly's `davenport_heilbronn : davenport_heilbronn_statement` is
+weaker: the statement, as defined, is also met by the trivial zero s = -1
+(`lean/ZetaLean/DHTrivialZero.lean`, found by the PR #353 review). Original;
+searched-and-absent in `PRIOR_ART.md`, not a novelty claim; nothing here bears on RH.**
+`RESULTS.md` states the theorems as compiled. *Added 2026-10-26:* one theorem now carries
+the strip result, `davenport_heilbronn_strip` (an entire function with the
+Davenport-Heilbronn series and functional equation has a zero s with 0 < Re s < 1 and
+Re s ≠ 1/2, witness `DH`), in an emitted module outside the sites' import closure,
+compiled by a second on-box assembly of the same 215 site oleans with the same three
+axioms (`RESULTS.md` section 1 and door 2). *Added 2026-10-27:* Lean's own kernel replayed
+the whole assembled closure into an empty environment and accepted it, and the independent
+checker `con-ron --verified` accepted the dependency closure of the 18 final declarations
+(675,388 of the 1,569,505 constants) split into 216 shards on cloud VMs, with coverage
+shown (door 1, Stages A and B); the grade stays kernel-checked, pending external
+verification. *2026-10-21 status, superseded:* open ledger
+hunt; a pilot on one shared box in one session, measured; the pilot site's two theorems
+kernel-checked and its planted faults refused; no production shard launched;
+`davenport_heilbronn` unproved, and no file emitted the assembly module that would prove
+it; nothing promoted; no novelty claimed. The `rung3-pilot` lane of the campaign
+the owner directed on 2026-10-21 (route 3). The task proposed #138; the launching workflow
+reserved #138 to #144 for landings it is renumbering and assigned #145. Lean `v4.35.0-rc2`
+against Mathlib `065356127b1d`, fetched fresh into the worktree's own `lean/.lake` (nine
+packages, each its own git toplevel at its manifest revision), with the 15 `ZetaLean`
+modules the certificate imports built from source. `scripts/72` is `main`'s: the two fixes
+this lane first cherry-picked landed in PR #323 with a resume fix (`571857a47`), the
+branch merged `origin/main`, and `tests/test_rung3_ball_compile.py` passes (22). On the
+swarm box (32 vCPU Haswell, shared with other workflows; the 1-minute load ran from about
+30 to 160 during the session), `B_right_06` (K = 17: 23 prime towers, 48 composites, 10
+modules) was generated by `scripts/60 --arith ball --shard --only B_right_06` and compiled
+by `scripts/72 --jobs 1 --module-jobs 1`: every module exit 0, and `upper_B_right_06` and
+`enc_B_right_06` print only `propext`, `Classical.choice` and `Quot.sound`. Planted in
+copies: a prime-tower radius one unit of 2^-64 low, the tail radius just under its bound
+and `M` just under the enclosure's bound are each refused at the named declaration, with
+only the touched module recompiled; eps' in the centre theorem's last step (the enclosure
+taken as a hypothesis, the centre itself not compiled) is accepted at 1/2000 and at the
+next multiple of 2^-64 above the bound, and refused at the bound and at 1/4000. The
+kernel-accepted `B` literal equals `scripts/65`'s ball once 1^(-s) is seeded as the exact
+ball (1, 0, 0), as the generator does; `scripts/65`'s own figure is wider by exactly
+738083614955/2^64, so the mirror is conservative here. A first attempt, interrupted
+mid-site when its session ended, is kept as a replay check: its four compiled modules have
+this run's sources byte for byte, and their CPU agrees within the spread `PILOT.md` shows.
+Costs, net of import: 2.09 CPU-s per tower atom for `scripts/68`'s p = 2 tower and 2.42 in
+the site's five prime shards, against the 1.2504 that `scripts/67` records from
+`v4.33.0-rc2` on a machine the record does not name; 0.674 per composite in the site
+against 0.55; about 10 CPU-s to import the certificate's support modules; peak RSS 7.8 GiB
+per process, at most 1.9 GiB of it anonymous. Projected to the 215 sites: 350 to 416
+core-hours (towers priced flat or per byte of their text; the flat price is the better
+supported, since a p = 1801 tower cost close to what a p = 2 tower does with three times
+the text, but the request keeps the larger by a rule recorded before that run;
+`scripts/67` records 175.0 atom-only), so 13 hours of wall clock at 24 processes on this
+box if it were free, and 26 hours at 16 processes holding one core each. What binds, in
+`OWNER_MEMO.md`: CPU on a shared box; 123 to 146 GB of oleans against 24 GB free on its
+disk; and an assembly that, as the sites are generated today, would import all of them, at
+the pilot's 0.66 bytes of RSS per olean byte 81 to 96 GB in one process (untested). The
+memo asks for a production window and launches nothing. No method here meets the bar of
+`docs/37`.
+
+*Resumed 2026-10-26 by the owner's decision, which granted the production window on cloud
+compute; production waits for funding and none was launched.* Measured, one process:
+proving a prime tower through one `decide +kernel` of the whole `dirichletTermBallB`
+value plus `contains_dirichletTermBallB` cost 3.4 CPU-s net at p = 2 and 5.3 at p = 1801
+on a box ball. That meets the threshold of 10 recorded in advance. The staged tower with
+`decide +kernel` in place of `norm_num` did not meet it (43.4 CPU-s, against 66.1 under
+`norm_num`). Both planted one-unit faults were refused. Extrapolated, production with
+whole-decision towers comes to 50 to 58 core-hours instead of 416, which needs a change to
+`scripts/69` outside this hunt. `assembly.py` emits the module that would prove
+`davenport_heilbronn` from the 215 site theorems, with a located zero and a separation
+lemma against hunt #137's RH to height 100. Its body elaborated against 214 stub site
+interfaces and `B_right_06`'s real oleans, and rests only on the standard axioms and the
+stubs; `davenport_heilbronn` stays unproved. `PRODUCTION.md` is the runbook.
+In a follow-up the same day, under a scope extension from the coordinator,
+`scripts/60`/`69` gained an opt-in `--tower whole` mode; the default output is
+byte-identical. The pilot site recompiled in it end to end (measured): 163.6 CPU-s and
+16.8 MB of oleans, against 1,861 CPU-s and 180 MB staged. Two one-unit tower faults were
+refused. Extrapolated from that site, production comes to 29.8 core-hours and 14.8 to
+16.0 GB of oleans, with an assembly import of about 17 to 18 GB of RSS. On those
+projections the sites fit GitHub Actions shards and the assembly fits one 32 GB machine.
+*Closed the same day.* The whole-mode tower namespaces were first site-qualified
+(`Prime_<sid>_<p>`), because two site roots could not be imported together; the staged
+default keeps that collision by ruling. `.github/workflows/rung3-production.yml` then
+compiled all 215 sites on GitHub Actions (run 40353536947: 215/215 sites, every site
+theorem on the three standard axioms, 16.1 runner core-hours, 15.1 GB of oleans). Its fault
+job left no verdict (GitHub's `bash -e`), and after the fix the fault ran alone (run
+40372531479: refused at `Prime_B_right_06_2.ev_whole`). The pair counts. On this box, from
+oleans on `/dev/shm` with every zip checked against GitHub's digest, the assembly compiled
+(85.3 CPU-s, 17.87 GB peak), and so did the separation against `RHHeight100.rh_height_hundred`.
+All 17 final declarations print only the three standard axioms. Four planted faults on
+production output were refused: the tower radius at `ev_whole`, the tail radius at `enc_`,
+M at `upper_`, and eps' at and below the bound in `centre_lt_centre`. No independent
+kernel replay of the assembled environment has run yet; that is the first door.
+(Superseded 2026-10-27: with `davenport_heilbronn_strip` there are 18 final declarations,
+and door 1 ran, as recorded at the top of this entry.)
+
+### Hunt #151: where Li's criterion first fails for Davenport-Heilbronn, enclosure-carrying (`li_dh_onset_hardened/`, opened 2026-10-26)
+
+**Status: lambda_{328997}(DH) < 0 and lambda_n(DH) > 0 for every
+1 <= n < 328997, hardened (every step in Arb balls, two radii agreeing);
+pending external verification, not kernel-checked.** It answers the question #128
+(`li_dh_onset/`) priced at about 20,000 core-hours, and confirms #128's
+extrapolated n\* = 328997 exactly. The pre-registration was committed alone
+before the runs.
+- **Admissibility.** The certificate closes exactly at 128 bits. On
+  [-3/4, 7/4] x (0, 160) the argument-principle count is 98, which equals the
+  94 line sign changes plus twice the two located off-line zeros. Planted
+  faults break it. This gives R_a = |1 - 1/rho_1| = 0.99995800 and licenses
+  r = sqrt(1 - 1/c).
+- **Production.** A ball trapezoid with a rigorous aliasing bound
+  (M(rho) <= 1.0e5 from a ball arc cover) and a ball-tracked branch. Run A
+  (c = 5000, 2^21 nodes) and run B (c = 2500, 2^19 nodes) each find the first
+  negative ball at 328997, with lambda = -2379.9647... +/- 4e-27. Their balls
+  intersect at all n <= 500,000, and the xi control and the mpmath.iv node
+  check passed inside each run. Total cost 0.46 core-hours, so #128's wall was
+  a cost wall of the r <= 0.99 family.
+- **Named shared failure mode, tested 2026-10-26 (evening).** Both radii used
+  the same Arb evaluator for f. A pre-registered rerun of run B with every f and
+  log Gamma evaluation in mpmath.iv reproduces n\* = 328997 and the sign of
+  every lambda_n, n <= 500,000, and its balls intersect B's at every n. That
+  failure mode is excluded for run B's table; the grade is unchanged. The
+  admissibility certificate, the last Arb-only link, was replayed in mpmath.iv
+  under its own pre-registration. It reproduces N_box 98 = 94 + 2 x 2 and R_a,
+  with balls meeting Arb's wherever both evaluate.
+- **Prior work.** Bucur, Ernvall-Hytönen, Odžak, Smajlović 2016 computed Arb
+  tau-Li coefficients for the *associated* DH function, n <= 500.
+  arXiv:1410.4384 has no DH numerics. Johansson 2015 is zeta to n = 100,000.
+  The result is original, and novelty is not claimed (bounded search in
+  RESULTS.md). Nothing here bears on RH (`docs/08`).
+
+### Hunt #138: complete Mobius orbits at fixed P change the majorant's constant, not its order (`mobius_orbits/`, 2026-09-26)
+
+**Status: ordinary argument with an independent model challenge (a model review, not human
+review) and exact finite checks at the stated scope. The fixed-prime route is an unresolved
+attempt and the energy continuation was paused by allocation on 2026-09-27; neither is a
+refutation, RH is unresolved, and no novelty is claimed.** The hunt takes up, in a scoped
+form, the multi-prime mechanisms that `prime_pair_error/MOBIUS_PAIRING.md` left
+unconstrained. For a fixed squarefree P, writing a=dm with d|P and gcd(m,P)=1 regroups each
+Sigma2 row exactly by orbits and keeps every incomplete orbit; a complete orbit has the
+fixed-sign kernel K_m=-Phi_P(floor(N/(mb))), so the oscillation left is mu(m) alone. A
+separate Mertens level-set identity rewrites each row exactly, and a transfer bound prices
+it by a Mertens envelope with no unpriced floor jumps. The specified absolute-value
+majorant, which discards |mu(m)|<=1, has leading constant (phi(P)/P)^2/48 at fixed P
+(1/192, 1/432, 1/675 and 4/3675 at P=2, 6, 30 and 210) and the same N(log N)^3 order. Under
+`ALIGNMENT.md` section 5 that is category 3, an attempt that did not establish the needed
+statement, and it obstructs neither a signed estimate nor a growing-P construction. Exact
+integer and rational checks cover 1196 (N,P) cases and 8412 b-rows (N=4..300, 1000 and
+10000) with zero defect, a trial-division check of the Mobius sieve, and two planted faults
+(a dropped boundary, a reversed complete-orbit sign), both caught; at P=210, N=10000 there
+is no complete orbit and all of Sigma2 is boundary. The owner-directed continuation
+(`ENERGY.md`) moves to the Baez-Duarte criterion, where the squared error E_N is
+nonincreasing by standard approximation geometry. It adds a Schur-complement block
+identity, a compensated one-direction update along the predeclared Mobius shell
+v_n=-mu(n)log(2N/n), and a residual-matched fallback whose gain is at least M_N/T_N under
+the trace cap T_N<(log(2pi)-gamma)log 2. These pass Arb ball checks at N=4, 8, 16, 32 and 64
+at 128 and 192 bits, conditional on Vasyunin's published Gram formula, with an mpmath
+cross-check at N=4. The inequality that would finish the route, `ENERGY.md` (7) or the
+weaker (12), is unproved, and the normalized trace values behind (12) fall from 4.28 to
+0.243 over the five shells. The pause is category 4: no new uniform estimate toward RH was
+established, and it refutes neither the identities nor the Nyman-Beurling method.
+`REVIEW.md` and `ENERGY_REVIEW.md` are separate-context model reviews of the written
+mathematics, not of the code. Cited: Baez-Duarte math/0202141v2, Vasyunin's formula, and
+Bettin-Conrey-Farmer arXiv:1211.5191, which assumes RH and so is not an input. No
+literature search for novelty was run.
+
+**Landed 2026-10-21.** From the local branch `iris/rh-mobius-orbits-sep26` (three commits of
+2026-09-26 and 2026-09-27, tip `16aff65f8`, base `8941a80`), merged whole and not rewritten.
+Its entry carried no number; #138 was the next free one, with #136 and #137 held by hunts on
+open branches. Four landing changes, none of them to a claim: the status above replaces the
+branch's, which predated the pause; the doors section of `RESULTS.md` was 97 words with no
+active-constraint part, which `tests/test_hunt_doors.py` refuses, and is completed by a
+dated addition below the original bullets; `energy_test.py` is now `test_energy.py`,
+because the nightly `scripts/run_hunt_tests.py` collects only `test_*.py` and would never
+have run its 8 tests (the commands in `ENERGY_RUNS.md` stay as run, with a dated note); and
+the methods are indexed in `docs/37` (two identities, a construction, a control). On
+landing the hunt's 20 tests passed, and the two probes regenerated `results.json`,
+`pilot.json` and `energy_reviewed.json` identically apart from timing and reproduced every
+field of the two pre-review energy files. Landing promotes none of the hunt's claims.
+
+### Hunt #133: at least ten kernel-checked zeros of zeta on the critical line below height 50 (`hardy_ten_zeros/`, 2026-10-14)
+
+**Status: the target theorem compiles; a hunt result, not yet reviewed or landed.**
+`HardyTenZeros.ten_zeros_on_line_below_fifty : ∃ ts : Fin 10 → ℝ, StrictMono ts ∧ ∀ k,
+0 < ts k ∧ ts k < 50 ∧ riemannZeta (1/2 + ts k * I) = 0`, assembled from hunt #132's
+`first_zero_on_line` and nine new interval theorems `zero_in_<tag>`, one per two-decimal
+interval around the ordinates `21.02`, `25.01`, `30.42`, `32.93`, `37.58`, `40.91`, `43.32`,
+`48.00`, `49.77`; Lean `v4.35.0-rc2` against the pinned Mathlib, zero sorrys, no
+`native_decide`, twenty axiom reports `propext`, `Classical.choice`, `Quot.sound`, every
+dependency rebuilt from this commit's sources. It says at least ten zeros, not which ones:
+no zero count, no claim of one zero per interval. The three obstacles were sized first.
+Hunt #132's phase window has a `2K delta` term and leaves the quarter turn from the fourth
+bracket on (`-6.19` at `49.77`, proved below `-pi/2` there); dropping the first eight
+Euler-limit factors gives a window that no longer grows with the height (`[-0.089, 0.04]`
+for every bracket of width `1/100` below 50). The order-4 remainder of hunt #132 is used
+unchanged at any truncation, with an exact squared norm; truncations are chosen per
+endpoint, 684 term boxes in all (order 6 would need 334, order 8 246; order 4 was kept,
+since a new Euler-Maclaurin development would save under five kernel minutes per build).
+Only primes get an exp tower; composites are coarsened products of their factors' boxes
+(the lab's `contains_cpow_mul_coarsen`), 219 towers and 447 products. One generated file
+per bracket: 692 s of kernel time for all nine, against 11.2 minutes projected before it
+was spent. The remainder bound sits 6.85 to 14.94 times above the defect Arb encloses;
+doubling the radii fails every bracket; planted faults (a changed digit, a wrong
+factorization, a halved radius, doubled radii) are refused by the kernel, which proves
+their negations. Prior art: no formal localization of several explicit nontrivial zeros
+in the searched set (arXiv and zbMATH Open APIs, web), beyond hunt #132's one. Not a
+novelty claim. `.github/workflows/hardy-ten-zeros.yml` rebuilds it and audits the axioms
+fail-closed. Landing in `lean/ZetaLean/` is the owner's call. Nothing bears on RH
+(`docs/08`).
+
+### Hunt #132: a kernel-checked zero of zeta on the critical line between 14.13 and 14.14 (`hardy_first_zero/`, 2026-10-11)
+
+**Status: the target theorem compiles; a hunt result, not yet reviewed or landed.**
+`HardyFirstZero.first_zero_on_line : ∃ t ∈ Set.Ioo (1413/100 : ℝ) (707/50), riemannZeta
+(1/2 + t * I) = 0`, Lean `v4.35.0-rc2` against the pinned Mathlib, zero sorrys, no
+`native_decide`, axioms `propext`, `Classical.choice`, `Quot.sound`; the four `ZetaLean`
+modules it imports rebuilt from this commit's sources (`lean/build.sh`, 4 min 14 s). The
+owner-approved goal was a sign change of `hardyZReal` (`lean/ZetaLean/HardyZ.lean`, accepted
+into Mathlib) plus the intermediate value theorem; the pinned Mathlib has no representation
+of `riemannZeta` on the line with an error bound, no Euler-Maclaurin, no complex Stirling
+and no digamma bound, so four pieces were built. A sign test that needs no value of the
+Riemann-Siegel phase: `Re(zeta_a conj zeta_b) < 0` plus a quarter-turn bound on the phase
+of `Gammaℝ`. That bound, from Euler's limit `GammaSeq -> Gamma` with each approximant in
+polar form (window `[-0.5045, 0.0357]` against a true increment of `-0.00405`). The
+order-4 Euler-Maclaurin representation of `riemannZeta` on `Re s > 0, Im s > 0` with an
+explicit remainder, by a quartic-kernel corrected trapezoid and the identity theorem. And
+30 terms per endpoint (the lab's order-2 trapezoid would need 471) enclosed by the lab's
+`dirichletTermBox2`, written as literals from its bit-exact mirror and each checked by
+`decide +kernel`: 120 kernel decisions in 2 min 48 s, where one decision over the whole sum
+did not finish in 30 minutes. The remainder bound holds against Arb with a factor about
+4.7 to spare; planted faults (a 3% change in the remainder constant, one digit of one box)
+go red in the tests and in the kernel. Prior art: no formal localization of an explicit
+nontrivial zero in the searched set (arXiv and zbMATH Open APIs, the AFP topic lists,
+web); the nearest are Alpöge and Furman's Lean proportion theorem and Eberl's Isabelle zeta
+and Euler-Maclaurin entries. Not a novelty claim. Landing in `lean/ZetaLean/` is the owner's
+call. Nothing bears on RH (`docs/08`).
+
+### Hunt #131: what happens to a claim after it is recorded (`claim_halflife/`, 2026-09-10)
+
+**Status: partly settled; one headline withdrawn by its own control.** Not mathematics: a
+measurement of this laboratory, and it trades against nothing mathematical. 95 case-log entries
+frozen at `2da62eb`. One recorded claim in five is named by any test; of the 25 (hunt, test) pairs
+that can be scored, 19 defend at least one number against a 10% mutation and 8 are byte-pinned;
+23.2% of entries were never touched again. Of 73 strict revisions, **one** installed a test in the
+same commit, against a doctrine in which every `HANDOFF.md` record carries a `Now caught by:` field.
+Median latency from a hunt's first commit to a revision of its own claim files is one day.
+**The correction rate itself is withdrawn**: a blind hand audit of 30 stratified rows agreed with the
+classifier on 16, precision 0.40, which is close enough to chance that no rate can be reported. It
+named two structural defects, both repaired, and re-scoring against the same rows reaches 21 of 30,
+which is fitted rather than measured; a disjoint sample is with a second blind audit. The container's
+default shallow clone hid three quarters of the history and would have reported 30.5% never revisited
+instead of 23.2%. `tests.yml` and `full.yml` still check out shallow, which `HANDOFF.md` recorded in
+August as the fix that was prepared and not landed. Nothing bears on RH (`docs/08`).
+
+**Renumbered on landing, 2026-10-10.** Opened on the unmerged branch
+`claude/repo-hunt-content-2smbid` as #122, with its front door numbered 40. On main #122 is
+`dh_minus_landing` and 40 is the page on one form per discriminant; #127 to #130 are
+`euler_defect_axis`, `li_dh_onset` (#298), `epstein_height` (#299) and `quotient_exponent` (#300),
+so this is #131 and the front door is `docs/43`. The entry above is the branch's text with the
+number changed; it was written before the second blind audit returned.
+
+**Checked on landing, 2026-10-10.** Every script was re-run against the history frozen at
+`2da62eb`, and `test_claim_halflife.py` (15 tests, seconds, every git call bounded at that commit,
+skipping on a shallow clone) re-derives the corpus, both classifiers on all 414 later commits, the
+pinning, the depth table and both blind-audit scores: all byte for byte. The three planted-fault
+ladders reproduce in a scratch worktree at that commit once its state matches the one they first
+ran in; the re-run found that the null rung never runs the untouched tree, so a test red for an
+unrelated reason scores as byte-pinned, which the recorded eight (each computes a hash) escape.
+Since the entry above:
+the second blind audit agreed on 22 of 30 (precision 0.67, recall 0.77), so `RESULTS.md` reports
+the rate it withdrew here as `15.3%` (73 of 414 later commits flagged, scaled by precision over
+recall), worth one significant figure; and #287 gave `tests.yml` and `full.yml` `fetch-depth: 0` on
+2026-10-09. Two statements did not reproduce and are marked where they are stated: at `2da62eb`
+only 3 of `HANDOFF.md`'s 24 records carry a `Now caught by` line (the header states the format,
+which is the doctrine), and the "nineteen of the seventy-three revisions" in the doors is derived by
+nothing in the hunt. The public-record question was considered on landing: this measures how the
+public record's own claims are guarded and corrected, which an outside reader evaluating them would
+want, and it is a negative result about the lab's tooling, which `AGENTS.md` keeps here. Two
+methods are listed as seen and not admitted in `docs/37`.
+
+### Hunt #130: the barrier law is not the shape the diagonal suggested (`quotient_exponent/`, 2026-09-10)
+
+**Status: measurement stands, headline withdrawn by its own audit.** The first write-up said the
+conjectured shape `E >= c N/sqrt(y)` "is not the shape of `T*`". It is: `BARRIER.md` states the
+conjecture with a moving constant, and fitted that way the conjectured exponents give rms `0.1198`
+on 20 grid rows against the free three-parameter fit's `0.1258`, with one parameter fewer. Every
+measured point satisfies `E >= 0.1704 N/sqrt(y)`; the only bite is that the published constant `0.2`
+is 15% too large at the new `10^7` point. The stated reason for reformulating the programme was also
+false: the factorial form returns the same optimum to `2.7e-14`. The factorial objective is a
+difference of quantities near `1e8` whose answer is near `1e4`; written as `sum_q w_q e_q` over
+attainable cells it is a sum of nonnegative terms equal to the excess itself, and that is why the
+ladder reaches `10^7`. Reproduces the four published diagonal values to every printed digit and adds
+`3 x 10^6` and `10^7`, where `T*/N^{3/4}` is `0.1704`, below the published `0.18 to 0.23` band.
+On a `(y, N)` grid the quantity the conjectured shape says is constant falls by a factor 2.3 to 2.8
+inside the conjecture's own range; the free fit is `a = 1.150, b = 0.878` against `(1, 0.5)`, and the
+conjectured shape is three times worse on the grid while indistinguishable on the diagonal, where
+three of four models agree to three decimal places. The excess is a staircase in `y`, holding
+`9.406483` across sixteen consecutive supports at `N = 10^4` and reaching exactly zero at `y* = 173`,
+`0.87` of the attainable-cell count, so the column count is neither sufficient (already refuted at
+`N = 27, y = 9`) nor necessary. What survives and is new: the staircase, the zero threshold at `y* = 63, 173, 589, 1938` with
+`alpha*` falling monotonically, and the finding that only 40, 99 and 275 of the 61, 198 and 630
+attainable cells carry any prime mass, so what holds the excess up is the requirement `W >= 1` at
+the cells with no weight at all. **Extended the same day** (`closed_form.py`): the plateau values are
+exact rational multiples of a single logarithm, `(7/2) log 2` at `10^3`, `3 log 23` at `10^4` and
+`6 log 113` at `10^5`, agreeing to `1e-14` or better, and the reason is that of the 14 to 181 cells
+carrying excess at the optimum **exactly one has nonzero weight**, so the objective collapses to that
+one cell's `Lambda`. The rationals are read off `e_q` and then compared, not fitted to `E`. At
+`N = 10^6, y = 1995` the excess is `0.0` with 497 cells still carrying excess, every one weightless:
+the programme never zeroes the constraint violation, it zeroes the *weighted* violation by parking
+the rest where `Lambda` vanishes. The `10^6` plateau itself was not located, about 11 hours of solves,
+and no value is claimed there. Front door: `docs/42`. Audit: `AUDIT.md`, fifteen attacks, four landed. Nothing bears on RH (`docs/08`).
+
+**Renumbered on landing, 2026-10-10.** Opened on the unmerged branch
+`claude/repo-hunt-content-2smbid` as #121, with its front door numbered 39. On main #121 is
+`qrh_conditional` and 39 is the page on the quasi-Riemann theorem; #127 to #129 are
+`euler_defect_axis`, `li_dh_onset` (#298) and `epstein_height` (#299), so this is #130 and the front
+door is `docs/42`. The entry above is the branch's text with those two references changed.
+
+**Checked on landing, 2026-10-10.** Every script was re-run and `test_quotient_exponent.py` (39 tests,
+about a minute) re-solves or recomputes every number the result page and front door state; the LP
+values reproduce to `1e-12` or better. The entry above was written partway through the audit's
+corrections and keeps four figures `RESULTS.md` has since replaced: the free fit on the final 20 rows
+is `a = 1.159, b = 0.874` (the `1.150, 0.878` came from an earlier row set the artifacts no longer
+hold), the fall is a factor 2.1 to 2.8 once the `10^7` rows are in, "three times worse" is the
+comparison the audit showed was not like for like, and "to every printed digit" is 14 and 15
+significant digits against the source's 40-digit pins. Four figures on the result page did not
+reproduce and are marked there: an identity-table entry (`1.6e-16`, not `0`, at `3 x 10^6`),
+`alpha*`'s rate (0.016 per decade; 0.007 is per unit of natural log), the `10^5` plateau (538 to 588,
+width 51; the stated 545 to 580 was the scan window) and two counts of excess-carrying cells (50 to
+57 and 165 to 182 over every support, not 52 to 57 and 167 to 181 from three). The single weighted
+cell now holds at every support of all three plateaus, and the zeros at `y*` have exact rational
+witnesses, re-found by a route independent of the audit's. `RUNS.md`'s note that the `10^6` value
+`123.83310675500282` has "no run behind it in this tree" is false: `threshold.json` and
+`threshold.log` carry it, at four supports from 1812 to 1937. Three methods are listed as seen and
+not admitted in `docs/37`.
+
+### Hunt #129: the module that missed the guard the tree already had (`epstein_height/`, 2026-09-10)
+
+**Status: settled, defect recorded, repair proposed and not applied, write-up corrected by its own
+audit.** `zeta/heatflow.py` and `zeta/core.py` both already implement this kind of guard, and
+`hunts/gate5_p6_b/probe.py` carries the Epstein constant as an executable rule, so the first
+write-up's "the rule the core never learned" was wrong: the core has the pattern twice and
+`zeta/epstein.py` is the module that did not get it. It still accepts any `dps`
+and returns a silently wrong value above the height that precision supports: at `dps 15`
+and height 120 the relative error is `2.3e+36`, measured against a direct lattice sum at
+`Re s = 5` that shares no code with the routine. 158 cells of the surface in `artifacts/`.
+The recorded constant plus a `sigma` term leaves a per-form bias of 1.6 digits, so the loss
+was re-derived exactly as
+`-log10 t + sigma log10 pi - log10|Gamma(s)| - log10|zeta_Q(s)|`, with no fitted constant:
+the discriminant cancels, the size of `zeta_Q` is the missing term, per-form bias falls to
+0.15, and one uniform offset of `+1.068` digits is left with rms `0.357` over 49 cells.
+`guard.py` was the rule as code with six planted faults, all passing, **and an independent audit
+walked straight through it**: a call at `dps 24` promising 4 digits returns `0.59`, because every
+rung held the form fixed and so tested the leading term rather than the `-log10|zeta_Q|` term the
+hunt had just derived. `guard2.py` carries the form and replaces the faults with a rung that tests
+the contract, sampling the calls the guard ALLOWS and failing if any is short; its own first run
+failed on a cell whose limit turned out to be the oracle, so the rung now measures its oracle too. It also answers the question
+`hunts/dps_cap/reach_check.py` left open, whose two runs were stopped at 30 and 25 minutes:
+measured at height 120 without running the recursion, at `dps 100` the acceptance rule takes
+24 segments of 24, so the recursion costs one evaluation per segment, and at `dps 15` it
+takes 7 of 24, `p = 0.292` against the `1/3` a uniform phase predicts, branching `1.417`,
+about `6.4e6` evaluations for one segment. Because `_arg_variation`'s depth limit of 45
+returns the principal value rather than raising, the cap cannot cost a refusal, only a wrong
+count or a run that does not finish. Front door: `docs/41`. Issue #217.
+Nothing bears on RH (`docs/08`).
+
+**Renumbered on landing, 2026-10-10.** Opened on the unmerged branch
+`claude/repo-hunt-content-2smbid` as #120, with its front door numbered 37. On main #120 is
+`qrh_rival_step` and 37 is the methods index; #127 is `euler_defect_axis` and #128 is
+`li_dh_onset` (#298), so this is #129 and the front door is `docs/41`. The entry above is the
+branch's text with those two references changed.
+
+**Overtaken, and checked, on landing, 2026-10-10.** Issue #217, which this hunt opened, was closed
+by #291 on 2026-10-09: `epstein_zeta` now raises its own working precision by `ceil(0.6822 |t|)`
+digits, the leading term only, and `tests/test_epstein_zeta_height.py` pins it. So "it still
+accepts any `dps` and returns a silently wrong value" was true when written and is not true of the
+current routine, which returns 16.1 to 16.5 correct digits (the comparison's float64 ceiling) on
+every cell re-measured at `dps <= 30` up to height 160; `epstein_completed` itself still accepts
+any `dps`. The tree's repair buys the digits silently rather than refusing, so `guard2.py` stays a
+proposal for the refusal half, and `guard.py`'s own ladder now fails its second rung. Every number
+above was re-measured against the routine as it was, restored by zeroing the lift: the 120-cell
+grid and the 42 boundary cells came back identical, and `test_epstein_height.py` pins the surface,
+both laws, the audit's counterexample (`0.59`, `39.90`, `44.07`), its critical-line attack
+(`+4.66`, slow tier) and `why_it_hangs`. Four stated numbers did not reproduce and are marked where
+stated: the first model's residuals by form (`+0.91 / +0.83 / -0.68`, not `+0.93 / +0.85 / -0.75`),
+the rounding offset's range (0.86, not 0.87, to 1.15), the move from `1/t` to `|1/s|` (0.0008, not
+0.002) and the oracle's conservatism (13 to 214, not 10 to 400). One method is admitted to
+`docs/37` (the lattice oracle, now reused by `tests/test_epstein_zeta_height.py`) and three are
+listed as seen and not admitted.
+
+### Hunt #128: Li coefficients for the counterexample, and how far a computation can see (`li_dh_onset/`, 2026-09-10)
+
+**Status: settled. Twelve controls, all passed, no kill condition fired.** Bombieri and Lagarias
+make `lambda_n >= 0` for every `n` equivalent to every zero of the multiset lying on the critical
+line, and the Davenport-Heilbronn function has a measured off-line pair, so some `lambda_n(DH)` is
+negative. No `lambda_n(DH)` existed anywhere in this tree.
+
+Computed unconditionally by the Cauchy route, never from a zero list, `n = 1` to `5000`, and
+**every one is positive**, the minimum over the whole table being `lambda_1 = 0.09763614680951967118155`.
+The analyticity radius was established first by the argument principle:
+`sum_{n>=2}|a_n| n^{-2} = 0.26666394613` kills `Re s >= 2`, and the rectangles covering the
+Apollonius discs of `r = 0.9` and `r = 0.95` hold zero zeros.
+
+The controls are the result as much as the table is. The `xi` positive control reproduces the
+committed `zeta.li` table to `4.4e-28` over all 400 indices; `lambda_n(DH)` is bit identical across
+`r = 0.5, 0.7, 0.9` for `n <= 200` and across `r = 0.9, 0.95` for `n <= 2000`; the generating
+function matches Li's literal `n`-th derivative definition to `4e-27`; and an independent zero-side
+sum over 313 measured on-line ordinates plus 9 off-line quadruples below height 430 agrees to
+`1.14e-8`, with argument-principle box counts matching line zeros plus two per quadruple exactly,
+zero unaccounted, at `T = 100, 200, 300, 430`.
+
+A background fitted to the measured coefficients gives slope `-0.32530` against the derived
+conductor-5 value `-0.32561`, agreeing to `3.1e-4`. Feeding it and all fifteen known off-line
+quadruples in puts **the first negative index at `n = 328997`**, identical under four background
+variants, driven almost entirely by `R - 1 = 4.2006e-5` for the pair at `0.80852 + 85.69935i`,
+which is measured to be the global maximiser: no other off-line zero below height 90, none with
+`Re s >= 0.83` in `[90, 190]`, and the coefficient bound covers everything above `188.97`
+automatically. Grade: measured inputs, extrapolated conclusion, sixty-six times past the largest
+computed coefficient, and explicitly not a theorem. It sharpens `hunts/jensen_clock`'s hedged
+`n ~ 3.3e5` by 1.2 per cent without reusing the indicator that page calls useless.
+
+**The wall, priced.** At `n = 328997` the family needs about 1490 working digits and 670000 nodes,
+roughly 20000 core-hours on this calibration, against every efficiency door together being worth a
+factor of 5 to 10. The direct route cannot reach the onset. (Dated pointer, 2026-10-30: hunt
+#151 reached it, lambda_{328997}(DH) < 0 with every earlier lambda_n > 0, hardened, at 0.46
+core-hours, so that sentence holds only for this hunt's r <= 0.99 family; see `li_dh_onset_hardened/`.) Its doors also found a defect outside
+the hunt: `zeta.epstein.completed_dh` costs `0.58 s` per call at 142 digits against `0.092 s` for
+the same mathematics with `kappa` cached once per process, a factor of six from a precision-keyed
+`lru_cache` receiving a precision that varies with the distance from `s` to 1.
+
+Nothing bears on RH (`docs/08`).
+
+**Renumbered on landing, 2026-10-10.** Opened on the unmerged branch
+`claude/repo-hunt-content-2smbid` as #123 (its `RUNS.md` still says so), and landed as #128
+because main had since taken #123 to #126 and #127 is `euler_defect_axis` (#297). No front door.
+The entry above is the branch's text with only the number changed; what the landing check found
+is below rather than edited into it.
+
+**Checked on landing, 2026-10-10.** `test_li_dh_onset.py` recomputes the first four
+coefficients, the half-plane sum, both radius rectangles by the argument principle, the `xi`
+control at `n <= 60`, the background fit, the onset scan with its sensitivity table and the cost
+model, and checks the tables, the zero side and the dominance wedge against the artifacts, which
+a scratch re-run of every script reproduced (`RUNS.md`). Three corrections to the entry above.
+(1) "No `lambda_n(DH)` existed anywhere in this tree" is false: `scripts/18_dh_li_coefficients.py`
+has computed `n <= 24` since 2026-08-05 (`docs/07` section 4), and agrees with this table to
+better than `1e-12`; what is new is `n > 24`. (2) The "1.2 per cent" does not reproduce:
+`jensen_clock` recorded `330342`, and `328997` is 0.41 per cent below it; 1.16 per cent is the gap
+to this hunt's own zeta-shaped variant, `325229`. (3) Positivity is hardened only for `n <= 12`,
+where the zero side shares no code with the Cauchy route; for `13 <= n <= 5000` it is measured,
+with a radius-independence control, so the composite row is measured. (4) The `completed_dh`
+"defect" does not reproduce as a per-call cost: warm, on the contour at 142 digits, it costs
+`0.112 s` against `0.102 s`; the factor of six is the first call at each of two cached precisions,
+1.7 to 1.9 s each. Six further stated numbers, five in the doors and one in `RUNS.md`, did not
+reproduce and are marked where they are stated. Three methods are listed under "Seen and not
+admitted" in `docs/37`.
+
+### Hunt #127: one form per discriminant, not forty-one (`euler_defect_axis/`, 2026-09-10)
+
+**Status: settled, correction; repair applied by #296.** The composite-line discriminator is
+defined for a Dirichlet series with `a(1) = 1`, and a binary quadratic form represents 1 exactly
+when it is the principal form of its class group. Measured over the 41 rows behind `docs/34`
+table E7: `a(1)` is exactly 1 on the 14 principal forms and exactly 0 on the other 27. No
+rescaling repairs them: none of the 27 represents only multiples of its least represented value.
+The section's qualitative reading survives on the entitled rows and is checked there against
+`c(n) = Lambda(n)(1 + chi_d(n))`, which uses no recursion, to `2.8e-30`. The published
+non-principal numbers are not empty: they are exactly the composite defect of `1 + Z_Q(s)`,
+agreeing to `0.0` on all 27 rows, a series with no functional equation. The corrected axis is 0
+for class number one and `2.9608` to `5.0847` for the rest at cutoff 61, and `5.0196` to
+`10.5748` at cutoff 401 with the ordering moving by one adjacent transposition, so **the axis has
+no scale** and the family issue #93 proposes as "a defect axis from 0 to 36 with class number as
+the knob" is neither. An independent adversarial audit (`AUDIT.md`) attacked the claim eight ways
+without moving it and found eleven overclaims in the write-up, including a residual presented as
+an independent oracle when `R = |1 - a(1)| max|c(n)|` identically. The repair in `PROPOSAL.md`
+reached main through #296 on 2026-10-10, before the hunt did; its closing note records what #296
+did differently. `test_euler_defect_axis.py` (23 tests) recomputes every number the result page
+and front door state; one count in `RESULTS.md` section 2 did not reproduce and is marked there.
+Front door: `docs/40`. Nothing bears on RH (`docs/08`).
+
+**Renumbered on landing, 2026-10-10.** Opened on the unmerged branch
+`claude/repo-hunt-content-2smbid` as #119, the number its issue #93 comment of 2026-09-10 uses,
+renumbered there to #124 on 2026-09-16 after main took #119 for `lambda_dh_exact`, and landed as
+#127 because main had since taken #124 to #126. Its front door, numbered 38 on the branch, is
+`docs/40`. The rest of that branch is not landed.
+
+**Note, 2026-10-21.** "The rest of that branch is not landed" went stale the same day: the
+branch's other four hunts landed on 2026-10-10 as #128 to #131 (`li_dh_onset`, `epstein_height`,
+`quotient_exponent` and `claim_halflife`, in #298 to #301), each with its own renumbering note
+above. What the branch still held after that is settled by the landing of 2026-10-21 (#333).
+Its shallow-clone check in `scripts/science_preflight.py` landed, with the path that failed open
+fixed. Of its four `HANDOFF.md` records, the one on the three adversarial audits landed verbatim
+with a dated note (below, since `HANDOFF.md` is retired), and the other three are superseded
+by issues #217, #218 and #219, closed by #287 and #291. `zeta/li.py`'s coefficient cache `data/li_gamma_dps60_methodintegral_n128.json`,
+written during the `li_dh_onset` run and committed on the branch in `a9eba317a`, was not landed:
+`tests/test_li.py` states that every committed `data/li_*.json` table was checked out of band,
+and it names no check of this one. Nothing else on the branch is missing from main.
+(Stale since #348, 2026-10-26: `tests/test_li.py` no longer makes that statement, and asserts
+its absence; the committed tables are recomputed by the tests `zeta/li.py` names. The cache
+above was still not landed.)
+
+**Record (2026-09-10): three write-ups, three adversarial audits, and the pattern in what
+they caught.** Moved here from `HANDOFF.md` when that file was retired on 2026-10-22; the
+text below is as it landed there, including its landing note.
+
+- **Believed:** that a hunt which measures carefully, states its grade, records
+  its controls and ends with a doors section has done the work. Four hunts in one
+  session did all of that.
+- **Invalidated by:** giving three of them to separate agents with no part in
+  producing the result, told to break the claim rather than review it. **All
+  three claims survived. All three write-ups needed correcting**, and the
+  corrections were not typographical:
+  - `euler_defect_axis`: eleven overclaims, including a residual presented as an
+    independent oracle when `R = |1 - a(1)| max|c(n)|` identically, and rows
+    called empty that are exactly the composite defect of `1 + Z_Q(s)`.
+  - `quotient_exponent`: the headline. It compared a three-parameter free fit
+    against a one-parameter reading of a conjecture whose own source states it
+    with a moving constant. Fitted like for like, the conjectured exponents win
+    with one parameter fewer. Its stated reason for reformulating the programme
+    was also false: the form it replaced returns the same optimum to `2.7e-14`.
+  - `epstein_height`: the guard. Six planted faults, all passing, and a call it
+    allows returns `0.59` of the 4 digits it promised, because every rung held
+    the form fixed and so tested the leading term rather than the term the hunt
+    had just derived. Its title was wrong too: `zeta/heatflow.py` and
+    `zeta/core.py` already carry this kind of guard.
+- **The pattern, which is the reason this is a record and not three notes.**
+  Not one of the eleven-plus-four-plus-eleven corrections was an arithmetic
+  error. Every number in all three hunts reproduced. What failed each time was a
+  **comparison or a control**: a residual compared against something algebraically
+  forced to agree with it; a model compared against a version of its rival with
+  fewer degrees of freedom; a guard compared against faults that all varied the
+  same thing. A laboratory that checks its numbers and not its comparisons will
+  pass its own review every time.
+- **Now caught by:** nothing mechanical, and that is the honest state. What
+  worked is a separate agent, the write-up, the repository, and an instruction to
+  break it rather than read it. Three for three. The cheapest version of the
+  lesson, which does generalise: **when a control agrees with the thing it is
+  controlling, ask whether it could have disagreed.** Two of the three failures
+  are that question unasked.
+- **Justified conclusion:** the four control roles this tree already names
+  (rival, decoy, lesion, precision response) are about the *claim*. Nothing in
+  them looks at the *argument for* the claim, and all three failures here were
+  there. `hunts/*/AUDIT.md` carries each audit verbatim, including the attacks
+  that failed, because a list of only the hits reads as a review.
+
+> **Note on landing this record, 2026-10-21.** Ported verbatim from the
+> unmerged branch `claude/repo-hunt-content-2smbid` (commit `57cb2a5`). Its
+> three hunts are on main as #127 (`euler_defect_axis`, front door `docs/40`),
+> #129 (`epstein_height`, `docs/41`) and #130 (`quotient_exponent`,
+> `docs/42`). Read against their audits (`hunts/*/AUDIT.md`), three sentences
+> of the pattern paragraph do not hold as written:
+>
+> - "Not one of the eleven-plus-four-plus-eleven corrections was an arithmetic
+>   error." Two of `euler_defect_axis`'s eleven overclaims are miscounts:
+>   "forms in the published table 44" with "forms whose a(1) equals 0: 30",
+>   and "all thirty of the others", where the artifact holds 41 forms, 27 of
+>   them non-principal. Replacing those counts is the first item under that
+>   audit's "Corrections required", from its attack 7 ("check the write-up's
+>   own arithmetic", outcome PARTIAL BREAK). `quotient_exponent`'s audit also
+>   required a count fix ("the 21 positive rows", where `artifacts/fit.json`
+>   holds 20) and a memory figure twice what its own formula gives (`3.2 GB`
+>   for `1.6 GB`), though neither is among the four attacks its summary says
+>   landed. (`epstein_height`'s eleven is its audit's summary line, "Eleven
+>   landed"; ten of its seventeen attack headings read BROKE IT, and attack 3,
+>   headed held, also led to a correction.)
+> - "Every number in all three hunts reproduced." The counts above did not.
+>   The headline measurements did reproduce, in the audits and again in main's
+>   2026-10-10 landing re-runs (the probes' artifacts, the Epstein grid, the LP
+>   values). Some secondary figures did not reproduce as printed, in all three
+>   hunts, and each is marked where it is stated: one count in
+>   `euler_defect_axis` (`RESULTS.md` section 2, `docs/40` section 3), four
+>   numbers in `epstein_height` (two of them in `docs/41` section 3) and four
+>   on `quotient_exponent`'s result page (noted in `docs/42` section 5).
+> - "What failed each time was a **comparison or a control**". True of the
+>   failure the record names in each hunt (the residual, the model comparison,
+>   the guard's fault ladder), not of every correction: the miscounts are
+>   counting errors, and `epstein_height`'s audit (attack 8) also found a step
+>   in `law.py`'s derivation that cancelled a real term against nothing.
+>
+> So read the pattern as describing each hunt's main failure, not every
+> correction: the audits caught arithmetic too. One figure in the record is
+> also tighter than its source: "the same optimum to `2.7e-14`" is the
+> `N = 10^3` row, and over the four diagonal cutoffs the relative difference
+> runs from `2.4e-14` to `7.0e-14` (`hunts/quotient_exponent/RESULTS.md`
+> section 2). The branch's other three `HANDOFF.md` records of that day are
+> not ported: issues #217, #218 and #219, closed by #287 and #291, supersede
+> them.
+
+### Robin's inequality for 25-free integers (`robin_tfree/`, 2026-10-04)
+
+**Status: candidate, ordinary derivation, unreviewed, pending external verification;
+numerical step enclosure-carrying; inputs published and quoted. No RH or novelty
+claim.** Past Morrill-Platt's verified range `x0 = 29 996 208 012 611`, the primorial
+ratio `E(x) = log(e^-gamma prod_{p<=x} p/(p-1) / log theta(x))` is at most `2.481e-8`,
+using only Buthe's `x - theta(x) <= 1.95 sqrt(x)` and the BKLNW tables. The step that
+matters is an exact identity: Mertens' boundary term and the `log theta` denominator
+cancel to first order, where earlier papers bound them separately. Consequences, same
+grade: Robin's inequality for every 25-free `n > 5040`; for every `n > 5040` with
+`nu_2(n) <= 24`, `nu_3 <= 14`, ..., or `q^(nu_q(n)+1) < 4.03e7`; and
+`sigma(n) < (1 + 2.49e-8) e^gamma n log log n` for all `n > 5040`. A search on
+2026-10-10 (web, arXiv, zbMATH Open, citations of Axler 2023) found 21-free as the best
+published t-free result (Axler 2023), so the claimed delta is 21 to 25, recorded as a
+search and not as novelty. `t = 26` fails; the verified range is the binding
+constraint, and these estimates leave Robin's inequality undecided on the remaining
+integers (multiples of `M*`). Lemma 3(b),(c) and the use of the Buthe and BKLNW tables
+await outside review; the table transcriptions agree with the arXiv versions. Identity
+checked on real primes; 37 tests, which pin every derived number RESULTS.md states. See
+`robin_tfree/RESULTS.md`.
+
+### October 8 extensions (`oct08_extensions/`)
+
+**Status: written conditional candidates, with independent review artifacts.**
+The density extension replaces the earlier ninth-power interval target by
+seventh powers under the same zeta half-plane assumption, adding a published
+explicit zero-density estimate. The fixed Fourier network admits a parameter
+extension; its all-length consequence keeps the upstream exact-arithmetic
+compiler assumptions. Genus-aware partial counts and a failed primality
+certificate route retain their limitations and falsification examples.
+See `oct08_extensions/MISSION.md` and its `routes/` and `audits/` artifacts.
+No kernel verification, practical Fourier speedup or worldwide novelty is
+claimed. Source authentication and subsequent extensions are recorded in the
+route reports, separately from numerical replay.
+
+### Hunt #126: primes between consecutive ninth powers, given the 7/8 half-plane (`qrh_prime_powers/`)
+
+**Status: candidate, pending external review; ordinary written proofs, every
+numerical step enclosure-carrying, conditional on OpenAI's zero-free
+half-plane.** Given that zeta has no zero with real part above 7/8 (OpenAI's
+30 September 2026 preprint, Theorem 1.1; the October 5 paper proves 11/12),
+there is a prime between n^9 and (n+1)^9 for every n >= 1, against the
+unconditional record k = 86 (Lee, arXiv:2602.14340). Route: the exact explicit
+formula for a quadratic B-spline weight, zero sums bounded in closed form
+through explicit N(T) bounds, an Arb cover of 10 <= n <= e^100 with worst
+margin 0.825 (0.303 with no verified RH height at all), an analytic tail, and
+Pratt certificates for n <= 9. The 11/12 theorem alone gives 13th powers. The
+weakened abscissa 15/16 moves the threshold to k = 17 as predicted, and k - 1
+fails in each case from log n near 28.4 to 29.5. By-products: a prime in
+(x, x + (1/2) x^(7/8) log x] for x >= e^8, and |psi(x) - x| < x^(7/8) log^2 x
+/(128 pi) for x >= e^10. No review yet; no Lean. See
+`qrh_prime_powers/RESULTS.md`, which ends with the doors (k = 8 is where this
+method stops, unresolved rather than obstructed; explicit zero-density
+estimates are the door).
+
+### Hunt #125: explicit small witnesses from the 7/8 half-plane (`qrh_nonresidue/`)
+
+**Status: candidate, pending external review; proved given OpenAI, "The
+Quasi-Riemann Hypothesis", Sept 30 2026, Thm 1.1 (unreviewed input),
+enclosure-carrying numerics.** From the zero-free
+half-plane Re s > 7/8 a smoothed explicit formula with weight
+(n/x)^(1/4) log(x/n), zero sums bounded through the Hadamard identity at
+sigma0 = 2, gives: every nonprincipal character mod q >= 3 has a prime
+p <= (log q)^8 with chi(p) not in {0, 1} (tight at q = 3), and
+p <= (0.7 log q)^8 for q >= 5, with limsup constant at most (96 sqrt(3)/343)^8 = 0.0031; every
+odd composite n has a Miller-Rabin witness at most (0.7 log n)^8; and
+g*(p) <= (Lambda_p log p)^8 with an explicit sieve factor Lambda_p. The
+Oct 5 2026 paper's 11/12 half-plane alone gives (log q)^12. The
+exponents are not new (Montgomery-Vaughan 13.12, Guo 8 Oct 2026); no explicit
+constant was found in the searched set. Controls: exact tables to 10^7,
+OEIS record values, a weakened abscissa that moves the measured exponent to
+12 and 16, and a planted fault refuted by n(48473881) = 67. The exponent 8 is
+the wall of this information class (The doors). See
+`qrh_nonresidue/RESULTS.md`.
+
+### Hunt #124: an explicit class-number bound from the quasi-Riemann hypothesis (`qrh_class_number/`)
+
+**Status: candidate, pending external review; proved given OpenAI's Theorem
+1.1 (The Quasi-Riemann Hypothesis, Sept 30 2026, zero-free Re s > 7/8,
+unreviewed), by an unreviewed written proof whose every constant is
+evaluated in Arb.** Littlewood's short Euler product with two Cesaro cutoffs
+and Hadamard positivity for the zero sum gives, for every negative
+fundamental D other than -3, L(1, chi_D) >= 1/(10 log log |D|), hence
+h(D) >= sqrt|D| / (10 pi log log |D|): the constant the October 5 OpenAI
+paper calls computable and leaves uncomputed. A verified interval cover turns
+the bound into D(h) with h(D) <= h implying |D| <= D(h) (D(100) = 48 611 613,
+D(1500) = 12 409 254 457). An exact reduced-form sieve over all 3.77 * 10^9
+fundamental discriminants below D(1500), 39 minutes on one core and no GRH,
+then completes the imaginary quadratic class-number lists for every
+h <= 1500 (9 245 562 fields, largest |D| = 562 394 347), conditional only on
+Theorem 1.1 (h <= 1000 also under the October 5 paper's 11/12 half-plane,
+with c = 1/16). It reproduces Watkins' h <= 100 classification exactly and the
+GRH-conditional odd-h counts of Holmin and Kurlberg for all odd h <= 1500.
+Controls: the bound sits at least 3.89 times below every exact L(1, chi_D)
+for |D| <= 3 * 10^6; weakening the abscissa to 11/12 and 15/16 weakens it in
+the predicted way; the GRH specialisation matches Lamzouri-Li-Soundararajan.
+No explicit half-plane constant or even-h list beyond 100 was found in the
+search; that is not a novelty claim. See `qrh_class_number/RESULTS.md`.
+
+### Hunt #123: Linnik's constant 7/3 from the 7/8 zero-free half-plane (`qrh_linnik/`)
+
+**Status: candidate, pending external review (2026-10-08).** Uses OpenAI's
+Theorem 1.1 (no Dirichlet L-function vanishes in Re s > 7/8; Lean statements
+kernel checked here, argument unreviewed) as an input, not as something to
+audit. A smoothed explicit formula with height cutoff a small power of x, the
+input theorem removing every zero above 7/8, and Chen-Gupta-Li's single-modulus
+density estimate (arXiv:2507.08296v2, preprint) give, by an ordinary written
+proof, p(q,a) <= C(eps) q^(7/3+eps) for every modulus and class, effective, with
+psi(x;q,a) ~ x/phi(q) for x >= q^(7/3+eps), all but O(phi(q) x^-delta) classes
+reached by x = q^(7/6+eps), 30/13 for smooth moduli, and Goldbach numbers
+mod any q below q^(7/6+eps). On refereed density inputs alone the exponent is
+12/5, the value Wikipedia lists for the 7/8 theorem. The binding point is
+sigma = 5/7 (Ingham's mean value bound against CGL's q1^(1/3) term), so the
+half-plane is slack for any theta >= 5/7; exact exponent algebra is checked
+against a float grid and planted lesions. The conditional implication is in
+the literature (CGL Corollary 1.4 at h = x); nothing is claimed novel. Least
+primes for q <= 5000 are tabulated as a descriptive picture (max exponent
+1.83, at q = 5). Composite grade capped by the unreviewed input. See
+`qrh_linnik/RESULTS.md`, which ends with the doors.
+
+### Hunt #122: the second-DH tracked pair lands at 1.0876360002296, and the lower endpoint reaches 1.0876359 (`dh_minus_landing/`)
+
+**Status: probe, complete (2026-10-08); the parent's first door is priced and
+shut for this pair.** `dh_minus_heat` left `217/200 < Lambda_minus <=
+567009/320000` (narrow frame) and named a later rational heat time for the same
+conjugate pair as its first door. The pair's landing time is measured by two
+independent routes, an mpmath double-zero Newton solve (30 and 50 digits,
+agreeing to `4.6e-26`) and a float contour-moment discriminant tracker (two
+grids, within `5e-14` of the first): `t_c = 1.08763600022958693221796...`,
+`x_c = 7.5399442421673352...`, grade hardened, no enclosure. Five rational
+times below it, down to `10876359/10^7 = 1.0876359` (`1.0e-7` under `t_c`),
+carry the parent's Arb Taylor/Rouche disk decided positive on all four of its
+configurations, so the bracket becomes `1.0876359 < Lambda_minus <=
+567009/320000`, lower endpoint enclosure-carrying at the numerical step, the
+surrounding argument the parent's. The door was worth `2.636e-3`, `0.38%` of
+the gap. The pilot's second zero lands at `0.631` and binds nothing; no census
+of other pairs was run. The parent's second door (a sharper strip for the upper
+endpoint) is repriced from a number already decided in
+`lambda_dh_bounds/strip2_results.json`: worth `4.03e-4`, not rerun. Controls:
+known values, the recorded `217/200` disk rerun, the `t = 0` gate, two
+closed-form polynomial landings, three instrument lesions, and a 1% kernel
+fault that both tracking routes miss together (they agree to `1.4e-13` on the
+wrong function) and the Hurwitz zero-time identity catches (defect `1.2e-3`).
+No kill condition fired. Nothing bears on RH; the subject is a rival function.
+
+### Hunt #121: what moves under the 7/8 strip, priced (`qrh_conditional/`)
+
+**Status: conditional pricing, exact exponent arithmetic plus two measured
+heights; nothing here is a result, and the hypothesis is nobody's theorem
+(2026-10-08).** QRH(theta) is the claim, published by OpenAI on 2026-10-06 and
+replayed by no one known here, that every Dirichlet L-function is zero-free in
+Re s > theta, theta = 7/8 (and 11/12). (Update, later on 2026-10-08: replayed
+here, Lean's kernel and the independent NanoDa kernel accept the statements,
+`docs/38` section 7; the argument is still unreviewed by any person, so the
+pricing below keeps its hypothesis.) The hunt asks which of this tree's
+priced walls would move if it held, and keeps the hypothesis in every
+sentence. Under QRH(7/8): `prime_pair_error`'s rank-1 wall, the q = 1 mixed
+moment, moves from N^3 L^{-2H} to N^{11/4} L^4 and stops 3/4 of a power short
+of (31), which is RH-equivalent, so no fixed strip closes it; the completed
+bound (1) would move from a logarithmic saving to N^{35/12} L^6 by widening
+the major arcs to N^{1/12} (the hunt's own derivation, reviewed by nobody),
+still 11/12 of a power short of the target and 5/12 behind CHHL's
+GRH-conditional 5/2; Theorem A becomes W << N^{7/4} L^4, 3/4 short of (T);
+the ineffective constants become effective in principle. Rank 2 (Vaughan's
+bound), rank 3 in the square-root-arc configuration, the de Bruijn-Newman
+record (9/32 > 0.2, cited from the lab's reading of the claim, document 38 of
+the course), the simple-zero proportions, Lambda_DH and the Re(xi'/xi)
+equivalence do not move.
+The circle-method bootstrap theta -> (2 + theta)/3 drifts toward 1, never
+toward 1/2. Crossover heights against Johnston and Yang's explicit remainder,
+with the strip-side constant set to 1 by convention: log x = 35.11 (x about
+1.8e15) at 7/8 and 98.22 (about 4.6e42) at 11/12; on every height the
+prime-pair hunt has measured, the explicit unconditional bound is the smaller
+one. Li's criterion: a strip multiplies the per-zero growth exponent of a
+hypothetical off-line zero by 2 theta - 1 = 3/4 and bounds neither the count
+nor the heights of such zeros, so nothing usable at finite n. Every statement
+is void if the claim is withdrawn or refuted. `qrh_conditional/RESULTS.md`
+ends with the doors.
+
+### Hunt #120: where the quasi-Riemann argument spends its Euler product, and a rival that cannot pay (`qrh_rival_step/`)
+
+**Status: read and measured, 2026-10-08; no verdict on the paper.** OpenAI's
+family 003 (the lab's reading of the release is `38-the-quasi-riemann-claim.md`,
+on the branch `claude/openai-math-release-2026-10-06`, not yet on main) claims every Dirichlet and finite-order Hecke
+L-function over Q(sqrt(-3)) is zero-free in Re s > 7/8. The hunt asks where
+the argument uses that its target is a single L-function with an Euler product
+rather than a finite combination, and tests the step on the classical rival,
+an Epstein zeta function of class number above one. Reading: the continuation
+criterion (Proposition 2.1 of the 7/8 paper, page 8) is a shared lemma whose
+proof survives for any function with bounded reciprocal on Re s >= 2; the
+Euler product is consumed where that criterion's two estimates are made, at
+the Moebius identity 1/L_K^S = sum mu nu N^{-s} (11/12 paper, Section 3, page
+12) and at the scalar Euler identity, Lemma 7.1 (7/8 paper, Section 7.2, page
+53, used at (10.1) and (10.2) on page 71). Measured: for Q = x^2 + xy + 4y^2
+(D = -15), written in the paper's own vocabulary as
+zeta(s) L(s, chi_-15) + L(s, chi_-3) L(s, chi_5), zeros at
+0.92746 + 15.49663i, 0.91294 + 47.53316i and 1.02597 + 61.42280i, the last
+inside the region of absolute convergence, each hardened by two evaluation
+routes agreeing to 1e-25 or better, a lattice-route residual of 1e-41 where
+run, an mpmath winding of 1 and a segment-enclosed ball winding of 1 on
+python-flint; for D = -23 a zero at 0.95326 + 16.29022i on two routes. Each is
+a cancellation between two nonvanishing products of Dirichlet L-functions, so
+none is a counterexample (`docs/08` section 4.3): the rival lacks the
+hypothesis, its reciprocal's coefficients being non-multiplicative and
+unbounded (exact to 10^6). The Davenport-Heilbronn function has no zero past
+7/8 below height 300 in this hunt's scan. The v6 census
+(doi:10.5281/zenodo.23585903) lists six right-side zeros past 7/8 for
+0 < Im s < 20,000; its deepest is at 0.897750155 + 2442.53029247i.
+These catalogue coordinates are external input, not part of this hunt's
+original scan. DH has no Euler product, so these zeros do not contradict
+the single-L-function theorem under discussion.
+Controls: gamma_1 recovered to 2e-16, planted faults detected, the
+class-number-one form sees nothing. Scan ranges are stated as limits in
+`qrh_rival_step/RESULTS.md`, which ends with the doors.
+
+### Direct resolution attempt (`rh_resolve/`, 2026-10-03)
+
+**Status: unresolved RH attempt; Li enclosure withdrawn; the equivalence it
+records is classical.** Saved Li rows report positive lower endpoints for
+n = 1..58, graded measured: the hunt's own audit of 2026-10-04 withdrew
+their enclosure grade (complex modulus bound, outward rounding of the
+remainder and angle coverage unproved), and no repaired rerun exists
+(`AUDIT.md`, formerly `THEOREM.md`). `EQUIVALENCE.md` records, as an
+ordinary unreviewed argument, the classical equivalence of RH with
+Re(xi'/xi) > 0 on Re s > 1/2 (stated in `epp_herglotz/RESULTS.md`; see
+Lagarias, Acta Arith. 89 (1999), 217-234); it is neither new nor a proof
+of RH. A positive even Gaussian mixture has a measured non-real cosine
+zero. The log-concavity obstruction is conditional on an unproved uniform
+margin. Numbers quoted from the saved artifacts are pinned by
+`tests/test_rh_resolve.py`. No novelty claim.
+
+### Theta sums and Laguerre inequalities (`rh_theta_laguerre/`)
+
+**Status: unresolved RH attempt, ordinary proofs and numerical enclosures;
+external review pending.** Every fixed raw theta partial
+sum loses an endpoint cancellation and eventually violates the first
+Laguerre inequality, with remainder bounds given. For every fixed cutoff K,
+a positive-measure cosine transform satisfies all inequalities through K
+everywhere but has nonreal zeros inside the corresponding critical strip.
+The K=1 control's second coefficient is exactly -12/121 at pi. Neither is
+a zeta counterexample. The all-order positivity
+obligation for the full arithmetic kernel remains open. See
+`rh_theta_laguerre/RESULTS.md` for proofs, dependencies, and reproduction.
+
+The square-construction continuation tests two specific representations on
+the full theta kernel. The local score construction has a negative two-point
+Gram eigenvalue; the positive-average-of-shifted-squares construction has a
+negative integer-vector witness for a 24-point ratio matrix. Both witnesses
+carry Arb enclosures including all theta and integration tails. These are
+failures of the proposed representations, not negative Laguerre values or
+zeta counterexamples. Details: `rh_theta_laguerre/SQUARES.md`.
+
+### Central logarithmic moments (`central_moments/`, 2026-10-02)
+
+**Status: unresolved RH attempt, ordinary derivations and finite measurements.**
+The central logarithmic derivative supplies an explicit all-orders moment
+positivity obligation. Exact symmetric-measure controls show that raw moment
+positivity does not transfer, and that any fixed number of these matrix tests
+can pass despite off-axis zeros. Direct central derivatives and theta
+quadrature are compared at two precisions. Eight finite Arb matrix-sign
+enclosures have independent determinant checks. See the scoped derivation
+and reproduction commands in `central_moments/RESULTS.md`. No RH or novelty claim;
+external mathematical review remains pending.
+
+### Out-of-band envelopes for Weil window positivity (`oob_envelope/`)
+
+**Status: candidate, hardened by two independent implementations, pending
+external verification.** On the window `supp f ⊆ [-L, L]`, any correction to
+the Weil symbol at frequencies `≥ 2L` leaves the form unchanged, so the
+envelope constant in arXiv:2608.24827's one-stroke reduction can drop from
+`A_L = sup P_L` to `sup(P_L − H)` (theory lane, ordinary derivation, referee
+PASS). With it, for real even f:
+
+- support 1.6 (`L = 0.8`): `Q(f) ≥ 1.1579e-17 ‖f‖²`, Zhu's window with a
+  sharper constant and half the matrix;
+- support 2.38 (`L = 1.19`): `Q(f) ≥ 5.7178e-48 ‖f‖²` (numerics GL-96 route
+  `≥ 5.71789230595e-48`, referee Clenshaw-Curtis-192 route `> 5.7179e-48`,
+  N = 500 even Legendre modes, T# = 500, all error terms enclosed).
+
+For real odd f at support 2.38 (`L = 1.19`, N = 500 odd Legendre modes,
+T# = 500, the same sine:16 envelope, all error terms enclosed): numerics
+GL-96 route `Q(f) ≥ 3.42853488205e-44 ‖f‖²`, referee Clenshaw-Curtis-192
+route `Q(f) > 2.99e-44 ‖f‖²` (1280-bit Arb; formulas and shift frozen
+before any worker code or artifact was read, though the brief disclosed
+the worker's endpoint; verdict PASS). The odd reduction was derived by the
+numerics worker and independently re-derived by the referee. Parity and
+real/imaginary cross terms cancel, so the even sector is the binding one:
+`Q(f) ≥ 5.7178e-48 ‖f‖²` for every complex `f ∈ L²` with
+`supp f ⊆ [-1.19, 1.19]`. That composite is a candidate, hardened by two
+independent implementations that share python-flint, resting on ordinary
+derivations, pending external verification. The `L = 0.8` line remains a
+real even statement. No window claim found in the searched literature
+exceeds half-width 17/16 (Liu, unrefereed); Zhu withdrew his own `L = 1.19`
+claim. The threshold stays doubly exponential (the best out-of-band
+constant grows like `e^L`), so this is a fixed-window result, not a route
+to RH. Methods: `docs/37-methods.md` (out-of-band envelope lemma;
+residual-enclosed shifted Cholesky). Record:
+`oob_envelope/numerics/RESULTS.md`, `oob_envelope/theory/RESULTS.md`,
+`oob_envelope/referee/REVIEW.md`, `oob_envelope/referee/ODD_REVIEW.md`.
+
 ### Weil positivity propagation across window size (`weil_propagation/`, 2026-09-23)
 
 **Status: open.** Asks whether positivity of the truncated Weil form on a
@@ -80,7 +1128,60 @@ Davenport-Heilbronn, whose form turns negative at `c = 31`
 refuted. Two workers: measurement of ground-state transport between windows
 in `weil_propagation/numerics/` and literature plus candidate lemmas in
 `weil_propagation/theory/` (branch `teal-sea/weil-propagation-theory`).
-No RH claim.
+No RH claim. The numerics branch also carries, under
+`rogue_frontier/weil_trunc/`, a DH feasibility gate (`THEOREM_FEASIBILITY.md`,
+`DH_DICTIONARY_CONSTRUCTIVE.md`, `gate_checker.py`): a hardened witness (the
+negative even-sector eigenvalue at `(c, N) = (31, 60)`) plus a Guinand-Weil
+dictionary argued for DH, which together force an off-line DH zero. Grade:
+ordinary argument, internally reviewed, pending external verification. The
+conclusion is classical (Spira 1994); only the route is the lab's.
+Lane `weil_propagation/ghost_zeros/` (2026-10-21, preregistered in its `PREREG.md`): at band N = 128, DH's even ground-state transform has exactly one zero with |Im z| <= 1/2 over the on-line gap (83.109, 87.647), real and 0.019 to 0.035 above the off-line ordinate 85.699, at each of the seven preregistered windows from c = 29 to 47, on both sides of the even sign flip at c = 30.647, and an exploratory scan finds a zero within 0.3 of that ordinate at every scan window from c = 15 on; removing the off-line quadruple's term removes it, an on-line sham does not, zeta has no zero in its gap, and Epstein (1,1,6) shows the same at its own off-line zero; hardened counts for the band-128 matrix only, no continuum or RH claim (`weil_propagation/ghost_zeros/RESULTS.md`).
+
+**Update, 2026-10-26 (`weil_propagation/c4_s2/exact_gram/`, branch
+`hunt/c4-exact-gram`).** The compute sweep resumes C4 at S = {∞, 2}, whose
+c = 2.9 negative count 4, 10, 20 at N = 8, 16, 32 is graded by a response
+band, not a bound. The exact-Gram ball rebuild that would close
+bound_quad/'s E2 is priced on the box. One 280-mode block costs 258 s at
+dps 40, and the full rebuild is estimated at about 155 core-hours, which fits
+7 GitHub Actions jobs. It has not run. Its reading and decision table were
+committed before any rebuilt row existed (`PREREG.md`). The (U-S) gate
+now also refuses Davenport-Heilbronn, by an exact composite atom at n = 6.
+A first pass at the truncation lemma finds the bound_trunc/ route obstructed
+on the full window space (at least 0.13 at 280 modes against the 1.18e−2
+scale) and open on continuous windows (0.0063). No RH claim.
+Later the same day: the a priori bounds P1 to P3 close (the s-rule was
+changed to a uniform trapezoid by a dated amendment, before any row). G_z
+closes, and its identity check caught a float-endpoint defect. G_b's
+integration-by-parts regions remain, so the run waits on them. The tail-mass
+step closes as a Poisson identity, which re-prices the rebuild at about
+28 core-hours.
+Third unit: P4 closes (G_b's integration-by-parts regions, each checked
+against quadrature with a planted fault), lifting PREREG row D0's
+precondition. A disk-backed mode table fits four workers per runner. The
+calibration run is asked for, not yet run.
+Fourth unit: the calibration ran on GitHub Actions (run 40342895119,
+success). Measured there: the Gram took 13.1 core-hours in 24 unbalanced
+parts, and an s-block of 128 nodes took 841 to 932 s with four processes
+per runner. The Gram (20 MB, by sha256) is committed for reuse. The full
+rebuild is sized from these figures at about 104 core-hours and 11 hours
+wall, and it is asked for, not yet run. No ΔT number has been read.
+2026-10-27: the full rebuild ran (run 40371181784, success, 12 h wall,
+132 CPU core-hours). The headroom rule was broken: one job ended 4 percent
+under the 350-minute cap, mostly through contention between replay blocks.
+[withdrawn 2026-10-27, see correction below] PREREG row D1 holds at c = 2.2, 2.5 and 2.9. ε_q is a bound, at most
+9.2e−4, 13 to 18 times below the 1.18e−2 scale. At c = 2.9, C_8, C_16 and
+C_32 at ε are 5, 11, 23 on the full space and 3, 8, 20 on V_4. These are
+statements about the 280-mode object R^(280) only, since the truncation
+bound ε_t is null and D3 is not read. Grade: exact inertia and ball
+enclosures, resting on unreviewed derivations (BOUNDS.md P1 to P4). No RH
+claim.
+Correction, later on 2026-10-27: "ε_q is a bound" above is withdrawn. A
+review found that the code's Gauss bound was the (n + 1)-point bound used
+for n-point rules, so the quadrature radii, and ε_q, were up to 225 times
+too small. The D1 reading and the counts above are not established, and E2
+is unresolved again. A rerun at 13 nodes per panel, where the corrected bound
+equals the old radii, was launched on Actions and has not been read
+(`exact_gram/BOUNDS.md` s5, `RESULTS.md` correction, `RUNS.md` s12).
 
 ### Second Davenport-Heilbronn heat flow (`dh_minus_heat/`)
 
@@ -158,6 +1259,16 @@ See [the construction, proof, and remaining doors](quotient_certificate/RESULTS.
 
 ### Four-point pressure tuning (`four_point_pressure/`)
 
+**Kernel-checked at the pinned revision, 2026-09-28.** The Hermes build at
+`5522b963` discharges the four-point bound at `c = 2330/10^6`, `m = 432`,
+`p = 2500`, with coefficient approximately `0.6728603588`. The 49 build
+receipts and six axiom reports are preserved in `four_point_pressure/evidence/`;
+source hashes were independently reconciled during integration. This is a
+lab build, pending external verification, not a new Palomar registration.
+See `RUNS.md` and `PALOMAR-READINESS.md`.
+
+The following paragraph records the September 5 disposition:
+
 **Status: closed exploratory record; complete Lean check canceled.** Exact
 parameter substitution and an emitted-source preflight accompanied a candidate
 near `0.6728603588`. The dependency build was canceled before any candidate
@@ -214,6 +1325,23 @@ identity-plus-heuristic is the one statement recorded as worth proving. The Gold
 analogue is Bhowmik, Halupczok, Matsumoto and Suzuki (Mathematika 2019); nothing here is
 claimed new.
 
+**Later passes, noted 2026-10-21.** The status line above covers the first two passes
+only. The third pass (2026-09-06, `RESULTS.md` sections 14 to 19, audited in `REFEREE.md`)
+proves Theorem A, T(N) = I(N) + O(N^{Theta + Theta_chi} log^4 N) under no hypothesis,
+whose interesting case is conditional on RH for zeta and for L(s, chi_3), and Theorem B,
+E(N) = Omega(N^{1 + 2 Theta_chi - eps}), unconditional and informative only if GRH fails
+for L(s, chi_3). Both are written proofs on cited lemmas, corrected and independently
+audited, not kernel-checked and not claimed novel. The fourth pass (2026-09-20,
+`FINAL_ACCEPTANCE.md`) found no new bound and is an attempt unresolved.
+`THEOREM_B_FORMULA_REPAIR.md` (2026-09-20, landed 2026-10-21) replaces the defective zero
+expansion of `THEOREM_B_SEQUENCE.md` with a truncated explicit formula, Proposition 3,
+derived, reviewed at `95ae36b` (finding R1 against its statement), revised, and cleared
+by a targeted follow-up review of `3006ef2`. Its Theorem 4 removes Theorem B's
+eps along a closed-form sequence only under an isolated witness zero, which implies that
+GRH fails for L(s, chi_3), and Theta < Theta_chi; the unconditional case is unresolved.
+This note does not index every file in the directory. Nothing here bears on RH
+(`docs/08`).
+
 ### Hunt #119: is Lambda_DH exactly Delta^2/2? (`lambda_dh_exact/`)
 
 **Status: OPEN, theory phase only (2026-08-18).** Asks whether Hunt #61's
@@ -266,6 +1394,88 @@ screen flags is [228, 248], which holds the pair at gamma = 240.4046 that
 **Renumbered from #52 on 2026-09-12.** The hunt was opened on a branch that
 had not yet seen this case log's growth past #52, and main took that number
 for `r_e2ee73/` first; the directory name never changed.
+
+**Resumed 2026-10-26 (compute sweep, branch `hunt/lambda-dh-exact-resume`),
+same number.** First wave in the recorded resume order: decide the
+height-10^6 zero on both ball backends, run `stage_locate` on the low screen's
+21 windows and give `screen_hi` an explicit artifact state, evaluate P2 and
+kill condition 2 as written, then price the census to 10^4 and 10^5 before
+spending on it. Scope and gates are appended to `MISSION.md` section 8;
+outcomes are appended to `RESULTS.md` as dated sections. Correction recorded
+on resumption: the decided floor is 36/625 = 0.0576; 0.05765 is a measured
+landing, not a decided one.
+
+**Status after the first resumed wave (2026-10-26): OPEN, Lambda_DH bracket
+unchanged.** *Decided, both ball backends* (Arb and a hand-rolled mpmath.iv
+Euler-Maclaurin, argument-principle counts of exactly one zero in exact
+rectangles, planted faults flipping the 10^6 count and, in the tests, one
+recounted low zero): the height-10^6 zero, y0 in [0.3583118516, 0.3583118666]
+(rounded outward), and each of the 21 zeros with beta > 0.85 that the float
+screen found below 10^4. That these 21 are all such zeros is measured, not
+decided.
+*Decided, Arb only*: no zero with beta >= 0.90 for |t| <= 10^4. So **P2 is
+refuted** (y_max(10^4) is in [0.39775014, 0.40), against [0.40, 0.52]) and
+**kill condition 2 fires**, withdrawing the stage-6 depth law and P1's
+stronger band, P4's point and P5's location, which were derived from it.
+*Measured* (N-body ODE landings, control +0.024 percent on the floor pair,
+21 of 21 windows accounted): no pair below 10^4 lands above 0.0576518; P3
+holds (0.986 of the model at the deepest pair); **P6 is refuted** (d/h mean
+0.95, 10 of 20 new pairs in [1.1, 1.8]); P8 is not observed (0 of 21); kill
+condition 1 does not fire. `screen_hi` was finished on a copy (111 zeros in
+[10^4, 10^5], deepest y0 0.437 at gamma 49688, measured), and the recorded
+`complete: false` artifact is marked superseded. A targeted check (not a census) landed eight of the nine pairs with y0 > 0.40 in [10^4, 10^5]: best 0.04902, none near the floor, so P5 stays unresolved with measured evidence against and kill condition 4 does not fire on what was measured (as of that check, 2026-10-26; the census below supersedes both). A slip
+inherited from `flow_repair/NOTES.md` (y0 = 0.3695261 for the floor pair;
+the value is 0.3695306) is recorded, not propagated (first wave, 2026-10-26;
+the follow-up below corrected it in this hunt's code and data, and `RESULTS.md`
+section 8.9 holds the corrections). The full 10^5 census
+(about 15 core-hours) is estimated and not run (first wave, 2026-10-26; it ran
+later that day, below). *Follow-up, same day:* `test_lambda_dh_exact.py` pins every decided and measured number of `RESULTS.md` section 8 and every verdict against its artifact, with real two-backend and Arb recomputations whose planted faults are shown red (31 fast tests, 32 in both tiers). Three more slips of the same kind (pairs 2 to 4) were found and all four corrected in this hunt's files; `flow_repair/NOTES.md` still carries them. The per-pair d/h refit of the shave model fails as a plug-in (rms 0.393 against the frozen 0.160), and the d/h it would need tracks the measured one at r = 0.967, pointing to a two-sided gap (measured). *Units 3 and 4, same day:* the two-sided gap, run against its pre-registration, improves on the frozen model but does not pass (rms 0.112; out of sample 0.154). The census over [10^4, 10^5] ran on GitHub Actions. Attempt 1 was void by its own kill condition K-d, which exposed `stage_locate` accepting roots outside the counted box (16 of 282). Attempt 2, on guarded code, was valid: 170 of 170 pairs accounted and landed, none above 0.0576518 (largest 0.04902). KC4 does not fire up to 10^5, P5 is refuted up to 10^5 (within the screens' coverage; `RESULTS.md` section 8.15 states the scope and a stronger reading) and P8 is not observed (0 of 21 below 10^4, its registered scope; this read 0 of 191, which pooled 170 pairs above 10^4), all measured. The audit under the guard changed one recorded root (screen_hi) and no claim. *Review, same day (`RESULTS.md` section 8.16):* every decided decimal interval is requoted rounded outward (printed to nearest, several were not enclosures); the Arb-versus-iv cross-check of the 10^6 zero is rerun on exact endpoints, because the recorded float version could not fail, and the enclosures intersect at all three points; the in-place slip corrections to registered text are reverted, with the corrections kept in `RESULTS.md` section 8.9; P4 is unresolved with evidence against; and two latent fail-open paths in the census evaluation are recorded as known limits. No verdict moves.
+
+*Owner decision, 2026-10-31:* P4 is **refuted**, measured. `flow_repair/`'s
+census sweep (#383) landed every v6 pair below 10^4 with the same ODE, which
+supplies P4's missing antecedent, and the best landing is not raised: the
+floor pair stays first and the runner-up is 3.1 percent below it. P8 stays
+unresolved, since the closest margins are below the ODE's match to the flow.
+`RESULTS.md` section 8.17.
+
+### Hunt #144: a finite reversal-closed adversary excludes the recorded pressure target (`reversal_minimax/`, 2026-09-04)
+
+*Numbered on landing, 2026-10-21.* Opened unnumbered on 2026-09-04, when
+this entry read "Reversal minimax probe", and landed by merge from
+`docs/simple-zero-research-target`, so its commits `7415efa1b`, `1c4625b04`
+and `43217587d` keep their hashes. #136 to #143 were held by other open
+hunts and same-day landings (this landing first took #143, which a
+concurrent landing of `support_fcffa3b9/` had also taken), so this
+entry takes #144.
+
+**Status: candidate refuted at the stated scope (`ALIGNMENT.md` section 5,
+disposition 1); hardened numerical leaves inside an unreviewed ordinary
+derivation, pending external verification. No new zeta proportion is
+claimed.** Whole-laboratory structural scout of the pressure optimization's
+reversal symmetry. At AMTOPA's fixed 17-term window and total pressure
+B = 93/23000, a finite mixed adversary (seven rational gap vectors from
+`amtopa_ceiling/`'s saved 2,200-cut pool, each with its reversal) bounds the
+supremum over the whole pair-weight and pressure polytope of inf_g F by
+182022320819207/23000000000000000, below 0.007914014. That excludes
+`amtopa_ceiling/`'s recorded endpoint 0.007916857810 and the targets
+19791/2500000 and 19786/2500000, for asymmetric coefficients too, and only
+for that window and B. The leaves carry Arb enclosures at 128 and 256 bits,
+agree with an independent mpmath quadrature at all 148 distances, and
+combine in exact rational arithmetic. `Symmetry.lean` (the averaging and
+budget deductions) has never been run through Lean, so nothing here is
+kernel-checked. `amtopa_ceiling/` section 7.7 withdrew the same endpoint on
+2026-09-06 by a different route; this bound agrees with that hunt's later
+bracket [0.0079107, 0.0079111939]; it is looser than that bracket's upper
+end, a float LP value, but enclosure-carrying. A counting audit shows the
+bridge's early span estimate overcharges pressure: an interior gap lies in
+(n-1)(m-n+1) local windows across all blocks, but the estimate charges it
+(n-1)(m-1) times. Its projected gains, 5/904171
+on the registered four-point coefficient and 80/14366681 on main's later
+m = 432 build, which still uses the coarse count, are candidates awaiting a
+replacement assembly. `RESEARCH_TARGET.md` records a proposed
+higher-correlation direction and the elementary bound H*m/(m-1) on the
+capped assembly. See [the results, the counting audit and the
+doors](reversal_minimax/RESULTS.md).
 
 ### Hunt #114: one Epstein value, checked against a route that does not cancel (`support_e6241336/`)
 
@@ -422,6 +1632,242 @@ and strip-blind; odd factor, strip-capable and never a Gram kernel. The gain is 
 lattice-spacing artifact (stable from h = 1/16 to 1/64), and every finite-X kernel, control
 included, is negative beyond X. Worked as a node board from `board.json`; the first task is the
 numerical falsifier, which #110 ran but did not commit. Either answer closes the hunt.
+
+### Hunt #141: the bandwidth dial was physical all along (`short_interval/`, opened 2026-09-12)
+
+*Renumbered on landing: opened on branch `claude/email-check-4vxjvb` as #119,
+which main had taken for `lambda_dh_exact`. Of the next numbers, #138 and
+#139 went to other landings the same day (`mobius_orbits/` and
+`seven_eighths_pin/`, on their landing branches) and #140 was left to the
+landings still in flight, so this entry takes #141.* Landed 2026-10-31 (prepared for a landing on 2026-10-21 that waited as draft PR #330) by
+path from that branch at `4336606`, not by merge.
+
+**Status: open, draft stage; nothing here is promoted.** Grades: Theorems A
+and B of `short_interval/PROOF-DRAFT.md`, an unconditional short-interval
+proportion of simple on-line and of distinct zeros of `xi'`, are a
+**candidate**: an ordinary derivation by the hunt's own sessions, unreviewed
+(the adversarial pass reviewed the gate audit, not the draft), not refereed,
+not kernel-checked, pending external verification. The constants are
+**hardened** (exact rationals plus a proved series tail, with an
+enclosure-carrying control) for one degree-6 window per bandwidth; the
+optimum at each bandwidth is **float grade**. The three findings are
+**measured** or **derived**. Dispositions: two routes closed on analysis (the
+`Phi_3`/`Phi_4` transplant and window re-optimization); the band-edge route
+**unresolved**, since the logged search found no unconditional upper bound on
+`F` beyond the band and the hunt's own unreviewed arguments obstruct only two
+restricted classes (phase-dropping and sieve arguments), which does not show
+that no bound exists; the configuration-ceiling route re-scoped and not run,
+because the LP in this tree measures the window optimum.
+
+Opened 2026-09-12 after Biao Wang's arXiv:2609.07918
+(posted 2026-09-07) reached the laboratory five days late and by way of an
+unsolicited email from Luke Kenneth Casson Leighton, a member of the public,
+rather than any mechanism in this tree
+(`short_interval/CORRESPONDENCE.md` records and credits their two contributions). Wang proves
+unconditionally that zeros in `(T, T + T^theta]`, `0 < theta < 1`, are simple
+and on the line in proportion at least `c(theta) = 2 - C_theta` and distinct in
+proportion at least `3/2 - C_theta/2`, with
+`C_theta = theta/2 + (1/sqrt 2) cot(theta/sqrt 2)`.
+
+**Finding one, measured: the tree already computes his curve.**
+`hunts/frontier_map/frontier.py:zeta_H_closed`, taken from the source paper's
+eq. (7.4), equals Wang's `c(theta)` to 1e-16 at five bandwidths and crosses
+zero at `0.5501939647441547`, his printed `theta_0`. The same module's
+`Hd = (1 + H)/2` is his distinct companion. **Both constants in his Theorem 1.1
+were already being computed here.** What his Theorem 2.2 adds is that the dial
+is physical: `frontier.py` holds bandwidth as a hypothetical "capped at 1 by
+the Rudnick-Sarnak / Montgomery support restriction", and Theorem 2.2 (valid
+for `supp g` in `[-lambda, lambda]` with `lambda < theta` strictly, the
+counterpart of BGSTB's Lemma 5) says bandwidth theta is exactly what counting
+in an interval of length `T^theta` buys. **The lab's dial and his exponent are
+the same number.** A reading of existing material, not a new result.
+
+**Finding two, closed on analysis: substituting `c(theta)` into `Phi_3` and
+`Phi_4` is dead, and the reason is the second moment.** In the coordinate the
+problem is affine in, `R = 2 - c`, which is the normalized second moment,
+`Phi_3` reads `R -> 1.001343 R - 0.002019`: a fixed absolute gain against a
+**relative 0.134% of whatever second moment it consumes**, while
+`R(theta) = 1/theta + theta/3 - ...` diverges like `1/theta`. The overhead is
+proportional to the one quantity that blows up in a short window, break-even
+is `theta = 0.8082`, and no re-optimization repairs it. Independently there is
+no analytic footing: the band is `(-theta, theta)` open and strict while the
+bridges read `[-1, 1]` with no free half-length in `famlib.py`, and the
+bridges are dyadic, 21 occurrences of `2 * T` in `Bridge/Main.lean` alone
+(**corrected 2026-10-21**: 21 lines, 28 occurrences) with
+`S8`, `S9` and `S15` absorbing errors against `N(T, 2T)`. **A per-block error
+absorbed against `N(T,2T)` and reappearing against `T^theta log T` carries a
+hidden `T^(1-theta)`**, and that hazard recurs on every route here.
+
+**Finding three, measured: window shape is worth nothing.** Writing the
+functional as `R = A(phi)/lambda + lambda B(phi)` with
+`A = int phi^2/(int phi)^2 >= 1` by Cauchy-Schwarz, flat iff equality, the flat
+window gives `R = 1/lambda + lambda/3` exactly, threshold the root of
+`theta^2 - 6 theta + 3 = 0`, that is `3 - sqrt 6 = 0.5505102572`. Against
+Wang's optimal `0.5501939647`, **the entire value of the Montgomery-Taylor
+window over a flat one is 3.2e-4 of threshold**, with the gap scaling as
+`lambda^3/180` (measured). So at `theta = 0.55` the whole window-shape game is
+worth about `9e-4` and an n-point share of it about `4e-5`. **Wang's `c(theta)`
+already is the re-optimization.** This kills a recommendation an earlier draft
+of the brief made.
+
+**The routes, ranked in `MISSION.md`.** (1) **The xi-prime arm**, the one place
+the tree holds something the field does not: `frontier_map` computes the
+Farmer-Gonek-Lee `F_1` landscape too and **Wang does only zeta**. Measured with
+`F_1` calibrated against two published Alpöge-Furman Remark 7.1 figures
+(`0.858384` against `0.85838`, `0.929192` against `0.92919`), the `xi'` curve
+sits `+0.11` to `+0.20` above zeta at every bandwidth and stays non-vacuous to
+`0.51332` where zeta dies at `0.55019`. Gated on a dyadic-average audit of the
+`xi'` derivation. (2) **The bandwidth-theta configuration ceiling**, computed
+nowhere; the bandwidth-one number is `0.6818286874638` against a window optimum
+of `0.6725007`, headroom `0.00933`, and the theta version is the stopping
+criterion for the whole axis and the best formalization target, since a cap is
+what this lab produces and others do not. (3) **The price of the band edge**,
+below. **Corrected 2026-10-21**: withdrawn, "and the best formalization
+target, since a cap is what this lab produces and others do not". Others do
+produce one: Alpöge-Furman arXiv:2608.13637v2 §7.2 gives the bandwidth-one
+ceiling `p_0 <= 0.6818287` (`MISSION.md` §7, checked against the paper the
+same day). What holds is that the logged search found no bandwidth-theta
+ceiling, and which target to formalize is an allocation decision, not part of
+this record. "Computed nowhere" and "the one place the tree holds something
+the field does not" carry the scope of the search verdict below: not found in
+the logged search.
+
+**A door nobody had priced.** `hunts/outband_certificate/RESULTS.md` states the
+reason for bandwidth one: "`F` has no unconditional upper bound outside the
+band, so bandwidth one is forced". That names the input and does not price it.
+Priced in `landscape.py` by capping `F <= B` beyond the band and **checking the
+minimizer's sign**, since a sign-changing minimizer is outside Lamzouri's class
+and its value is not a bound: `B = 2` at `L = 1.2` gives `0.760859`, and
+`B = 20` on a sliver of width `0.05` still gains `0.0142` against the `0.00933`
+headroom (**corrected 2026-10-21**: `0.0141`; `landscape.py` gives `0.686561`
+for that cell against the baseline `0.672508`, a gain of `0.01405`, or
+`0.01406` against the exact `0.6725007`, still above the headroom, and
+`test_short_interval.py` now pins it). Mechanism: a linear shadow price,
+`c'(1) = (1/2)cot^2(1/sqrt 2) = (3/2 - H)^2 = 0.6847550854111`, against
+quadratically small out-of-band mass. **Not established: that a constant `B`
+exists unconditionally.** Positive definiteness gives only `F(alpha) <= F(0)`,
+which grows like `log T`. Note the direction, which hunts #110 and #118 had the
+other way round: they priced out-of-band **positivity**, a lower bound, and this
+method needs an **upper** one, so positivity is wrong-signed information and the
+`+0.0068` is best read as the price of removing RH. Hunt #118's closure stands
+and `MISSION.md` §10 says so; §8 is a different object.
+
+**Three readings retracted the same day**, kept in `RESULTS.md` §5 rather than
+deleted: that the closed form was the hunt's finding (it is Wang's Proposition
+4.1 (4.2), and already in the tree); that `PALOMAR-2026-08-21-000004` is its
+`lambda = 1` case (it is not, and the error conflated the tree's two different
+constants both named `c*`, the zeta one with kernel `|alpha|` and the `xi'` one
+with `F_1`, which would have sent a session to formalize a generalization of
+the wrong theorem); and the window re-optimization killed by finding three.
+
+**Corrections owed the tree**, with fixes in `MISSION.md` §11: `docs/35`
+predated hunt #118's closure and read as open (done: corrected on main in
+PR #286, 2026-10-09); `docs/35` and
+`hunts/outband_intake/RESULTS.md` disagree (`+0.0068` with error `2.2e-3`
+against `+0.0065` with `1.8e-3`); `references/papers.md` carries **no entry at
+all** for Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh, whose Lemma 5
+is the arithmetic engine of this whole line of work; and
+`hunts/frontier_map/RESULTS-frontier-map.md` should record that its landscape
+now has a theorem attached at each bandwidth.
+
+**Two literature searches, run the same day and logged in full in
+`RESULTS.md` §4** (34 and 21 query strings, about fifty papers opened,
+citation graphs from Semantic Scholar). *Xi-prime in short intervals:* **not
+in the literature** as a function of theta, conditional or unconditional;
+the near-miss is Conrey 1983 and Rezvyakova 2005/2006, who already work in
+sub-dyadic windows `U = T (log T)^(-10)` with simple on-line proportion
+about `0.413` at `k = 1`, so the honest claim if the route succeeds is "first
+power-length statement, as a function of theta", never "first
+short-interval". The `xi'` prime side has **no published statement**; it
+exists only as Lean code (`anthropics/formal-math`, `zeta23/Zeta23/XiPrime/`,
+`XiEF` and `CoeffMoments`, dyadic, every `lambda < 1`), citing an unpublished
+write-up, and that pair is what a short-interval theorem must localize the
+way Wang localized BGSTB's Lemmas 3 to 5. *Upper bounds on `F` beyond the
+band:* **none unconditionally** beyond `F <= F(0) ~ log T`; under RH the best
+integrated bound (Carneiro-Chandee-Chirre-Milinovich arXiv:2108.09258 Thm 10)
+is `7/8 + (5/4) delta + ...`, which tends to `7/8` and not to zero because
+delta spikes in `F` past the band cannot be ruled out. The obstruction the
+hunt derives for sieve arguments past `alpha = 1` is prime-pair correlations
+at second order, blocked by parity in every sieve, and phase-dropping
+arguments cannot give `B delta < 1`. **So the band-edge door is priced and
+unopened**: no bound was found, which leaves the attempt unresolved rather
+than shows it impossible, and the two class obstructions are derived here
+and unreviewed. The price is kept so the next person to derive it knows what
+is behind the door and which arguments cannot open it. **Corrected
+2026-10-21**: the `xi'` verdict, "not in the literature", states an absence
+the search does not establish, and is rescoped to "not found in the logged
+search", as the band-edge verdict already was: the search did not open six
+sources, and eight arXiv API queries and two Semantic Scholar searches never
+ran (`RESULTS.md` §4.1). "No published statement" for the `xi'` prime side
+carries the same scope, and so does "first power-length statement", which
+until those checks are made supports no more than "no earlier power-length
+statement was found"; "never 'first short-interval'" stands, since it rests
+on papers that were found and read.
+
+**The gate passed, 2026-09-12, with conditions** (`hunts/short_interval/AUDIT-dyadic.md`,
+kept verbatim). A statement-by-statement audit of `anthropics/formal-math`
+at commit `fbdc36bb` inventoried every dyadic use in the `xi'` development
+(35 proof steps, 10 interface statements, 7 definitions) and found none that
+uses the dyadic structure to produce a main term: every use is cosmetic or an
+absorption with a named exponent, the exponents being exactly Wang's own
+condition `lambda < theta` and the end-strip condition `theta > 1/2` (free in
+the whole non-vacuous range). **The hazard the brief named is refuted**: the
+`D_1` corrections enter through a range-free arithmetic identity. One
+framing correction to the brief: the development uses no zeta
+pair-correlation input at all, so Wang's Theorem 2.2 is the template for
+localizing the `xi'` second moment, not an input to it. Missing are two
+statements whose proofs already exist (the short-window zero count and the
+short-window `mu`-integrals), and the bandwidth-theta constants must be
+enclosed by ball arithmetic before any number is stated. The eight-step
+proof outline, each step naming the Lean lemma it localizes, is in the
+audit's §6.
+
+**The audit was attacked and held, and the proof was drafted, same day.**
+`AUDIT-dyadic-adversarial.md`: a second session told to break the verdict
+opened all 78 citations (all correct), built the import graph and grepped
+every reachable file for the range, re-derived every exponent, and confirmed
+the verdict, while rewording two conditions (the grid size is consumed
+two-sidedly by `riemann_sum_monotone` and `tau_d_gt`; the interface consumes
+the count to within `O(log T)` of the `mu`-integral, not Wang's form) and
+listing eight corrections to the outline. `PROOF-DRAFT.md`, 2131 lines,
+follows the outline with those corrections folded in. By its own tagging it
+uses 14 statements from the upstream dyadic tree, which that tree states as
+kernel-checked (no build was run here), writes out proofs of 26 new
+short-window statements at the level of Wang's paper, and asserts none
+without a written proof; the constant is carried as a symbol. No review of
+the draft itself is recorded. `enclose_theta.py` supplies that constant at
+hardened grade: exact rationals plus a proved series tail, no floating point on the
+load-bearing path, for one degree-6 polynomial window per bandwidth, with the
+zeta control sitting within `6e-12` of Wang's closed form at all ten
+bandwidths and the source paper's published `xi'` figures reproduced from
+below. The `xi'` lower bounds run from `0.868641500514` at `theta = 1` to
+`0.130258286830` at `0.55`. Not a result: a candidate, unreviewed, not
+refereed, not kernel-checked beyond the quoted statements, and the optimum at
+each bandwidth stays float grade; a sentence combining the draft with one of
+these numbers takes the draft's grade (`RESULTS.md` §10). A Lean port would
+touch about forty places and must thread the range through
+`PrimeSide.Setting`, per the draft's §12.
+
+**Route two re-scoped.** `ceiling_theta.py` parameterized the measure-level
+LP by band width and its control showed that LP reproduces the window
+optimum, not the configuration ceiling, whose certificate is not public;
+the workflow is written and deliberately not dispatched.
+
+**What landed and what did not.** Landed: the hunt directory, its
+manual-dispatch workflow `hunt-short-interval-ceiling.yml`, the credit entries
+in `harness/departments/review_ledger.py` and `graveyard_ledger.py`, one
+`meta/interventions.jsonl` entry, and `short_interval/test_short_interval.py`,
+added on landing, which re-evaluates the exact bounds and pins the numbers
+the hunt computes and quotes, for `scripts/run_hunt_tests.py`; counts and
+figures quoted from the audits, the search logs, papers and other hunts are
+cited, not recomputed. `CORRESPONDENCE.md` was cut to the
+credit. Not landed, and held on the source branch: the arXiv literature
+monitor (script, tests on placeholder fixtures, a scheduled workflow) and its
+brief, pending an operator decision on where the monitor lives and real
+fixture recordings, and operating configuration that does not belong in the
+public record.
+
+Nothing here bears on RH (`docs/08`).
 
 ### Hunt #110: the free out-of-band fact is worth 0.005 to 0.009 and no certificate can spend it (`outband_intake/`)
 
@@ -764,6 +2210,52 @@ The divisible part escapes the descent because $(S, pA)$ is admissible whenever
 $(S,A)$ is, so $\gcd A = 1$ (which is free) is strictly weaker than
 primitivity. Nothing here improves the classical $g(k) < 3\cdot 2^{k-1}$, and
 nothing here bears on RH (`docs/08`).
+
+### Hunt #102: Erdős #126, the counterexample arm, the tensor lane is an $S$-unit equation (`support_6cdfd2e3/`)
+
+**Status: not settled. No counterexample, and one lane closed conditionally.**
+Support run for Hunt #91, asked for an algebraic, CRT, recursive, tensor or
+composition construction with $|A|$ exponential in $|S|$, and explicitly allowed
+to refute #126. None was found. What came out instead is a reduction, an
+ordinary argument, unreviewed: for the tensor $C = A\cdot B$, the grid-line
+pairs are free ($ab+ab' = a(b+b')$) and every **mixed** pair satisfies
+$u+v = (a+a')(b+b')$ with $u = ab+a'b'$, $v = ab'+a'b$, a denominator that is
+smooth for free. Dividing by it, $x = u/M$, $y = v/M$ solve $x+y=1$ in
+$(S\cup T)$-units, and $x$ is a non-constant Möbius function of $b/b'$, so
+$|A|, |B| \le N(S\cup T)+1$ where $N$ counts solutions of the $S$-unit
+equation. Unconditionally that is weaker than Erdős–Turán 1934; conditionally it
+is the finding: **if $S$-unit counts are subexponential, no tensor construction
+can refute #126**, and an exponential one would exceed every known construction
+(the run cited Erdős–Stewart–Tijdeman's $\exp(c(s/\log s)^{1/2})$; re-landing
+added Konyagin–Soundararajan's $\exp(s^{2-\sqrt2-\varepsilon})$, arXiv
+math/0604453, read at the abstract only). The argument does not extend to
+general $A$, and that is exactly why it closes the tensor lane and no more: for
+arbitrary $a,b,c,d \in A$ the common value $a+b+c+d$ need not be smooth, so
+there is nothing to divide by. Two corrections to Hunt #91 travel further than
+the non-result. The refutation bar is far lower than a composition law:
+$g(k+k_0) \ge c\,g(k)$ for *any* fixed $k_0$ and $c>1$ already gives
+$\liminf \log g(k)/k > 0$; that is Hunt #93's amplification result
+(`support_8ea74995/`), reached independently, and not new here. The converse
+fails, and that is new: a staircase $G(k) = 2^{k_j}$ on $[k_j, k_{j+1})$
+refutes #126 while failing every uniform doubling law off a density-zero set,
+so **an anti-composition theorem is not sufficient for #126**, which the
+parent's closing sentence implies it is (also an ordinary argument,
+unreviewed). Measured, by exact integer arithmetic inside bounded boxes: an
+independent clique search reproduced rows 1–7 of the parent's table from boxes
+20–500× smaller and added the lower bounds $g(8) \ge 14$, $g(9) \ge 15$; on
+the parent's optima, the cheapest dilated union $A \cup cA$ costs 6 extra
+primes at $k=2$ and 7 at $k=4$, and none exists at $k=3$ (multipliers
+$c \le 200$, extra primes from the first twelve). Also in the run and already
+on main: $g(k) \ge \lfloor (p_{k+1}-1)/2 \rfloor$ from $A = \{1,\dots,m\}$
+(Hunts #104, #105), and dilation invariance against the parent's "every
+optimal witness lives below 50" (Hunts #103, #105, #107), here with
+$\{113,399\}$ and $\{16,80,112,176\}$ as counter-witnesses. Two of the run's
+statements did not survive to landing and are annotated in place: its loose
+thread "$|A| \le p-1$ when $p \notin S$" was already refuted (Hunts #93, #95,
+#101, #103), and its sumset-counting section understated the height the lemma
+forces (`RESULTS.md` §6, corrected against Hunt #107). Nothing here bears on
+RH (`docs/08`).
+
 ### Hunt #103: Erdős #126, the residue lemma is false and the box was never the question (`support_60982bf6/`)
 
 **Status: settled, as a support answer.** Exact-search arm for hunt #91's
@@ -870,6 +2362,338 @@ per $k$ and generalised from it. Same enumeration adds a small positive: no
 whether extremal-size sets have bounded height (the data hints yes and it would
 be circular for this arm anyway), the ladder at $k=4$ (the enumeration exceeded
 ten minutes), and any upper bound on $g(k)$ at all. Nothing bears on RH
+(`docs/08`).
+
+### Hunt #94: Erdős #126, the p-adic block-pruning arm, and a target set one notch too low (`support_d176e366/`)
+
+**Status: not settled. No block lemma below base 2, and a restricted-class
+obstruction for residue-only pruning (`ALIGNMENT.md` §5, disposition 2); the
+attempt below base 2 is unresolved.** Lemmas 1 and 2 and Theorems 3, 3′ and 4
+are ordinary arguments, unreviewed; the checks are exact finite ones on blocks
+of at most three primes, and the cross-prime correlations are measurements on
+$|A| \le 11$. Landed 2026-10-21 from a local-only branch, `support/d176e366`,
+that was never pushed; PR #144 counted the arm among the seven that "produced
+no branch at all". A support run for `r_186989`, asked whether a block of $r$
+primes can be pruned from $S$ while retaining more than $2^{-r+o(r)}$ of $A$.
+It answers the question and contradicts its premise. **Lemma 1**: pruning a
+block $T$ is the independent-set problem for $\bigcup_{p\in T} G_p$, where
+$G_p$ is the antipodal graph mod $p$ (disjoint complete bipartite graphs
+between class $c$ and class $-c$, plus a clique on the class $c \equiv -c$),
+so valuations beyond $v_p(a) = 0$ are invisible here and "valuation vector"
+means "residue vector", which is why the ultrametric framing buys nothing.
+**Lemma 2**: a genuinely joint one-shot random half-system argument gives
+retention $\ge 2^{-r}$ over the elements coprime to the block, landing on
+exactly the constant that pruning one prime at a time gives. **Theorem 3**: on
+a full residue system mod $\prod T$ the optimum is exactly
+$\prod_{p\in T}\frac{p-1}{2} + r$ (matched by exhaustive branch-and-bound for
+$\{3,5\},\{3,7\},\{5,7\},\{3,5,7\}$: 4, 5, 8, 9, four for four), which is
+*below* $2^{-r}|A|$, so no argument reading only residues mod $\prod T$ can
+beat base 2; and by **Theorem 4** ($g(k) \le 2/\rho_{\min}(k) \le 2g(k)$, from
+the endgame lemma that no three integers have all pairwise sums powers of 2)
+the block programme is not a proxy for Erdős #126 but a restatement of it. Two
+consequences the brief did not anticipate: retention $2^{-r+o(r)}$ **is** the
+Erdős–Turán bound, so the named target is worth nothing even if proved, and
+only base $c<2$ counts; and the smoothness hypothesis is used nowhere in this
+arm except the endgame, only divisibility. Measured on the seven verified
+witnesses, real admissible sets beat $2^{-r}$ retention by up to a factor of
+11.6 with strong positive correlation across primes, reported as a direction
+indicator only, since $|A| \le 11$ and the full-block column is Theorem 4
+restated rather than evidence. Audit of `r_186989`: all seven witnesses
+re-verified admissible, its power-of-2 lemma re-derived independently, and its
+loose thread 3 (a claimed $|A| \le p-1$ for $p \notin S$) **refuted**:
+$\{1, 1+q, 1+2q, \dots\}$ has every pair sum $\equiv 2 \bmod q$ at unbounded
+size. One drafted claim of the run's own ($\varphi$ = number of sign-orbits
+met) was false and is kept in the file with its counterexample. Overlap with
+main, recorded in `RESULTS.md`: that residue data cannot beat base 2 is also
+the finding of Hunts #92 and #101 (#101's relaxation is this arm's covering
+reformulation, solved exactly), and the loose-thread-3 refutation was on main
+already (Hunts #93, #95, #101, #103). The run's remark that the optima "live in
+the small integers" is annotated in place, since Hunts #103, #105 and #107
+refuted it. Nothing bears on RH (`docs/08`).
+
+### Hunt #97: Erdős #126, the low-rank matrix arm was already in the literature (`support_99fc686a/`)
+
+**Status: not settled. A verdict restricted to the two-row $S$-unit route and
+to the counting bounds now known: the arm is a rediscovery, and with those
+bounds it loses to a proof from 1934.** Alon–Solymosi was read from the PDF
+(primary). The Evertse and Beukers–Schlickewei constants came from search
+summaries, which the run itself rates medium-low, and both are hedged in
+`RESULTS.md`: Evertse's form agrees with Győry–Stewart–Tijdeman's quotation of
+it as read in primary text by Hunt #143, while the Beukers–Schlickewei form
+$2^{8(r+2)}$ differs from the $2^{8r+8}$ on main in Hunt #104. The two-row
+collapse is an ordinary argument, unreviewed. Landed 2026-10-21 from a
+local-only branch, `support/99fc686a`, that was never pushed; PR #144 counted
+the arm among the seven that "produced no branch at all". Support run for
+`r_186989`'s successor, on one arm: the symmetric matrix $M_{ij} = a_i + a_j$
+has rank $\le 2$ and $S$-unit off-diagonal entries, so what do results on
+low-rank matrices over finitely generated multiplicative groups give? Answer:
+**Alon and Solymosi, "Rank of matrices with entries from a multiplicative
+group", Corollary 10** constructs this exact matrix, observes its rank is at
+most two, and concludes $|A| \le f(r)$. Their explicit form $\log n \le r d^8$
+at $d = 2$ gives $\exp(256k)$ against Erdős–Turán's $3 \cdot 2^{k-1}$. Rank 2
+does not need that machinery, and the run's own route is cheaper: fix distinct
+$a, b \in A$; then for every other $d$, $(a+d) - (b+d) = a - b$, so
+$(a+d, b+d)$ solves a **two-variable $S$-unit equation** with coefficients not
+depending on $d$, and $d \mapsto a+d$ is injective. Hence
+$g(k) \le 2 + N_{\mathbb{Q}}(k) \le 2 + 3 \cdot 7^{2k+3}$ (Evertse 1984), base
+49 against base 2. **No improvement, and none available from today's counting
+bounds**: the loss is entirely in the Diophantine input, measured at $k=7$ as
+9 solutions forced against $7\times10^{14}$ permitted. The nondegeneracy
+question the brief asked to isolate has an exact answer and it is
+anticlimactic: in the two-row route there is none at all (a two-term
+equation's proper subsums are units, hence nonzero), and in the general-rank
+route it is precisely Alon–Solymosi's *rectangle condition*, which for this
+matrix expands to $(a_j - a_i)(a_j - a_k) \ne 0$, i.e. the distinctness of
+$A$. That condition is not decoration: their Theorem 1 assumes diagonal
+entries lie outside $\Gamma$, and $2a_j$ often is an $S$-unit (in 7 of 7
+witnesses). One thing kept, direction checked: **if two-term $S$-unit
+equations have $\exp(o(k))$ solutions then Erdős #126 is true**, and the known
+lower bound $\exp(k^{1/2+o(1)})$ (Erdős–Stewart–Tijdeman) does not obstruct
+that. The converse fails. Overlap with main, recorded in `RESULTS.md`: the
+two-row collapse is the reduction of Hunts #96 and #104, and it is
+Győry–Stewart–Tijdeman 1986 §3 (quoted by Hunt #143, landed with this entry),
+which answers the run's open question whether it is in the literature; the
+four-element route of its §3 is that of Hunts #93, #95 and #105. Nothing bears
+on RH (`docs/08`).
+
+### Hunt #98: the cover premise of Erdős #126 has no bound in it (`support_d0f0aefb/`)
+
+**Status: not settled. A restricted-class obstruction for incidence and cover
+data, plus a refuted candidate (`ALIGNMENT.md` §5, dispositions 2 and 1), with
+a conditional bound and a one-way reduction as by-products.** Theorems 1 to 4
+are ordinary arguments, unreviewed, and one clause of Theorem 1 was corrected
+on landing (below); the two literature bounds behind Theorem 4's door were
+checked by web search, not read in the sources, and the reduction's prior art
+is unsearched (the run says to assume folklore). Landed 2026-10-21 from a
+local-only branch, `support/d0f0aefb`, that was never pushed; PR #144 counted
+the arm among the seven that "produced no branch at all". A support arm
+launched by Hunt #91's run, asked whether the graphs $G_p$
+($a \sim b \iff p \mid a+b$), which together cover $K_n$, admit a cover,
+Ramsey, rank or container bound. **They do not, and that is argued in full:**
+$A = \{1\} \cup \{2(3j+1)\}$ with $S = \{2,3\}$ has $\gcd = 1$ and its two
+residue graphs cover $K_n$ for *every* $n$, so no theorem deriving a bound on
+$n$ from the incidence data alone can exist. Generic graph methods stall
+because the combinatorial shadow of the problem is realizable at every size;
+the content is in the arithmetic the shadow discards. Two things came out of
+the rubble. First, a structure theorem: mod $p$ the matrix $(a_i+a_j)$ has
+rank $\le 2$, and $G_p$ is the disjoint union of complete bipartite blocks
+between the classes $r$ and $-r$ among the elements prime to $p$ (one clique
+among them for $p = 2$) and a single clique on the multiples of $p$. The run
+stated a finer level-set structure on the multiples of $p$, which fails above
+level 0 on its own $k=7$ witness and takes its chromatic corollary
+$\chi(G_p)\le 2T_p$ with it ($\{3,15,21,33\}$, $S=\{2,3\}$, has $G_3 = K_4$ and
+$T_3 = 1$); it is corrected in place in `RESULTS.md` §2. Under the hypothesis
+that every element is coprime to $\prod S$ the structure peels to
+$|A| \le 2^k$, sharper than Erdős–Turán's $3\cdot2^{k-1}$ by $3/2$ (unaffected
+by the correction); the hypothesis resists normalisation because
+$\{a \in A : p \mid a\}$ divided by $p$ is again a set of the same kind over the
+same $S$. Second, and the thing worth keeping: using the *exact* valuations
+rather than the graph gives $g(k) \le 3 + N_3(k)$, where $N_3(k)$ counts
+nondegenerate solutions of $x+y+z=1$ in $S$-units over the **same** $k$ primes,
+by an injective map. The run said the third term is what keeps $S$ from
+growing by the primes of $a_1-a_2$; it is not needed for that, since Evertse's
+bound is uniform in the coefficients (Hunts #96 and #104), and that remark is
+corrected in place too. The implication runs one way only, and it runs the
+useful way: $N_3(k) = \exp(o(k))$ would prove Erdős #126. Known lower bounds
+for such counts are $\exp(k^{1/2+o(1)})$, so nothing known closes that door.
+Hunt #91's loose thread "$|A| \le p-1$ when $p \notin S$" is **refuted**:
+$\{1,4,124\}$ with $S = \{2,5\}$ has all three elements $\equiv 1$ mod $3$ and
+$|A| = 3 > 2$; only $p = 2$ bounds anything, because there every residue class
+is its own negative. All seven of Hunt #91's witnesses were re-verified.
+Overlap with main, recorded in `RESULTS.md`: the coprime bound $2^k$ is Hunt
+#101's primitive descent (and Hunt #94's Lemma 2, landed with this entry); the
+three-term reduction sits beside the four-element reductions of Hunts #93, #95
+and #105 and adds the injectivity they lack; the loose-thread-3 refutation was
+on main already (Hunts #93, #95, #101, #103). Nothing here bears on RH
+(`docs/08`).
+
+### Hunt #99: Erdős #126, the narrowest upgrade is a unit-equation count (`support_311c14a5/`)
+
+**Status: not settled, and no new bound on $g(k)$. A sufficiency reduction
+and a quantitative comparison, both ordinary arguments, unreviewed; the
+attempt at a bound is unresolved and one parent thread is a refuted candidate
+(`ALIGNMENT.md` §5).** The cited constants came from one web search each and
+the run says not to quote their exponents as pinned. Landed 2026-10-21 from a
+local-only branch, `support/311c14a5`, that was never pushed; PR #144 counted
+the arm among the seven that "produced no branch at all". Support run for Hunt
+#91, working the additive-combinatorics arm. The deliverable is an elementary
+reduction with no loss: if $A$ is admissible for $S$ and $a \ne b$ in $A$ with
+$d = a-b$, then $c \mapsto (a+c, b+c)$ injects $A \setminus \{a,b\}$ into the
+solutions of $(1/d)X + (-1/d)Y = 1$ in $S$-units, so $g(k) \le 2 + E(k)$ where
+$E(k)$ counts solutions of $\alpha X + \beta Y = 1$ in $S$-units, uniformly in
+$\alpha,\beta$. Keeping the constants in the *coefficients* rather than the
+group holds the rank at exactly $k$. Hence **$E(k) = \exp(o(k))$ implies Erdős
+#126**, and that is the narrowest upgrade the run could name; the converse does
+not hold and is not claimed. Quantitatively the route is today much *weaker*
+than 1934: the run quotes Evertse as $g(k) \le 2 + e^{4k+10}$, base $e^4$
+against Erdős–Turán's base $2$. That form is from a search; GST's primary-text
+quotation of Evertse, $3\cdot7^{2k+3}$ (Hunt #143, and Hunts #96 and #106), is
+smaller for every $k$ and gives base 49, and `RESULTS.md` §3 annotates the
+discrepancy in place without changing the verdict. The route's floor is
+$\exp(\Theta(\sqrt{k/\log k}))$ from Erdős–Stewart–Tijdeman, which is
+$\exp(o(k))$, so the known extremal examples do not obstruct the target. The
+three briefed tools are reported inapplicable with reasons: Freiman needs small
+doubling and these sets have maximal doubling, sum-product needs the
+multiplicative structure on $A$ rather than on $A+A$, and the additive-energy
+inequality is measurably dominated by a one-line pigeonhole. Two audit results
+against Hunt #91: its composition law, combined with the Erdős–Turán upper
+bound, forces $g(k) = 2^k$ *exactly* rather than merely $\ge 2^k$, which makes
+it falsifiable at $k=3$ (it needs an 8-element set; exhaustive search inside
+$[1, 60\,000]$ finds 5); and its loose thread that the parity cap generalises
+mod odd primes is **false**, since $A$ may sit in a single nonzero class mod
+$p$, with witness $S=\{2,5,7,11\}$ omitting $3$ and $A = \{1,9,13,19,31\}$ of
+size 5. All seven of Hunt #91's witnesses re-verified; $g_N(3)=5$ independently
+reproduced by a from-scratch solver. Overlap with main, recorded in
+`RESULTS.md`: the reduction is that of Hunts #96 and #104; the composition
+sharpening tightens Hunt #105's corridor $[2^k, 1.5\cdot2^k]$, which already
+noted that $g(3)\le 7$ retires the programme, and Hunt #93 has the general
+amplification form; loose thread 3 was refuted on main already (Hunts #93,
+#95, #101, #103), and the run's OEIS thread was closed by the literature arm
+(Hunt #143). Nothing here bears on RH (`docs/08`).
+
+### Hunt #100: Erdős #126, the product route has a ceiling of 2 (`support_95a76f59/`)
+
+**Status: not settled. A restricted-class obstruction (`ALIGNMENT.md` §5,
+disposition 2) for the unweighted product $P = \prod_{a\ne b}(a+b)$ read
+through $k \ge B(A)$, with the prime masses estimated from distinctness,
+range, residue counts, whole-set gcd normalisation and the one-step recursion
+on multiples of $p$; weighted or subset products, and any estimate that reads
+the additive structure of $A$, are outside the class, as the run's own doors
+section says.** The arguments are ordinary, unreviewed; the large-sieve
+normalisation of (5b) was not re-checked, which the run flags itself; the
+values of $B$ are floating-point measurements. Landed 2026-10-21 from a
+local-only branch, `support/95a76f59`, that was never pushed; PR #144 counted
+the arm among the seven that "produced no branch at all" and cited it as the
+closed "Analytic NT" lane. A support run for the #126 scout, asked to attack
+the original product $P$ and lower-bound its number of distinct prime
+divisors. Within that class it is closed instead. The product yields exactly
+one inequality, $k \ge B(A) = \log P / \max_p (e_p \log p)$, and two
+adversarial families of distinct positive integers with $\gcd = 1$ cap $B$:
+$\Omega' = \{1\}\cup\{i p^m\}$ drives $B \to n/(n-2) \to 1$ against any estimate
+built from distinctness, range and residue counts, and
+$\Omega = \{ip^m+1\}\cup\{jp^m-1\}$, which no gcd normalisation or one-step
+recursion touches, drives $B \to 2$. Measured $B = 1.041$ and $2.125$. So the
+product route, in this class, cannot reproduce Erdős–Turán's $\log_2 n$, let
+alone improve it, and on the seven known optimal witnesses it already loses to
+$\log_2 n$ at $k \ge 6$. The smooth-counting lane is capped too:
+$k \ge \log n/\log\log 2X$ beats $\log_2 n$ only when $X < e^2$. Two things
+survive: a large-sieve sparsity bound $n = O(\sqrt X \log X)$ from the fact
+that $A$ occupies at most $(q+1)/2$ classes mod every prime $q \notin S$, and an
+audit finding that retires one of Hunt #91's loose threads (its "prove
+$|A| \le p-1$ by pigeonhole mod $p$" is false: $\{1+iM\}$ is antipodal-free mod
+every odd $q \le Q$ at any size). Number #100 was assigned by the launching
+brief, not chosen. Overlap with main, recorded in `RESULTS.md`: the
+normalisation is Hunt #103's lemma, the occupancy count $(q+1)/2$ is Hunt #95's
+Lemma A, the smooth-counting inequality is Hunt #107's counting horn, which
+pins it from both sides, and the loose-thread refutation was on main already
+(Hunts #93, #95, #101, #103). The run's open question whether $\max A$ is
+bounded in terms of $(n,k)$ is answered for sub-extremal sizes by Hunt #107
+(unbounded height at $S=\{2,3\}$), annotated in place in `RESULTS.md` and
+`HANDBACK.json`. Nothing here bears on RH (`docs/08`).
+
+### Hunt #106: Erdős #126 reduces to counting $S$-unit equations (`support_6da47ca3/`)
+
+**Status: not settled, but the wall is located and named; the attempt is
+unresolved (`ALIGNMENT.md` §5) and one parent thread is a refuted
+candidate.** Theorem 1 and its corollaries are ordinary arguments,
+unreviewed; Corollary 2's constant uses Evertse's bound as the run recalled it,
+without re-reading it; the Győry–Hajdu–Tijdeman verdict rests on the abstracts;
+the measured table is exhaustive inside bounded boxes. Landed 2026-10-21 from a
+local-only branch, `support/6da47ca3`, that was never pushed; PR #144 counted
+the arm among the seven that "produced no branch at all". A support run for the
+Erdős #126 scout (Hunt #91), asked to turn $A$ and $-A$ into the bipartite
+$S$-unit difference pattern and specialise the Győry–Hajdu–Tijdeman
+representation theorems. The bipartite framing is right and the bipartiteness
+is not what carries the weight: all the quantitative force sits in the
+sub-pattern $K_{2,m}$, giving **Theorem 1, $g(k) \le N_2(k) + 2$**, where
+$N_2(k)$ is the maximum number of solutions of a two-term $S$-unit equation
+$u - v = c$ over $|S| = k$ and $c \in \mathbb{Q}^*$. The correspondence is
+exact (solutions of $u-v=c$ are in bijection with the common neighbours of two
+vertices), so nothing is lost at that step. With Evertse's 1984 bound
+$3\cdot 7^{d+2s}$ this gives the unconditional explicit
+$g(k) \le 3\cdot 7^{2k+3}+2$, i.e. $f(n) \ge 0.2569\log n - 1.78$, a re-proof
+of the classical $f(n) \gg \log n$ with a tracked constant and **no movement on
+the problem**. The load-bearing consequence is the conditional: **if a two-term
+$S$-unit equation has $\exp(o(k))$ solutions uniformly in its coefficients,
+Erdős #126 follows.** Every known lower bound on that count
+(Erdős–Stewart–Tijdeman $\exp(k^{1/2+o(1)})$; Konyagin–Soundararajan
+$\exp(k^{2-\sqrt2-o(1)})$) is subexponential, so the hypothesis is consistent
+with everything known, and the 92-year wall on #126 is the same wall as the
+gap between $\exp(O(k))$ and $\exp(k^{0.59})$ in unit-equation counting. The
+run also calls that hypothesis the field's "standard (open) conjecture" and #126
+"a consequence of a believed conjecture"; neither phrase cites a source, the
+literature arm (Hunt #143) looked for the statement and did not find it, and
+both are annotated in place in `RESULTS.md`. Sufficient, not necessary, and
+measurably lossy: exhaustive search gives $g_N(5) = 8$ against
+$N_2^{(N)}(5) \ge 141$. The briefed within-part pair-sum structure **buys no
+improvement in the exponent**; it does buy a free nondegeneracy guarantee for
+$(a+b)+(c+d) = (a+c)+(b+d)$ (all terms positive, every vanishing subsum forces
+two elements equal), but routing through it needs three-term unit equations
+whose best uniform bound has slope $\sim 2\times 10^{11}$ against Evertse's
+$2\log 7 = 3.892$. The GHT papers themselves are representability results, not
+counting results, and contain no bound of the form $|A| \le F(|S|)$; their
+cubical criterion touches ours only through the $K_{2,3}$ obstruction, which is
+exactly the pattern Theorem 1 exploits. Audit of Hunt #91: all seven witnesses
+re-verified, $g_N(k)$ for $k \le 5$ reproduced independently with identical
+optimal witnesses, and its §2 and §4 proofs read and correct; but its **loose
+thread 3 is refuted** ($|A| \le p-1$ when $p \notin S$ fails for every odd $p$,
+e.g. $\{1,3,7\}$ with $S=\{2,5\}$ and $\{1,3,5,11,13\}$ with $S=\{2,3,7\}$), so
+the parity fact is a $p=2$ accident and not an iterable lemma. Overlap with
+main, recorded in `RESULTS.md`: Theorem 1 is the reduction of Hunts #96 and
+#104 (and of #97 and #99, landed with this entry), Lemma 4 is the nondegeneracy
+step of the four-element reductions of Hunts #93, #95 and #105, the
+loose-thread-3 refutation was on main already (Hunts #93, #95, #101, #103), and
+the OEIS thread the run left open was closed by Hunt #143. Its audit line that
+the optima "live below 50" is annotated in place, since Hunts #103, #105 and
+#107 refuted it. Nothing here bears on RH (`docs/08`).
+
+### Hunt #143: Erdős #126, the 92-year wall, and the one lever behind it (`support_fcffa3b9/`)
+
+**Status: not settled. A literature map from a targeted search, not an
+exhaustive one; it refutes nothing and closes no route.** Primary text was read
+for Erdős–Turán 1934 and for Győry–Stewart–Tijdeman 1986 including its §3
+proof. Erdős–Surányi's $2^k$ and the Erdős–Stewart–Tijdeman constant $1/8$ are
+secondary citations through Füredi–Gyarmati 2026, not checked against the
+originals; Evertse's bound is quoted through GST; the one reduction step of the
+run's own is an ordinary argument, unreviewed. **Renumbered on landing:** the
+run's brief assigned #91, which `r_186989` already held, so the run took #92 on
+its branch; #92 is `support_517b887f` on main, so the entry takes #143, the
+next free number, and `HANDBACK.json` keeps the run's #92. Landed 2026-10-21
+from a local-only branch, `support/fcffa3b9`, that was never pushed; PR #144
+counted the arm among the seven that "produced no branch at all". A support arm
+for the scout (Hunt #91), answering one question: what does the literature
+actually have, from 1934 to now? Four things, three of them from primary text.
+**The 1934 bound is still the record**: Erdős and Turán prove
+$g(k) \le 3\cdot2^{k-1}-1$, and the search found nothing in 92 years that
+improves the base 2, only the constant ($g(k)\le 2^k$, Erdős–Surányi). **The
+$S$-unit machinery is already in the literature and is quantitatively worse**:
+Győry–Stewart–Tijdeman 1986 reproves $f(n)\gg\log n$ through Evertse's counting
+bound and lands at $3\cdot7^{2k+3}\approx 49^k$, because its reduction keeps
+only $2(n-2)$ of the $\binom n2$ sums. **It is still the lever, and the run
+makes that precise**: with $g_2$ the two-set relaxation,
+$g(k)\le g_2(k)+2 \le N(k)+2$ where $N(k)$ counts coprime $S$-unit solutions of
+$\lambda x+\mu y=\nu z$ (step one the run's own, step two quoted verbatim from
+GST §3; the branch's entry dropped the final $+2$, which its own `RESULTS.md`
+§2 carries), so **a uniform $\exp(o(k))$ bound on $N(k)$ implies Erdős #126**.
+The converse fails, and the route is not blocked: Erdős–Stewart–Tijdeman 1988
+forbids only *polynomial* bounds on $g_2$, leaving the whole window
+$\exp(\tilde\Theta(\sqrt k)) \ldots \exp(o(k))$ open, every point of which
+settles the problem. Two audit findings against the scout: its arm-2 parity
+headline is on page 1 of the 1934 paper verbatim, and its arm-3 kill is
+stronger than claimed, since a composition law would force the 1934 bound to
+be sharp up to $3/2$ and contradict its own authors' conjecture
+$n(k)=O(k^{1+\varepsilon})$, a conjecture no modern summary of the problem
+mentions. The scout's OEIS thread is closed negatively (a sequence query with
+twenty coincidental matches and a keyword search with none, so no tabulation of
+$g(k)$). What could not be settled:
+whether the subexponential $S$-unit bound is a *stated* conjecture of that
+field, which is the difference between "#126 needs a new idea" and "#126 is a
+corollary of a believed conjecture". Overlap with main, recorded in
+`RESULTS.md`: the reduction is that of Hunts #96 and #104 (and of #97, #99 and
+#106, landed with this entry), and #105 makes the same 3/2-corridor point,
+which #99 sharpens to $g(k)=2^k$. One statement relied on the scout's "every
+optimal witness lives below 50", which Hunts #103, #105 and #107 refuted; it is
+annotated in place (`RESULTS.md` §3, the T8 row). Nothing here bears on RH
 (`docs/08`).
 
 ### Hunt #90: the leader's certificate does not replay at its own HEAD (`amtopa_ceiling/`)
@@ -1441,6 +3265,44 @@ session took it, renumber. Nothing here bears on RH (docs/08).
 ### Hunt #73: Krenn-Gu 8x3 support frontier (`r_044dd2/`)
 
 **Status: support census settled; algebraic sieve open.** This hunt corrects the scope of Hunt #71: the 31 target-matching orbits do not quotient the full 252-variable polynomial system. All 31 branches have independently replayed support survivors, with 76 to 132 active entries and median 118, so the inherited support conditions close zero branches by themselves. On the sparsest branch, four survivors are excluded by exact signed-Laurent certificates. The size-2 stabilizer mirrors those into four more replayable cuts. Support 7 passes the independent support audit and avoids all eight cuts. Exact fixed-degree cap-3 and cap-4 spans do not exclude it. Cap-5 closure produced 13,379,522 relation multiples, but the first sparse elimination ordering hit measured fill-in before a membership decision. No branch is closed and no complex witness has been found.
+
+### Hunt #140: Krenn-Gu 8x3: bounded unrestricted Groebner step on Support 7 (`r_abf47b/`)
+
+> **Renumbered on landing, 2026-10-21.** Opened as #77 on `hunt/r-abf47b-bddff380`
+> (run `bddff380`, 2026-08-22); renumbered on landing because `aimo2/` holds #77.
+> It takes #140 because two landings opened the same hour take the numbers below it:
+> `mobius_orbits/` takes #138 (`land/mobius-orbits-20261021`) and `seven_eighths_pin/`
+> takes #139 (`land/quasi-riemann-seven-eighths-20261021`).
+> `hunts/r_abf47b/` is the stable reference.
+
+**Status: attempt unresolved, no algebraic conclusion; one exact orbit result.**
+Continues Hunt #74 (`r_31b6c1/`) on Hunt #73's Support 7 for orbit 18, in two parts.
+*The orbit refinement stands.* The 57 H x S2 orbits on matching pairs (H = S2 wr S4,
+the stabilizer of M0) only refine the 31 S8 x S3 orbits on matching triples: S8 is
+transitive on the 105 perfect matchings, so every triple orbit meets the slice
+{M0} x PM x PM, and the 57 map onto the 31 (fibres of one, two and three pair orbits
+over 8, 20 and 3 triple orbits). Two skeletons over one triple orbit are symmetric
+copies, so Hunt #74's thread, scale the sieve to the 57 pair-orbit skeletons, adds no
+branch. Exact finite check on two routes: `map_orbits.py` over all 105^3 triples, and
+`test_orbit_refinement.py`, added on landing, on the slice alone against Hunt #71's
+orbit sizes. *The Groebner step does not test Support 7.* `run_groebner.py` gave
+`sympy.groebner` (grevlex) the three monochromatic target brackets as zero generators
+next to the 6,558 relations of Hunt #73's `build_system`: 6,561 generators in 138
+variables, every one homogeneous of degree 3 or 4 with no constant term, and no torus
+saturation. That ideal is proper, the origin being a common zero, so its basis can
+never be [1] and the 300 s timeout says nothing about Support 7. The question Hunt #73
+Result 4 poses is membership of the target product in the relation ideal saturated by
+the variables. The run also stopped at its own 5-minute alarm although the mission
+allowed 20 minutes. Its "32.59 MB peak" is the run's own report and is unverified: by
+the script's code it would be the resident set size at the alarm, and the committed
+script, rerun unchanged at landing, read 600.5 MB there and already 84.4 MB before the
+Groebner call starts. The calibration reruns main's code (`cap3.json` is
+byte-identical to a fresh cap-3 screen; r_31b6c1's 6x3 gate) and is not an independent
+route, and its cap-4 4,216 replay is reported without an artifact. `RESULTS.md` keeps
+the run's text and carries the "Audit correction" that governs it; `PROBE_RESULTS.md`
+is retitled as this hunt's rerun of r_31b6c1's probe. Orbit 18 remains open, no branch
+is closed, and no complex witness has been found. Nothing here bears on RH (`docs/08`).
+
 ### Hunt #61: two-sided bounds for the de Bruijn-Newman constant of Davenport-Heilbronn (`lambda_dh_bounds/`)
 
 **Status: closed (2026-08-16), gate verdict publication candidate; hardened
@@ -2200,6 +4062,23 @@ which says the 344-cell table was never put to the kernel: it was, on
 measured, one route, and the route is a model of the kernel. Nothing here bears
 on RH.
 
+**Run 2 (7b33f41e, 2026-08-19):** a reproduction under the same brief. After
+e585b52cb (2026-08-15) switched `o9_leaf.leaves()` and `build()` to the
+kernel-leaf mirror, run 1's probe silently lost its Arb baseline (it printed
+476 baseline cells, width ratios of 1.0 and 0 failures). Run 2 repaired it on
+`o9_leaf.leaves_arb`, and the repaired probe writes `results-7b33f41e.json`,
+leaving run 1's `results.json` and `HANDBACK.json` as they were. Every number
+that decides anything reproduced (344 cells at depth 20, minimum margin
+3632804926 ulp, all seven width ratios, 85 of 344 failing, 9/9 chunks, 476 cells
+at depth 22). The low digits of the failing-cell Arb margins are
+environment-dependent, and the cause is not identified: on a 2026-10-21 rerun
+machine (Linux x86_64) six of them differ from run 2's record by at most 56
+units on the `2^64` scale, with no verdict change, identically under
+python-flint 0.5.0, 0.6.0, 0.7.1, 0.8.0 and 0.9.0 and under run 1's and run 2's
+own code, and run 2's platform is not recorded. The "0.6 s end to end" runtime
+in `RESULTS.md` is out of date. Status stays settled; the grade stays measured,
+rung 1.
+
 ### Hunt #14: gate-5 property 6 is vacuous (`gate5_p6_b/`)
 
 **Status: probe, complete. VACUOUS, with the parameters committed before the
@@ -2691,7 +4570,9 @@ Nothing here is evidence for or against RH.
 
 **Status: probe, complete. Instrument kept; no claim promoted; the headline is
 a negative result about globalisation, plus an honest boundary on what the gate
-actually tests.**
+actually tests. Corrected 2026-10-21: the local equivalence is an unreviewed
+derivation, not a consequence of the closed form, and the gate is a
+measurement of it whose regime test misreads oscillating weights.**
 
 An ontology attempt in the sense of `docs/09` §4, pushed at Requirement C of
 §5.1: construct, from prime data alone, a structure in which the Weil form is a
@@ -2709,9 +4590,16 @@ localisation is exactly where it dies. Raw numbers in
   positivity is therefore compatible with either sign of `W`. Files under
   `docs/09` §5.1's taxonomy item #5, *finite approximants*.
 - **Gate #3, with a crisp answer.** The place kernel has the closed form
-  `K_p^(d)(θ) = Σ_j (1−|α_j|²/p)/|1−α_j p^{−1/2}e^{iθ}|²`, so `c_p ≤ d` is
-  *exactly* the local bound `|α_j| ≤ √p`, with `d` read off each object's own
-  gamma factors and never chosen. ζ and `L(χ)` quadratic mod 5 measure
+  `K_p^(d)(θ) = Σ_j (1−|α_j|²/p)/|1−α_j p^{−1/2}e^{iθ}|²` when every
+  `|α_j| < √p`, and `c_p ≤ d` reads the local bound `|α_j| ≤ √p`, with `d`
+  read off each object's own gamma factors and never chosen. *Corrected
+  2026-10-21* (`local_positivity/CORRECTIONS.md`, "Later correction"): the
+  forward direction is derived; the converse was read off the closed form,
+  which cannot carry it (at `p = 2`, `α = (3√2, 0, 0, 0)` the rational
+  expression is `≥ 1` while the series diverges; the gate itself reports
+  `"divergent"` and FAILs there). With `c_p` read as the least PSD Toeplitz
+  diagonal, the converse rests on a PSD-boundedness derivation that is
+  unreviewed. ζ and `L(χ)` quadratic mod 5 measure
   `c_p = 0.8284` and PASS (matching `2/(√p+1)` to 12 digits);
   Davenport–Heilbronn measures `1.8361` and FAILS at `p = 2, 3`; both disc −23
   Epstein forms FAIL, at `5.995` and `6.462`. "Where exactly does DH fail to
@@ -2725,12 +4613,22 @@ localisation is exactly where it dies. Raw numbers in
 - **Lesion.** Interpolating ζ → DH, blindness sets in at `ε* = 0.184`, so a
   PASS means "no violation above ~18% of the way from ζ to DH at the tested
   places", and nothing stronger. The PASS side is not vacuous either: across 60
-  Satake angles the genuine degree-2 family keeps margin ≥ 0.343.
+  Satake angles the genuine degree-2 family keeps margin ≥ 0.343. Those are
+  margins of the truncated `c`. Since the gate's regime test was added
+  (2026-08-11) its *verdict* on that family is FAIL at 22 of the 60 angles: the
+  test reads two weighted terms near the truncation edge, and a conjugate pair
+  of Satake parameters makes them oscillate, which misleads it on either side
+  of the bound (measured 2026-10-21, pinned in `test_closed_form.py`).
 - **The honest boundary, stated so nobody overclaims it.** The gate is *not* a
-  test for "has an Euler product". A genuine degree-2 product with
-  `α = 2.3, 1/α`, legitimate in the Selberg class, violating Ramanujan, is
-  rejected at `p = 5` with `c_p = 65.24`. It tests the local Selberg bound, and
-  `localpos.scope()` says so inside the module rather than only in prose.
+  test for "has an Euler product". A genuine degree-2 Euler factor with
+  `α = 2.3, 1/α`, violating Ramanujan, is rejected at `p = 5`, in the
+  `"divergent"` regime where `c_p = +∞` by the module's convention (the printed
+  `65.24` is the series truncated at depth 41, not the value). This entry used
+  to call that factor legitimate in the Selberg class; it is not, since
+  `docs/09` §3's axioms (4) and (5) both exclude `|α| > √5`. It reads the local
+  bound `|α_j| ≤ √p`, forward direction derived and converse an unreviewed
+  derivation, and `localpos.scope()` says so inside the module rather than
+  only in prose.
 
 **Disposition:** instrument kept, avenue closed and recorded so nobody reopens
 it; no ledger entry. Nothing here is evidence for or against RH. This is the
@@ -2739,15 +4637,18 @@ separation (§4), to read arithmetic and stay blind to the *position* of the
 critical line. **The reason recorded here was wrong, and the `ROADMAP.md` call
 it asked for has now been made, the answer is no** (2026-08-11, `docs/25`).
 `ζ(s−δ)` does *not* have the same coefficients: it has `n^δ a_n`, and `c_p`
-reads that twist with threshold exactly `δ = ½` (`c_p = 2x/(1+x)`,
-`x = p^{δ−½}`). Blindness is a property of a statistic invariant under that
+reads that twist with threshold `δ = ½` (`c_p = 2x/(1+x)`, `x = p^{δ−½}`, for
+`δ < ½`; at `δ = ½` the gate reports INDETERMINATE; the `δ > ½` side is the
+converse above, unreviewed). Blindness is a property of a statistic invariant under that
 twist, not of reading arithmetic, and a coefficient-side statistic equivalent
 to RH is already in this tree (Mertens, `criteria.py` face 1). So the
 repetition across three instruments does **not** rise to a standing constraint
 on the coefficient-side programme, and must not be recorded as one. Full record in
 `docs/24-the-local-positivity-attempt.md`; the session's own corrections,
 including a citation defect it found in `docs/12`, are in
-`local_positivity/CORRECTIONS.md`.
+`local_positivity/CORRECTIONS.md`, whose "Later correction" (2026-10-21)
+grades the local equivalence and records the gate's regime-test defect, which
+this correction pins but does not repair.
 
 ### Hunt #4: repairing the counterexample (`flow_repair/`)
 
@@ -2797,6 +4698,18 @@ lead). Nothing here is evidence for or against RH; nine pairs bound a sup
 over infinitely many from below and say nothing about Λ_DH itself. Spine
 candidate recorded in `flow_repair/NOTES.md`: a Φ-parametric entry point for
 `zeta/heatflow.py` (a `zeta/` change, not this hunt's).
+
+*Follow-up, 2026-10-30, landed 2026-10-31 (#383).* `census_sweep.py` lands all
+1,268 off-line pairs of the DH v6 census below height 20,000 with the null
+control, reading window zeros from the replayed receipts (`docs/46`, one
+route). In the ODE model the height-240 pair still lands last (0.05766566)
+and the deepest pair, at height 2442.53, second (0.05586457). Measured; above
+height 412 these are model values. The ten deepest pairs land below an
+uncommitted crowding-model refit's predictions (0 of 10 inside their bands);
+their ODE landings were already in the tree, so this is no blind test. The
+sweep also supplies the complete census below 10^4 that
+`lambda_dh_exact/`'s P4 lacked, without raising the best landing; that
+verdict is left to its hunt. `flow_repair/NOTES.md` section 7.
 
 ### Hunt #3: the closest call (`lehmer_pair/`)
 
@@ -2945,3 +4858,461 @@ the named obligation. Not closed: `s > 400` has no depth-1 enclosure (the
 tail composes through the very lemma that fails), and the table's other
 starred row (`no_damage`'s `28/5`) was not examined. Nothing bears on RH
 (`docs/08`).
+
+### depth_bound_selfterm/
+
+**Status: measured.** Dual kernel `dual-x80.json` data[1]: $r(0)=0.125$,
+$S(y)<r(0)$ first at $y \approx 0.9198925$, $S(y)<0$ first at $y \approx 0.9528774$,
+numpy and `mp.workdps(40)` agree. In-band control (data[0], $z$ empty) has no
+crossing on $[0, 1.5]$; $S$ rises ($1.012$ at $y=0.9$, $1.526$ at $y=1.0$).
+Whether $y \approx 0.92$ is a depth an off-line zero can reach is unresolved:
+the kernel's LP is unfolded (`configuration_lp.py` line 3), so the raw range
+$(0,1/2)$ does not apply, and a factor 2 in the pair convention is open.
+Strip mass forces a crossing at large $y$; the content is where.
+Nothing bears on RH (`docs/08`).
+
+### Hunt #134: the Turán margin is a Cauchy-Schwarz deficit, and positivity alone is not the criterion (`gauss_positivity/`)
+
+> **Landed on main 2026-10-18.** Written on `pi/rh-resolve-20261003` as Hunt #120; on main #120 is
+> `qrh_rival_step`, so this hunt is #134. Its forward pointer in `RESULTS.md` section 6 is
+> corrected there: the explicit-threshold experiment it proposed was already done in the
+> literature, and hunt #135 (`jensen_wedge/`) records the frontier it actually meets.
+
+**Status: measured, instrument hardened, no RH statement claimed (2026-10-03).**
+Asks whether the positivity of the heat-flow weight `Φ` (`zeta/heatflow.py`,
+positive on the real axis) buys anything toward the real-rootedness of `Ξ`, via
+a Pólya-type criterion. Two computed counterexamples settle the shape of the
+question and neither is a statement about ζ.
+
+The folklore criterion (positive even weight with a convex Fourier-side
+exponent) is **false**: `φ(t)=e^{-t^4}` has a convex exponent and its transform
+has complex zeros by argument-principle count, and `φ(t)=e^{-|t|}` is the
+cheapest witness with zeros at `z=±i`. The sharper version, positivity of the
+weight alone, is **also false**, and this is the consequential one:
+`f(t) = 1 + cos t + cos 3t` is the cosine transform of the positive measure
+`δ₀+δ₁+δ₃` and has the complex zero `t = 1.13662270206 + 0.319561426779j`. So
+the target has to be Schoenberg's `PF_∞` of the weight (total positivity of
+every translation kernel), not positivity.
+
+What was built: from the module's own Mellin derivation, with
+`w(u) = e^{u/4}ω(e^u) > 0`, the moments `I_k = ∫u^{2k}w` are moments of a
+positive measure, so Cauchy-Schwarz gives `D_n := 1 − I_n²/(I_{n−1}I_{n+1}) ≥ 0`
+automatically, and the Turán inequality is `r_n = [(n+2)/(n+1)](1−D_n)(1+O(1/n²))`,
+i.e. exactly `D_n ≤ 1/(n+1)` up to a stated correction. Measured `0 < D_n < 1/(n+1)`
+at n = 100, 400, 1600, 3200 with `nD_n` falling 0.495 → 0.292. A saddle
+instrument (`πe^{u_*} = 1/4 + 2n/u_*`, `D_n ≈ 4/(u_*²A)`) reproduces the exact
+quadrature to 4-6 digits with error falling like `1/n`; the two routes are the
+hardening. The resulting law is `D_n ~ 2/(n log n)`, `r_n = 1 + 1/n − 2/(n log n) + o(1/(n log n))`,
+`n(r_n−1) → 1`, measured to 10²⁰.
+
+Recorded defects, in the hunt: a ratio routine that dropped an index offset and
+was caught against the committed table before any large-n use; an uncalibrated
+Fourier inversion that reported a positive weight for a rival and is **wrong**
+(the relation is `Ξ(t) = 8∫Φ(u)cos(2tu)du`, calibrated to 14 digits); and a
+**correction to the hunt's own Gate-3 claim**. An earlier version stated that
+`Ξ_a` zeros sit at `t = 1/2 + i(γ±a)`, off the real axis, giving an
+unconditional obstruction for the rival `W_a`. That was an algebra error (the
+`a` moved inside the factor `-i(ρ−1/2)`); the correct zero is `t = γ − a`, real,
+confirmed numerically (`|Ξ_a(13.884725141735)| = 9.9e-37` against `695.04` at
+the claimed value). The algebraic fact is that for a completed
+`Ξ_f(t) = F(1/2+it)` a zero `ρ = σ+iγ` of `F` gives a `t`-zero
+`t = γ − i(σ−1/2)`, **real iff `σ = 1/2`**. So the real-rootedness of `Ξ_f` in
+`t` *is* the critical-line statement transported, which makes `W_a` the **wrong
+rival** here: its transported statement is zeta's own RH, which is not known to
+fail. The correct rival is Davenport-Heilbronn, and the criterion genuinely
+fails for it: its off-line zero at `σ = 0.80851718245663738...` gives the
+complex `t`-zero `85.69934848537759 − 0.3085171824566374j` with
+`|Ξ_DH(t₀)| = 4.74e-53`. The `PF_∞` obligation for DH itself is still open.
+
+**A route closed by proof.** Newton's inequalities for the Jensen polynomial
+`J^{d,n}`, at every degree and order, are **implied by** the classical `d = 2`
+Turán inequality: Newton's normalised right-hand side is
+`k(d−k)/((k+1)(d−k+1)) < 1` for every `d ≥ 2` and `1 ≤ k ≤ d−1` (max
+`0.93548387` at `d = 59, k = 29`), while Turán makes the left-hand side `> 1`.
+So the 495-cell Newton table's margins (down to `1.2e-40`) are the `C(d,k)`
+normalisation counted repeatedly, not near-failures, and chasing Newton at
+higher `d` is closed by computation rather than by a search that found nothing.
+Hyperbolicity of `J^{d,n}` is strictly stronger than its Newton inequalities and
+is **not** closed.
+
+**Why the higher-degree version is closed from below, with a mechanism.**
+`hunts/jensen_clock` measured that finite Jensen degree acts on the zeros as
+de Bruijn-Newman heat with `t_eff(d) = |x0|/(8d)`, `x0 = (ρ−1/2)²` the pair's
+image. The Davenport-Heilbronn pair (`σ = 0.80851718, γ = 85.69935`) lands only
+at `d* = 20785.13` with `t* = 0.0441263`, and `|x0| = 7344.47351367`, so
+`t_eff = 459.03` at `d = 2`, `28.69` at `d = 32`, `0.9181` at `d = 1000`: the
+degree has already real-rooted the polynomial before it can be inspected, and a
+low-degree hyperbolicity scan **cannot fail**. Measured directly on ζ:
+`min|Im root|/|root|` over `J^{d,0}` is exactly `0.0` for every `d = 2..24`, so
+the condition is slack throughout the reachable range. This refines `docs/12`'s
+statement of the gap: at small `d` the unresolved set is not merely unresolved
+but unfalsifiable by a scan at that `d`, and a certificate must operate above
+`d*(x0) = |x0|/(8t*)`, which grows like `γ²` with height. The inherited null is
+that the clock reads zero **configuration, not arithmetic**
+(`jensen_clock` P5), the same information-class conclusion `epp_herglotz` and
+`local_positivity` reach from other sides.
+The Turán inequality is already known unconditionally (Csordas–Norfolk–Varga);
+this hunt does not improve on it and claims no progress on RH. Nothing here
+bears on RH (`docs/08`).
+
+### Hunt #135: the polynomial hyperbolicity wedge for Jensen polynomials of xi (`jensen_wedge/`, opened 2026-10-18)
+
+**Status: landed 2026-10-19 (phase 3) and closed the same day by owner decision; no kill condition met. Q1 had been answered in the
+literature first; Q2 is answered by a derivation reviewed once internally, not a theorem,
+pending external review.** Holland's wedge `n^3 log^2(n+2) >= K d^5` holds with
+K = 17 900 when GORTTW Cor. 1.3 covers d <= 9.36e20, or K = 9.10e19 with no outside input;
+the six-coefficient form `n^4 log^2(n+2) >= K' d^6 log^12(d+2)` holds with K' = 7.21e9 or
+3.61e30; and c = 1 is admissible in GORTTW Theorem 1.1. Every numeric step is an Arb
+enclosure. An independent session reproduced all four constants with its own code and broke
+no step (`REVIEW_PHASE2.md`); its finding that three of four planted formula faults passed
+the phase 2 suite is closed (seven tests added, all four plants now rejected), and a
+misread looseness figure was corrected at landing (`RESULTS.md` section 18). **Credit:** the
+2/3 wedge was posted first by Savva (Zenodo 10.5281/zenodo.22293642, 2026-09-03,
+`n^2 log(n+2) >= K d^3`, stronger than the hunt's `log^12` form, K not computed), and the
+Pade spine behind the sixth-coefficient match by Sarnowski (Zenodo Papers 134Z and 134AA,
+2026-08-20). Both are unreviewed and their proofs were not checked here. The hunt's own
+results with no prior instance in the searched set are the explicit constants (`RESULTS.md`
+section 19, `NOVELTY.md`). The Davenport-Heilbronn gate held as predicted, so the
+construction cannot tell an RH-true function from an RH-false one (section 15), and "The
+doors" (section 20) leaves the small-n, large-d corridor untouched. Front door: `docs/44`.
+Merged work: #304 (opened), #306 (phase 0), #307 (funding record), #308 (phase 1), #309
+(review), #310 (DH gate), #311 (H1, H3), #312 (literature search), #313 (review), #314
+(phase 2), #316 (review), #317 (landing); #305 and #315 are related corrections
+outside the hunt. The status history below is kept as written.
+
+**Status: phase 0 done 2026-10-18, measured; no kill condition met.** Holland's two sign
+facts reproduce at every integer n = 50..3200 on the exact moment table (Laguerre defect
+at R_3 positive, Jacobi defect at R_4 negative), and a saddle route that uses no
+quadrature agrees in sign at 21 points; his stated constants (2, 2, 6/5, 1/3, 1/24) are
+approached monotonically on the saddle route out to n = 1e20. One preset error rule for
+the saddle route missed at n = 150 and is kept in `RESULTS.md` section 3. The phase 1
+quantity, the R_5 defect after his five-coefficient match, is negative at his choice
+D = B_J/2 at every n measured, but its sign flips as D varies, at a crossing where
+(C - D)/D sits above the D/4 of his parameter window; measured, not claimed.
+**Phase 1 done 2026-10-18; no kill condition met; Q1 graded attempt unresolved.**
+Holland's PDF checks out line by line (four loose paraphrases corrected in `RESULTS.md`
+section 9). Phase 0's R_5 crossing is the [2/2] Pade approximant of a Stieltjes function:
+at leading order, matching R_0..R_(m-1) with Jacobi factors is rational approximation of
+(1 - z)^(2/L - 1). So his own two-factor family matches R_0..R_5 with every parameter
+positive and no third factor; its R_6 defect is negative at every n = 50..3200 and to
+1e20, tending to -2/(n^5 L). The price is a second factor with (C - D)/C near 1/2, outside
+his Lemma 9.1, and a third factor of his near-identity kind is obstructed at first order
+in 1/L (a Cauchy-Schwarz argument; self-reviewed). A conditional derivation (section 12)
+replaces Lemma 9.1 by a root-gap bound and would give n^4 log^2(n+2) >= K d^6 log^12(d+2),
+pending two unproved inputs and review. **Phase 2 done 2026-10-19; no kill condition met;
+Q2 answered by self-reviewed derivation.** Holland's wedge holds with K = 17 900 (with GORTTW
+Cor. 1.3 for d <= 9.36e20) or K = 9.10e19 (standalone), and the six-coefficient wedge with
+K' = 7.21e9 or 3.61e30, every numeric step in Arb balls (`EFFECTIVE.md`); 44 of 44 planted
+weakenings turn the effectivity check red. Not reviewed by an independent session. A depth hunt
+by owner decision, time-boxed to
+2026-11-29, against Holland's wedge `n^3 log^2(n+2) >= K d^5` (arXiv:2608.08682,
+August 2026). It asks whether the five-coefficient positive-root comparison extends
+to six coefficients (`d <~ n^{2/3}`), and whether the standing wedge's constant can
+be made explicit. It replaced the requested target, explicit thresholds at fixed
+degree, because the literature had already met it: GORTTW (Adv. Math. 2022)
+Corollary 1.3 gives all `n` for `d <= 9.36e20`. The Davenport-Heilbronn rival gate is
+preregistered with the prediction that the construction also succeeds for DH, which
+would make the wedge shared structure. Nothing here bears on RH (`docs/08`).
+
+### Hunt #136: pushing the zero-free half-plane under 7/8 (`below_seven_eighths/`, opened 2026-10-21)
+
+**Status: paused by allocation (proposed 2026-10-26; the owner decides). No improvement of
+the half-plane is claimed.** The first wave (2026-10-21) found no row-count sharpening that
+gains at the paper's inputs (part (a), attempt unresolved), priced but did not prove probes
+of lower order (part (b), attempt unresolved), and checked the Euler-product step exactly on
+stated ranges. By 2026-10-26 the smallest bound merged on QuasiRiemannTracker was 0.8746075
+(PR 76), on tracker entries that keep the 13/15 floor model's geometry as far as their Lean
+sources were read (inferred). The kill condition is not triggered, because the hunt has no
+candidate to match. See the dated disposition section of `MISSION.md`.
+The owner directed the laboratory on 2026-10-21 to
+attack RH, and this is the campaign's first track. The question is whether the zero-free
+half-plane for every Dirichlet L-function can go below the best public abscissa, 0.8748867
+(Xu and Sang), either by strengthening the row-count inputs of OpenAI's Part II assembly,
+whose ceiling hunt #139 places at 13/15, or by a probe whose constants are not tied to the
+sextic pole. It builds on hunt #139 (`seven_eighths_pin/`, landed 2026-10-30; opened as #134 on
+`claude/hunt-134-seven-eighths-pin`), reads the pinned paper source by line number and
+checks every printed constant in exact arithmetic. Nothing here bears on real part 1/2.
+
+### Hunt #137: a kernel-checked RH to finite height for Mathlib's zeta (`rh_height_lean/`, opened 2026-10-21)
+
+**Status: both targets closed by a clean Lean-kernel build; independent
+`con-ron --verified` whole-closure acceptance.** On 2026-10-22 the height-50
+theorem and exact count (ten zeros) compiled from source. On 2026-10-23
+`RHHeight100.rh_height_hundred` and
+`RHHeight100.zero_count_hundred` compiled from source and the final audit accepted
+100 reports with only the three standard axioms. Every zero of Mathlib's
+`riemannZeta` in `0 < Re rho < 1`, `0 < Im rho <= 100` is on the critical line,
+has analytic order one, and there are exactly 29 distinct zeros in that window.
+The build retained 102 objects. `CheckMain100.lean` pins the unfolded final
+types; [RESULTS.md](rh_height_lean/RESULTS.md) records the build, reproduction,
+limitations and inconclusive checker attempts. `con-ron --verified` timed out
+at a 60,000/81,674 progress marker; a retry with `--progress=5000` showed no
+further marker, not evidence of zero completed checks. A later 8-worker
+`--progress=1` gate continued checking to 61,363/81,674 before its 1,200-second
+wall stop; its local receipt is in the bundle's `evidence/gate8/`. NanoDa reached
+a 43 GiB RSS bound, and Lean's `leanchecker --fresh` timed out. These are
+inconclusive, not rejections. A subsequent 8-worker `con-ron --verified` run
+on the same exported closure and checker binary exited 0 on 2026-10-24:
+81,674/81,674 checks and 82,680 accepted declarations. Its receipt and
+raw logs are kept in the local evidence bundle described in RESULTS.md.
+The argument uses the vendored `zeta23` folded count, rigorous Lean enclosures,
+and hunts #132 and #133's first ten located zeros plus nineteen new boxes.
+The novelty search in RESULTS.md is bounded and makes no priority claim. This
+finite theorem says nothing above 100 or about RH itself.
+
+### Hunt #150: six RH-direct mechanisms, each pushed to a construction or a located obstruction (`rh_moonshot/`, opened 2026-10-21)
+
+**Status: first wave reported 2026-10-26 (construction, two challenges, synthesis in
+`rh_moonshot/RESULTS.md`); no route to RH was established in the searched set under the
+stated inputs, and continuing any mechanism is the owner's call.** Dispositions:
+`ccm_arithmetic` alive (CCM step 2 measured to hold for zeta on c <= 60, N <= 128, with
+every rival losing capture at a located window; its positivity is band-level and
+measured, and whether capture is Weil positivity restated is open); `de_branges`
+unresolved, recorded as a reformulation (for the Lagarias family E_h the Hermite-Biehler
+property is exactly a zero-free half-plane); `li_arithmetic` unresolved, the target a
+reformulation, with two absolute-value bounds refuted and W_{1/4} refuting the coarse
+Euler-product package at n = 8260 (hardened); `positivity_geometry` unresolved, with its
+golden fake over F_5 a refutation of one function-field implication (derived,
+self-reviewed); `spectral_operator`'s self-adjointness restricted class obstructed (Connes
+and van Suijlekom's theorem, met by DH), its convergence step unresolved and merged with
+`ccm_arithmetic`; `probe_tower` restricted class obstructed (the order-k template, its
+abscissa increasing to 1; composite grade inferred). Kept regardless of RH: five off-line
+zeros of the Epstein zeta of x^2 + xy + 6y^2 below height 60.5, four of them new to this
+tree, all measured and none enclosed; W_{1/4}'s first negative Li coefficient at n = 8260;
+and zeta(s - delta), whose lambda_n are all positive while it violates RH.
+*Corrected 2026-10-31 (`rh_moonshot/RESULTS.md` section 10):* step 2 is not measured to
+hold on that grid; capture and the on-line zero match are, while the off-axis error on
+Im z = 0.45 is 7.3e-2 at best and not seen to decay. `spectral_operator`'s run-time
+provenance traps first ran with their Arb part set on 2026-10-31, with the same null
+result; the challenge test counts first reported did not reproduce (73 of 80 passed).
+
+The owner directed this hunt on 2026-10-21 as a genuine attempt at RH itself,
+beside the campaign's other tracks. It asks whether any of six materially different
+mechanisms can be pushed to a construction that proves RH, or else to a precisely located
+obstruction: `ccm_arithmetic` (step 2 of Connes, Consani and Moscovici, the convergence of
+the truncated Weil ground state's transform to Xi), `de_branges` (a Hermite-Biehler
+structure built from xi and the Euler product, set against the condition Conrey and Li
+refuted), `li_arithmetic` (a uniform bound on the arithmetic part of the Bombieri-Lagarias
+split of lambda_n), `positivity_geometry` (an arithmetic analogue of the Hodge index step
+in Weil's proof for curves, tested exactly on curves over F_p), `spectral_operator` (a
+finite-rank Hilbert-Polya candidate against the first 100 zeros) and `probe_tower` (theta
+probes of growing degree in place of the cubic-theta probe of OpenAI's 7/8 proof, asking
+whether the zero-free abscissa can tend to 1/2). Each construction names the step where
+zeta's Euler product or multiplicativity enters and tests it on Davenport-Heilbronn,
+Epstein (1,1,6) and W_a where they apply, since a construction that also works for a
+function with off-line zeros cannot prove RH; two sessions that did not build it then
+challenge it, one at that rival gate and one for circularity and known obstructions. The
+dead routes it starts from are the record's refuted forms, listed in `MISSION.md`, among
+them EPP/Herglotz (refuted by W_a), `weil_propagation`'s C1 and C3 (refuted by DH) and C2
+(refuted by Epstein (1,1,6)), Jensen wedges that exclude n = 0, and heat-flow clocks that
+read only the zero configuration. #150 was assigned by the campaign; several numbers
+between #138 and #150 are held by landings in open pull requests and by hunts on other
+branches. No claim about RH is made, and a finished construction would still owe its
+complete chain and its review (`docs/08`).
+
+### Hunt #147: the de Bruijn-Newman chain at the verified height (`dbn_pt_height/`, opened 2026-10-21)
+
+**Status: closed at landing, 2026-10-31; no claim promoted, no Lambda bound stated. A
+reading of published sources, graded as what they show, plus a hunt instrument; the step
+it found not carried out is an attempt unresolved, not refuted, and the lab's own sweep
+to close it was never run (paused by allocation). Record:
+[RESULTS.md](dbn_pt_height/RESULTS.md).** (Updated at landing: this line first read
+"open", with the chain lane's sourcing done and repaired after an adversarial
+review (2026-10-21), and the lanes resumed in place on 2026-10-26 to document the
+evaluator's large-x containment checks and to build, preregister and run the
+Davenport-Heilbronn refusal gate. It also said the barrier rule refuses every box holding
+a DH zero; it refuses the gate boxes that hold one.) The task that opened this hunt
+proposed #140; the campaign orchestrator assigned #147 because #138 to #144 are held for
+landings being renumbered, and #140 is already printed by the ref
+`land/krenn-gu-orbits-20261021`. Reading only, no Lambda bound stated. Platt and Trudgian
+(arXiv:2004.09765) take Lambda <= 0.2 from Polymath 15's Table 1, row 2 (X = 5e12 +
+194858, t0 = 0.186, y0 = 0.16733, N0 = 630783). In the Polymath record that row's
+asymptotic-region hypothesis was evaluated **only at N = N0 and y = y0**: the table's
+lower bound 0.0376 is the Euler-2 bound there, the paper (v1 and v2) says the authors
+"expect to be able to verify" the rest, no sweep at row 2's parameters exists at any
+commit of the project repository, and in issue #131 on 2019-04-15 Terence Tao wrote that
+N0 alone is not quite enough, that it should not be a problem because the bounds get
+easier with N and the margin is conservative (a heuristic), and that he was not concerned
+about verifying it carefully. The only reported full sweep is a blog comment of 5 July
+2024 by a reader outside the project, with unpublished code and no stated precision or
+y-range. Disposition: a gap in the published chain, attempt unresolved, not a refutation.
+Two unpublished 2018 parameter points, (0.17, 0.2) at row 2's X and (0.18, 0.2) at X =
+10^12 + 46880, have a barrier and a finite sweep at y = y0; their open steps are the
+y-direction and the region past the last swept N, and closing them would give 0.19 or
+0.20 at Platt and Trudgian's height without row 2. The same Section 10 sentence swaps
+the hypothesis labels of Theorem 1.2, in both arXiv versions, and the swap recurs in the
+0.1875 bundle. The task's four "0.1875" pieces (collision exclusion, interior, exterior
+to 66476100549959, tail) are the 0.16 package's modules; the 0.1875 package itself
+instantiates the Polymath criterion at X = 6000000185827, and its finite-window leg
+consumes a banked lower bound that is cited and not reproduced (a producer ships, its
+run does not). Both the 0.16 and the 0.1595 rows depend on it through the anchor 3/16;
+the 0.172422 row, in the version the catalogue cites, derives its own 0.2 anchor (an
+unrefereed claim) and depends on neither. The zeta-specific inputs are the verification height and the
+Euler-mollified lower bound; Davenport-Heilbronn fails the first (zero 0.8085 +
+85.699i), so the structural DH gate passes. Where the download cache exists, every
+quotation is re-read from hashed sources, and every date, name and count in the notes is
+tied to its source, by `test_chain.py` (corrected at landing: no CI runner has the cache,
+so there those checks skip and the notes are checked against `chain.json` and their
+arithmetic only). `CHAIN.md`, `REDUCTION.md`. Nothing here bears on RH (`docs/08`).
+At landing, a second, separately preregistered stage of the DH gate, at a close pair of
+DH zeros, catches a margin-free count that the first stage could not see; dropping the
+second-derivative term of the derivative bound is still not caught, and only a
+per-segment audit could see it (`evaluator/DH_GATE_PREREG_2.md`, `RUNS.md` E8). The gate
+tests the barrier rule only, not Theorem 1.3's error terms or the Euler-mollified sweep,
+and nothing in this hunt's findings rests on it. `RESULTS.md` separates what was read
+from what the lab computed and gives each finding its grade.
+
+### Hunt #152: a ball-arithmetic Lehman localization of a sign change of pi(x) - li(x) (`skewes_enclosure/`, opened 2026-10-26)
+
+**Status: open (2026-10-27).** Three outcomes, (1) to (3), all under the same
+grade: a hardened computation on a cited derivation (Revers Theorem 3.1 and RH
+to A), with rigorous completeness on Arb's Turing count alone, mpmath `nzeros`
+agreeing on N(T) at float grade, and an mpmath second route for the zeros on a
+sample. Item (4) is a post-hoc observation at measured grade.
+(1) Target A, 2e6 zeros: the gate passed (Revers's S* inside the ball sum), and
+pi(x) > li(x) for some x with log x in [727.9519119, 727.9521241].
+(2) Target B, 2.2e7 zeros at the printed omega = 727.95134: the gate failed
+(missing by 0.0122), recorded permanently.
+(3) The pre-registered omega-grid rerun: hypothesis H (the printed omega is
+727.951335792 rounded) is **not supported by its rule**. The gap shrinks to
+3.37e-5, still over Revers's 2.60e-5 budget, so reproducing S* stays
+unresolved. The pre-declared localization at 727.951335792 holds: pi(x) > li(x)
+for some x with log x in [727.951319892, 727.9513517], with eta = 1.59e-5, as in
+Revers ([RESULTS.md](skewes_enclosure/RESULTS.md) section 7). (Corrected
+2026-10-27: the lower end was first quoted as 727.9513199, rounded inward from
+the exact 727.951319892.) Neither interval is a new record.
+(4) Post-hoc review, 2026-10-27, measured, not pre-registered: the 3.37e-5 gap
+is twice the second-order sum S2. Revers's printed S* equals the
+Saouter-Demichel first-order value he quotes, minus S2, to 1.0e-9 (S2 over the
+first 2e4 zeros, tail estimated, not bounded), where his Theorem 3.1 adds S2.
+Read against arXiv v2 only; the published JNT version was not read. At the
+printed omega 727.95134 the corrected bound is negative, so the paper's
+localization survives only at the inferred omega (RESULTS.md section 8,
+scope corrected 2026-10-30). Our first-order sum matches Saouter-Demichel's to 4.7e-8,
+an end-to-end check of the 2.2e7 zeros. The verdict on H stands, but H's omega
+was right in substance (RESULTS.md sections 3, 7 and 8). The review also
+corrected the doors: A is a binding constant just above the R6 cliff, not a
+free door. The question is whether a sign change of
+pi(x) - li(x) can be localized with every computed step carried by Arb balls. The
+method is Lehman's integral with Revers's 2025 error terms (arXiv:2501.04488,
+JNT 2025) over the first ~2.2e7 zeros. The day-one read of three papers found
+that Saouter-Trudgian-Demichel 2015 (submitted version) and Revers 2025 sum
+their zeros in floating point. Both use an analytic zero-error budget, and
+neither cites a rigorous zero source. Platt-Trudgian 2015 already carried the
+analogous theta(x) - x sum in MPFI interval arithmetic with rigorous zeros, so
+the method is not new to interval arithmetic and no novelty is claimed.
+`skewes_terms.py` reproduces the R column of both of Revers's section-6
+resizing tables from Theorem 3.1. It also found that the row printed as
+eta = 1.55e-5 is the value at eta = 1.56e-5, a label slip with no effect on the
+paper's conclusion. The day-one expected margin at the Saouter-Demichel
+parameters was about 1.28e-4, from Revers's printed S*, and the zero precision
+it needs (~62 bits) is far inside what Arb isolation delivers. The measured
+margin at omega = 727.951335792 and eta = 2.28e-5 is 9.42e-5. Unit timings,
+estimates and costs are in [RUNS.md](skewes_enclosure/RUNS.md), and the results
+are in [RESULTS.md](skewes_enclosure/RESULTS.md). (Updated 2026-10-27: this
+paragraph first ended "nothing is a result yet", which was written when the hunt
+opened.)
+
+### Hunt #139: which step of the quasi-Riemann argument fixes the number 7/8 (`seven_eighths_pin/`, 2026-10-16)
+
+> **Landed on main 2026-10-30** (written for a landing on 2026-10-21 that waited as draft PR #325). Opened on `claude/hunt-134-seven-eighths-pin` as Hunt #134; on main #134
+> is `gauss_positivity` and #136 to #138 are held by other open hunts and landings, so this hunt is #139.
+> The prior-art search the hunt had not run was run at landing and extended the same day to the works
+> its first source names and to the follow-ups' manuscripts (`RESULTS.md` section 10). Much of the hunt
+> was already public, so it was derived here independently and is not novel. A model computation by
+> tomoto0 (7 October 2026, nine days before the hunt opened) has the target formula with its ζ_F(6z)
+> pole, the floor-row ceiling 13/15 at the same corner, and a geometry optimum near 0.87496 with the
+> zero-detected rows binding. J. Guo and B. Liu (arXiv:2610.12234), both 8 October, give the exact
+> optimum σ* = (1507 − 2√921)/1653 ≈ 0.8749570698, and Guo derives its binding bin δ* = (49 − √921)/48.
+> Z. Gao (7 October) gives 20999/24000 at b = 1/8, and Argonaut Math (7/8 − 1/4000000) and LW56e2
+> (4374785349/5000000000), both 8 October, also state boundaries below 7/8. Gao, Guo and Argonaut Math
+> carry the low-side loss accounting that the hunt marks inferred. So the scan optimum 0.874958 below is
+> a grid reproduction of σ*, and the exact bound below is valid but loose: the same one-witness program
+> at δ* returns σ* itself (pinned at landing). Not found in the sources read: the reading of 7/8 as the
+> corner of `M + ℓ ≤ 1` and per-summand losslessness, which alone forces 7/8 for every geometry; the
+> exact rational bounds; and the pricing of the row-count excess between its two ends. tomoto0's
+> bootstrap figure near 0.8745 treats the slope α as 2β* − 1, while the paper's lines 15100 to 15104 say
+> α is fixed and κ = 2β* − 1 is the dynamic parameter, and Gao, Guo and Argonaut Math keep α = 5/6. Open
+> check: Xu and Sang's 0.8748867, as hunt #136 records it, lies below σ*, so it must change an input
+> beyond the geometry; if it changed only the geometry, that would refute this hunt's bound.
+
+**Status: answered within its scope; a reading of the paper, unreviewed by any person.**
+In OpenAI's 7/8 argument the target is where the direct bound meets the Mellin signal,
+`σ₀ = 5/6 + (M − 2ℓ)/12` (ℓ the prime-slot length, M the two averaging lengths), a line
+through both stages: Part I (ℓ = 0, M = 1) gives 11/12, Part II (ℓ = 1/6, M = 5/6) gives
+7/8. The paper's geometry is the corner of two direct-bound conditions, `M + ℓ ≤ 1` (line
+8246) and per-summand losslessness of the row norm, `M − 2ℓ ≥ 1/2` (line 8306), and the
+second alone gives exactly 7/8. Relaxing it, the high side binds instead: with the paper's
+row counts, no choice of (ℓ, M, b) passes the endpoint inequality below
+`5655673/6464057 ≈ 0.874942` (exact, one witness point), and the scan optimum is 0.874958.
+The binding rows have a zero near real part 0.69 and maximal prime-slot amplitude. Perfect
+row counts would stop at 13/15 (rows counted in full need `C₀ ≤ 0`). The Euler regions, the
+contour 17/50, the 11/12 input and Lemma plain's `κ ≥ 3/4` do not fix 7/8. 38 printed
+constants reproduced exactly; 39 citations checked against the pinned source; the moment
+lemmas' proofs not checked. See `seven_eighths_pin/RESULTS.md`.
+
+### Hunt #148: the 7/8 probe's local identity over F_q[T], and the biquadratic case (`ff_probe/`, opened 2026-10-21)
+
+**Status: closed 2026-10-26; candidate refuted at the stated parameters.** Over F_13[T]
+the biquadratic theta's degree-3 coefficients are not multiplicative up to phases (zero at
+234 of the 286 triples of linear primes, abs(H)^2 = 52 at the rest), so the quartic probe has
+no scalar local identity, and hunt #136's template prices nothing for it. The cubic control
+over F_7[T] reproduces Lemma 7.1 exactly. A PARI second implementation reproduced every
+exact number it recomputes. Carrying the verdict to S4 over Q(i) is inferred, so S4 there
+stays an unresolved attempt. See [RESULTS.md](ff_probe/RESULTS.md). The lane was resumed in
+place on 2026-10-26 by the owner's decision. A lane of the campaign the owner directed on
+2026-10-21. The workflow proposed the number 141; #138 to #144 are held for landings being
+renumbered elsewhere, so this hunt is #148. Over F_q[T] the Fourier coefficients of
+higher-order metaplectic theta functions are finite Gauss-sum expressions (Hoffstein 1992,
+Patterson 2007 and 2014) and RH is a theorem, so the question hunt #136 left open by reading,
+whether a biquadratic-theta probe with quartic averaging has a scalar local Euler identity
+like Lemma 7.1 of OpenAI's 7/8 paper, can be tested exactly. The cubic case over F_7[T] is
+the control. Nothing here bears on RH over Q (`docs/08`).
+
+### Hunt #142: controls for the F1 discovery engine (`f1_engine_controls/`, opened 2026-08-21, landed 2026-10-30)
+
+Opened as Hunt #64 on 2026-08-21, on a branch that never reached `main`. #64 is
+`r_b9552d` run 2, #136 and #137 are held by open hunt branches, and #138 to
+#141 by four other landings of 2026-10-21, so this entry is #142.
+
+**Status: closed (2026-10-21), measured; three of the five critiques measured and
+pinned, two left as judgments. Nothing promoted.**
+`docs/15-the-f1-discovery-engine.md` closes with a Reality Check of five
+critiques that dial the document's own rhetoric back. Nothing in the tree
+tested them. Three make checkable assertions, and measuring them moved two.
+
+- **The ln 2 degeneracy** in `ontology/04_transcendental_matrix.py` is a
+  truncation artifact, as claimed, but its multiplicity is the kernel
+  dimension of a hub incidence matrix on the dead-end nodes `2u <= N < 3u`,
+  not the quoted `pi(N/2) - pi(N/3) - 1`. That formula is the special case in
+  which every dead end is prime, and it undercounts from `N = 338`, where the
+  semiprimes `121, 143, 169` first close a pattern over the hubs `11, 13`.
+  Checked at all 251 sizes `N = 10 … 260`, and on a coarser scan to
+  `N = 800`, with no disagreement.
+- **The density failure** is 159 modes below zeta's first ordinate at 400
+  nodes, against none, and refinement widens the gap rather than closing it:
+  low modes accumulate like `0.35 N` while the top of the spectrum creeps
+  like `log N`.
+- **The imposter gauntlet** criticism lands on the operator, which takes only
+  its truncation, and misses the predicate, which consults its input: it
+  rejects the three linear-combination rivals of `zeta.epstein.battery`
+  (`shift=None`). What is actually false in `07`'s conclusion is "immune to
+  false positives": the battery's own Euler-product rival, the shifted
+  product `W_a`, passes the predicate (default battery: `distinguishes:
+  False`, `shared_with: ('shifted_product',)`), and so do the two mod-5
+  L-functions that make up Davenport-Heilbronn. It separates Euler products
+  from linear combinations of them rather than singling out zeta. The third
+  kill condition in `MISSION.md` was written when the standing battery was
+  the three linear-combination rivals, and as literally worded it fires on
+  today's default battery; `RESULTS.md` records both readings and leaves the
+  condition as written.
+
+Reality Check items 1 and 3 (a toy computation; `F_1` geometry is
+speculative) are judgments, not measurements, and stand as written. The
+stale `discovery/` paths in `docs/15` and `docs/09` are repaired, and
+`tests/test_docs_paths.py` now fails when `docs/` cites a Python file that is
+not there. Run against `main` as it stood before this landing, it read 255
+backticked `.py` citations in `docs/` and failed on exactly one, `docs/15`'s
+`discovery/01_f1_geometry.py`. Pinned by `tests/test_f1_engine_controls.py`;
+`docs/15` carries the corrections, and `docs/37-methods.md` carries the guard.
+Nothing here is about zeta, so nothing here goes to the funnel or the battery.

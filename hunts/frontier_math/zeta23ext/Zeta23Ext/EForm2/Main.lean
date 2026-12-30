@@ -1,6 +1,10 @@
-import Zeta23Ext.EForm2.Expand
-import Zeta23Ext.EForm2.Estimates
-import Zeta23Ext.EForm2.Counting
+module
+
+public import Zeta23Ext.EForm2.Expand
+public import Zeta23Ext.EForm2.Estimates
+public import Zeta23Ext.EForm2.Counting
+
+@[expose] public section
 
 /-!
 # Single-pair bandlimited retention
@@ -18,7 +22,7 @@ Main results.
 open scoped BigOperators
 open MeasureTheory
 
-namespace Retention
+namespace Retention.EForm2
 
 /-- If the damage of the on-line points is inside the budget, retention holds. -/
 theorem retention_of_damage (n : ℕ) (x : ℕ → ℝ) (t y : ℝ)
@@ -96,4 +100,4 @@ theorem retention_separated (n : ℕ) (x : ℕ → ℝ) (t y δ : ℝ) (hδ : 26
       _ = (1568/2535) * Shq y := by ring
   nlinarith [hbound, htail, mul_nonneg (by linarith : (0:ℝ) ≤ Aconst - 11/12) hShq]
 
-end Retention
+end Retention.EForm2

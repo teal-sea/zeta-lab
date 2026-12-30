@@ -181,9 +181,9 @@ Constants: `GAMMA1`
 
 ### `zeta/epstein.py`, The counterexample battery: Davenport-Heilbronn, gate #3 made computational.
 
-*1640 lines*
+*1702 lines*
 
-Constants: `KAPPA_REF`, `OFFLINE_ZERO_RE`, `OFFLINE_ZERO_IM`, `SHIFTED_PRODUCT_SHIFT`
+Constants: `KAPPA_REF`, `OFFLINE_ZERO_RE`, `OFFLINE_ZERO_IM`, `EPSTEIN_DIGITS_PER_UNIT_HEIGHT`, `SHIFTED_PRODUCT_SHIFT`
 
 - `chi5(n: int)`, The Dirichlet character mod 5 with chi(2) = i.
 - `L_chi(s, conjugate: bool = False, dps: int = DPS_DEFAULT)`, L(s, chi) for the mod-5 character of :func:`chi5`, via Hurwitz zeta:
@@ -205,6 +205,7 @@ Constants: `KAPPA_REF`, `OFFLINE_ZERO_RE`, `OFFLINE_ZERO_IM`, `SHIFTED_PRODUCT_S
 - `epstein_functional_equation_defect(s, form: tuple[int, int, int], dps: int = DPS_DEFAULT)`, ``Lambda_Q(s) - Lambda_Q(1-s)``, which is **structurally zero here**.
 - `epstein_class_group_defect(s, discriminant: int, dps: int = DPS_DEFAULT)`, Measured defect of ``sum_Q zeta_Q(s) = w * zeta(s) * L(s, chi_D)``.
 - `Z_epstein(t, form: tuple[int, int, int], dps: int = DPS_DEFAULT)`, The Hardy-style real function ``Lambda_Q(1/2 + it)``.
+- `epstein_count_dps(s0, s1, guard: int = 20) -> int`, The working precision a zero count in the box ``[s0, s1]`` needs.
 - `epstein_interface(form: tuple[int, int, int], dps: int = DPS_DEFAULT) -> dict`, The zeta-like interface for an Epstein zeta (see :func:`zeta_interface`).
 - `shifted_coefficient(n: int, shift = SHIFTED_PRODUCT_SHIFT, dps: int = DPS_DEFAULT)`, Dirichlet coefficient of ``W_a``: ``a_n = sum_{de=n} d^{-a} e^{a}``.
 - `shifted_completed(s, shift = SHIFTED_PRODUCT_SHIFT, dps: int = DPS_DEFAULT)`, ``Xi_a(s) = xi(s+a) xi(s-a)``, entire, with ``Xi_a(1-s) = Xi_a(s)``.
@@ -222,7 +223,7 @@ Constants: `KAPPA_REF`, `OFFLINE_ZERO_RE`, `OFFLINE_ZERO_IM`, `SHIFTED_PRODUCT_S
 
 ### `zeta/li.py`, Li's criterion and Jensen polynomials, the real-rootedness lane.
 
-*1409 lines*
+*1443 lines*
 
 Constants: `DATA_DIR`, `GAMMA1`, `RADIUS_MAX`, `ZERO_DPS`
 
@@ -1082,14 +1083,14 @@ Constants: `DEPARTMENT_NAME`, `DEPARTMENT_VERSION`, `P`, `CURVE_A`, `CURVE_B`, `
 
 ### `harness/departments/graveyard_ledger.py`, The repository's graveyard, the opening graves, entered from the records.
 
-*74 lines*
+*81 lines*
 
 Constants: `GRAVES`
 
 
 ### `harness/departments/guard_ledger.py`, The repository's guard ledger, the guard offensive's opening entries.
 
-*324 lines*
+*348 lines*
 
 Constants: `GUARDS`
 
@@ -1110,7 +1111,7 @@ Constants: `DEPARTMENT_NAME`, `DEPARTMENT_VERSION`, `SPECIMEN`, `TARGET`, `RIVAL
 
 ### `harness/departments/review_ledger.py`, The repository's standing-review ledger, real claims, real attacks.
 
-*356 lines*
+*940 lines*
 
 Constants: `CLAIMS`, `OUTCOMES`
 
@@ -1190,7 +1191,7 @@ Constants: `SCHEMA_VERSION`
 
 ### `dossier/subjects/hardy_z.py`, The Hardy Z dossier, the one worked example.
 
-*443 lines*
+*458 lines*
 
 Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 
@@ -1236,6 +1237,18 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 - `34-zeros-in-tuning-units.md`, 34. The Riemann zeros in tuning units
 - `35-the-unspent-fact.md`, 35. The unspent fact: what out-of-band positivity is worth, and why nobody can claim it
 - `36-what-you-can-run.md`, 36. What you can run, and what it prints
+- `37-methods.md`, 37. Methods: the reusable identities, lemmas, controls and techniques, by theme
+- `38-the-quasi-riemann-claim.md`, 38. The quasi-Riemann claim: OpenAI's 7/8 half-plane, read against this tree
+- `39-built-on-the-quasi-riemann-theorem.md`, 39. Built on the quasi-Riemann theorem: what a zero-free half-plane at 7/8 buys
+- `40-one-form-per-discriminant.md`, 40. One form per discriminant, and what an adversary did to the write-up
+- `41-the-module-that-missed-the-guard.md`, 41. The module that missed the guard the tree already had
+- `42-a-law-read-off-a-diagonal.md`, 42. A law read off a diagonal, and a headline read off a bad comparison
+- `43-what-happens-to-a-claim.md`, 43. What happens to a claim after it is recorded
+- `44-the-constant-in-the-wedge.md`, 44. The constant in the wedge: explicit constants for Jensen hyperbolicity, and whose wedge it is
+- `45-rh-to-height-fifty.md`, 45. RH to height 50, then 100, kernel-checked
+- `46-davenport-heilbronn-v6-arb-replay.md`, 46. The Davenport-Heilbronn v6 census: a same-verifier Arb replay
+- `47-the-davenport-heilbronn-zero.md`, 47. The Davenport-Heilbronn zero, kernel-checked
+- `48-weil-degeneracy.md`, 48. The Weil functional's degeneracy: three measurements and a constraint on proof strategy
 - `README.md`, The documents
 
 ## Runnable demos (`scripts/`)
@@ -1287,12 +1300,15 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 - `scripts/71_contribution_check.py`, Check that an external research hunt carries the lab's review contract.
 - `scripts/72_rung3_ball_compile.py`, Resumable compile driver for sharded rung-3 ball certificates.
 - `scripts/check_secrets.py`, Refuse to publish a credential. Scans git objects for secret patterns.
+- `scripts/dh_v6_replay_audit.py`, Recompute the Davenport-Heilbronn v6 replay counts from the raw receipts.
 - `scripts/make_context.py`, Regenerate the machine-readable knowledge index for this repository.
 - `scripts/make_figures.py`, Generate every figure of the zeta laboratory into ``figures/``.
 - `scripts/mathlib_gaps.py`, Which of Mathlib's 1000 famous theorems are still unformalized.
 - `scripts/palomar_correspondence.py`, Does the metadata describe the declarations actually selected?
+- `scripts/palomar_port_compare.py`, Compare the already-built port, not a fresh Palomar registration.
 - `scripts/palomar_precheck.py`, Pre-flight check of a Palomar Registry submission.
 - `scripts/pub1_certify_display.py`, Publication-safe display values for the Pub 1 xi' ceiling certificate.
+- `scripts/run_hunt_tests.py`, Run every hunt's own tests, one pytest process per directory.
 - `scripts/science_preflight.py`, Preflight for a session running this lab from an outside environment.
 - `scripts/install_hooks.sh`, Install the pre-push secret guard into this checkout.
 - `scripts/ledger_sync.sh`, Sync the private discovery ledger between machines.
@@ -1300,7 +1316,7 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 
 ## Tests (`tests/`)
 
-2222 test functions across 125 files (the collected count differs where tests are parametrised):
+2386 test functions across 147 files (the collected count differs where tests are parametrised):
 
 - `tests/test_adaptive_freeze_archive.py`, 23
 - `tests/test_adele.py`, 4
@@ -1319,24 +1335,32 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 - `tests/test_department_conformance.py`, 19
 - `tests/test_detector.py`, 11
 - `tests/test_detectors.py`, 4
+- `tests/test_dh_v6_replay_audit.py`, 3
 - `tests/test_discovery_funnel.py`, 89
 - `tests/test_discovery_historical_validation.py`, 48
 - `tests/test_discovery_knownness.py`, 102
 - `tests/test_discovery_schema.py`, 62
 - `tests/test_discovery_zeta_domain.py`, 83
 - `tests/test_docs_numbering.py`, 6
+- `tests/test_docs_paths.py`, 2
 - `tests/test_doors.py`, 5
 - `tests/test_dossier_hardy_z.py`, 22
 - `tests/test_dossier_schema.py`, 37
 - `tests/test_epstein.py`, 52
+- `tests/test_epstein_count_dps_floor.py`, 3
+- `tests/test_epstein_zeta_height.py`, 3
 - `tests/test_explicit.py`, 45
+- `tests/test_f1_engine_controls.py`, 17
 - `tests/test_factorial_direct_bn.py`, 4
 - `tests/test_factorial_full_cost.py`, 5
 - `tests/test_factorial_pilot_archive.py`, 7
 - `tests/test_factorization.py`, 13
 - `tests/test_finitefield.py`, 53
+- `tests/test_four_point_build_evidence.py`, 6
+- `tests/test_four_point_module_roots.py`, 4
 - `tests/test_frontier_archive.py`, 4
 - `tests/test_frontier_math_clean_kill.py`, 6
+- `tests/test_full_suite_verdict.py`, 2
 - `tests/test_graveyard.py`, 7
 - `tests/test_guard_ledger.py`, 11
 - `tests/test_harness_croniter_department.py`, 11
@@ -1364,17 +1388,22 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 - `tests/test_lambda_dh_separation.py`, 13
 - `tests/test_leeyang.py`, 7
 - `tests/test_lesion_sets_are_pinned.py`, 4
-- `tests/test_li.py`, 56
+- `tests/test_li.py`, 58
 - `tests/test_meta_evals.py`, 17
 - `tests/test_meta_ledger.py`, 24
+- `tests/test_meta_self_report.py`, 24
 - `tests/test_moments.py`, 26
+- `tests/test_o9_cell_counts.py`, 3
 - `tests/test_o9_leaves_kernel.py`, 6
 - `tests/test_paid_shortfall.py`, 11
 - `tests/test_paid_shortfall_saturation.py`, 6
 - `tests/test_paid_shortfall_scaling.py`, 9
 - `tests/test_paid_small_factor_cap.py`, 7
 - `tests/test_paid_surplus_obstruction.py`, 7
-- `tests/test_palomar_correspondence.py`, 10
+- `tests/test_palomar_correspondence.py`, 11
+- `tests/test_palomar_module_port.py`, 6
+- `tests/test_palomar_port_compare.py`, 5
+- `tests/test_palomar_precheck.py`, 2
 - `tests/test_palomar_yaml_guard.py`, 2
 - `tests/test_pari_oracle.py`, 18
 - `tests/test_plots.py`, 13
@@ -1385,6 +1414,7 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 - `tests/test_pub1_admissible_closure.py`, 11
 - `tests/test_pub1_display_rounding.py`, 18
 - `tests/test_pub1_status.py`, 3
+- `tests/test_qrh_modal_checkpoint.py`, 6
 - `tests/test_quasicrystal.py`, 9
 - `tests/test_quotient_certificate.py`, 7
 - `tests/test_quotient_compensated_repair.py`, 6
@@ -1394,39 +1424,47 @@ Constants: `DOSSIER_NAME`, `SAMPLE_TS`, `DEFINITION_AGREEMENT_DEFECT`
 - `tests/test_quotient_height_kernel.py`, 7
 - `tests/test_quotient_transport_capacity.py`, 6
 - `tests/test_reading_of_record.py`, 2
+- `tests/test_record_copies_match_data.py`, 2
 - `tests/test_recovery_precision_guard.py`, 2
 - `tests/test_relations.py`, 7
-- `tests/test_repo_hygiene.py`, 7
+- `tests/test_repo_hygiene.py`, 8
 - `tests/test_research_checkpoint_archive.py`, 11
 - `tests/test_research_recovery_archive.py`, 1
-- `tests/test_review.py`, 12
+- `tests/test_review.py`, 15
+- `tests/test_rh_resolve.py`, 22
 - `tests/test_rigor.py`, 54
 - `tests/test_rigor_weil.py`, 17
 - `tests/test_rogue_lab_controls.py`, 7
+- `tests/test_run_hunt_tests.py`, 3
 - `tests/test_rung3_ball_assembly.py`, 7
 - `tests/test_rung3_ball_atom_budget.py`, 4
 - `tests/test_rung3_ball_cert_support.py`, 1
-- `tests/test_rung3_ball_compile.py`, 15
+- `tests/test_rung3_ball_compile.py`, 22
 - `tests/test_rung3_ball_generator.py`, 8
 - `tests/test_rung3_ball_mirror.py`, 7
-- `tests/test_rung3_ball_shards.py`, 7
+- `tests/test_rung3_ball_shards.py`, 8
 - `tests/test_rung3_ball_tower_pilot.py`, 4
+- `tests/test_rung3_ball_whole_tower.py`, 8
 - `tests/test_rung3_mirror.py`, 9
 - `tests/test_rung3_mirror_matches_kernel.py`, 4
+- `tests/test_science_preflight.py`, 10
 - `tests/test_scout.py`, 12
 - `tests/test_scout_online.py`, 15
 - `tests/test_script_13_discovery_run.py`, 33
 - `tests/test_script_14_moment_experiment.py`, 26
+- `tests/test_seventh_power_replay.py`, 3
 - `tests/test_site.py`, 1
 - `tests/test_spectral_gate.py`, 14
 - `tests/test_statistics.py`, 54
 - `tests/test_surrogate.py`, 23
 - `tests/test_synthesis.py`, 6
 - `tests/test_telemetry.py`, 71
+- `tests/test_third_autocorrelation_functionals.py`, 4
 - `tests/test_weil.py`, 44
+- `tests/test_weil_propagation_numerics.py`, 6
 - `tests/test_zeros.py`, 58
 - `tests/test_zeta23ext_imports.py`, 5
-- `tests/test_zeta_temperament.py`, 10
+- `tests/test_zeta_temperament.py`, 15
 
 ```bash
 .venv/bin/python -m pytest -q -m 'not slow'   # fast tier

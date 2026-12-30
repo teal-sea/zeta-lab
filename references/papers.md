@@ -175,6 +175,142 @@ titles do not.
   **[FREE]** on arXiv. *For: what genuine unconditional progress looks like
   in this subject, per `docs/08`.*
 
+## 9. The quasi-Riemann theorem, and what was built on it
+
+- **OpenAI, "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane
+  Re(s) > 7/8"** (OpenAI Math Release preprint, 2026-09-30), with the
+  companion **"The Quasi-Riemann Hypothesis"** (alternate 11/12 proof,
+  2026-10-05, written with human assistance) and **"Uniform exclusion of
+  Landau-Siegel zeros"** (2026-10-01). Family 003 of `github.com/openai/math`
+  at commit `adc7f124`. Claims every Dirichlet L-function, zeta included, and
+  every finite-order Hecke L-function over Q(sqrt(-3)) is zero-free in
+  Re s > 7/8, via Patterson's cubic theta function on Kubota's metaplectic
+  cover and a "continuation from a common signal" criterion. Lean statements
+  against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction` are in
+  `lean/ComparatorChallenges/`; replayed here on 2026-10-08: the build,
+  `#print axioms` (the standard three) and Comparator with NanoDa on, all
+  accepting (`docs/38` section 7). **[FREE]**, Apache-2.0. *For: `docs/38`,
+  which records what was checked in this tree and what was not; cite the
+  bound with its exact formal statement (section 3), as kernel-checked, and
+  never as RH.*
+
+Used by the four hunts that build on it (`docs/39`), each cited where it is used:
+
+- **B. Chen, V. Gupta, Y. C. Li**, "Large value estimates for Dirichlet
+  polynomials with characters and zero density of Dirichlet L-functions",
+  arXiv:2507.08296 (v2, 2026-07-27): sum over chi mod q of N(sigma, T, chi)
+  << (qT)^(7(1-sigma)/3 + eps), improving Huxley's 12/5; preprint. *For: hunt
+  #123, Linnik's exponent 7/3; their Corollary 1.4 states the conditional
+  implication.*
+- **T. Xylouris**, Bonn thesis (2011) and Chebyshevskii Sbornik (2018): Linnik's
+  constant L = 5, then L < 5, unconditional. *The bar for hunt #123.*
+- **M. Watkins**, "Class numbers of imaginary quadratic fields", Math. Comp. 73
+  (2004): complete lists for h <= 100, unconditional. **S. Holmin, N. Jones,
+  P. Kurlberg, C. McLeman, K. Petersen**, arXiv:1510.04387: complete lists for
+  odd h < 10^6 under GRH. **J. Friedlander, H. Iwaniec**, arXiv:1701.03771,
+  Theorem 3: Littlewood's argument under a 3/4 hypothesis. **Y. Lamzouri, X. Li,
+  K. Soundararajan**, Math. Comp. 84 (2015): the explicit GRH form. *For: hunt
+  #124.*
+- **E. S. Lee**, arXiv:2602.14340 (2026), Theorem 1.2: a prime between n^86 and
+  (n+1)^86 for every n, unconditional; earlier **M. Cully-Hugill, D. R.
+  Johnston** (k = 90, 2025; k = 140, 2023). **D. Platt, T. Trudgian**, Bull. LMS
+  53 (2021): RH holds up to height 3 * 10^12. **C. Bellotti, P.-J. Wong**,
+  arXiv:2412.15470: explicit N(T). **J. Buthe**, arXiv:1511.02032: the analytic
+  method for bounding psi(x). *For: hunt #126.*
+- **H. L. Montgomery, R. C. Vaughan**, Multiplicative Number Theory I,
+  Theorem 13.12, after Rodosskii (1954): least nonresidue from a zero-free
+  strip, constants not explicit. **E. Bach**, Math. Comp. (1990): explicit GRH
+  witness bounds. *For: hunt #125.*
+
+## 10. Jensen polynomials: the hyperbolicity frontier
+
+The `zeta/li.py` lane and `docs/12` §8.1. Checked against the primary sources
+on 2026-10-18, after this tree read the frontier from GORZ 2019 alone and
+proposed an experiment the 2022 paper had already done.
+
+- **Griffin, M., K. Ono, L. Rolen and D. Zagier, "Jensen polynomials for the
+  Riemann zeta function and other sequences"** (PNAS 116 (2019), no. 23,
+  11103–11110; arXiv:1902.07321). For each fixed degree `d`, `J^{d,n}` is
+  hyperbolic for all sufficiently large `n`, and its renormalised roots tend
+  to those of the Hermite polynomial `H_d`. **[FREE]** on arXiv. *For: the
+  `8·ξ(½+z)` normalisation `zeta/li.py` uses, and `jensen_roots_vs_gue`.*
+- **Chasse, M., "Laguerre multiplier sequences and sector properties of
+  entire functions"** (Complex Variables and Elliptic Equations 58 (2013),
+  no. 7, 875–885). Theorem 1.8: `J^{d,n}` is hyperbolic for every `n ≥ 0`
+  when `d ≤ 2·10^17`, from RH verified to a finite height. *For: the first
+  all-`n` range, which GORTTW Theorem 1.2 generalises.*
+- **Griffin, M. J., K. Ono, L. Rolen, J. Thorner, Z. Tripp and I. Wagner,
+  "Jensen polynomials for the Riemann xi-function"** (Advances in Mathematics
+  397 (2022), 108186; arXiv:1910.01227v3, 17 December 2020). Theorem 1.1:
+  hyperbolic for `n ≥ c·e^{d/2}` (v3; the published version states
+  `n ≥ c·e^d`), `c` not computed. Theorem 1.2: RH to height `T` gives
+  hyperbolicity for all `n ≥ 0` when `d ≤ ⌊T⌋²`. Corollary 1.3, with Platt's
+  `T = 3.06·10^10`: `d ≤ 9.36·10^20`. Remark 3 calls a converse from partial
+  hyperbolicity to the zeros highly unlikely. **[FREE]** on arXiv. *For: why
+  no finite unresolved set exists at any degree a computation can reach.*
+- **Holland, J., "A new hyperbolicity wedge and a joint semicircle limit for
+  Jensen polynomials of Riemann's ξ-function"** (arXiv:2608.08682v1, 9 August
+  2026; preprint). Theorem 1.1: there is an absolute `K > 0` such that
+  `n³log²(n+2) ≥ K·d⁵` implies `J^{d,n}` has `d` distinct negative real zeros;
+  §12 makes no attempt to optimise `K`. Proof by a real-rooted comparison
+  polynomial built from Jacobi and finite-free factors. **[FREE]** on arXiv.
+  *For: the current frontier, and the target `hunts/jensen_wedge` (hunt #135)
+  is a delta against.*
+- **Farmer, D. W., "Jensen polynomials are not a plausible route to proving
+  the Riemann Hypothesis"** (Advances in Mathematics 411 (2022), 108781;
+  arXiv:2008.07206). Argues that the Hermite connection of GORZ is evidence
+  neither for RH nor for random-matrix statistics of the zeros, that Jensen
+  polynomials are unlikely to be useful for attacking RH, and proposes
+  criteria for judging whether an RH equivalence is likely to be useful. **[FREE]** on arXiv. *For: the honest ceiling on this whole lane,
+  read alongside `docs/12` §8.1.*
+- **O'Sullivan, C., "Zeros of Jensen polynomials and asymptotics for the
+  Riemann xi function"** (Research in the Mathematical Sciences 8 (2021),
+  Paper No. 46; arXiv:2007.13582). Detailed asymptotic expansions of the xi
+  Taylor coefficients; Theorem 1.3 makes a Hermite-modified family `P_{d,n}`
+  (not `J^{d,n}`) hyperbolic for `n/log²n ≥ d^{3/4}/2` once `d` is large
+  enough, with no explicit threshold. Holland cites it. **[FREE]** on arXiv.
+  *For: the coefficient asymptotics behind every wedge.*
+- **Ning, W., "An Effective d³-Scale Criterion for the Hyperbolicity of
+  Jensen Polynomials Associated with the Riemann ξ-Function"** (Zenodo
+  preprint, 29 April 2026, doi 10.5281/zenodo.19891455; not peer reviewed).
+  Theorem 9.4: an absolute `C₀` with `n + d ≥ C₀·d³` sufficient, so a
+  polynomial wedge `d ≲ n^{1/3}` that predates Holland; `C₀` is not
+  computed. **[FREE]**. *For: `hunts/jensen_wedge/NOVELTY.md`, claim C.*
+- **Sarnowski, M., "Paper 134Z: Multi-Jacobi Protected Spines and
+  Higher-Order Matching in the Riemann ξ Jensen Hierarchy"** and **"Paper
+  134AA: Jacobi Cancellation Skeletons and All-Large-Shift Geometry of
+  Multi-Jacobi Protected Spines"** (Zenodo, both 20 August 2026, doi
+  10.5281/zenodo.22023893 and 10.5281/zenodo.22025447; not peer reviewed;
+  part of a 45-deposit series). A rank-`r` rational quotient spine matches
+  `2r + 2` coefficients; it tends to the diagonal `[r/r]` Padé approximant of
+  `(1 + y)^{1 − ε_N}`, `ε_N ~ 2/L_N`, with a Jacobi cancellation skeleton at
+  `ε = 0`. At `r = 2` this is the six-coefficient two-Jacobi match of
+  `hunts/jensen_wedge` §11.3 and §11.4, constants included. Paper 134AE
+  (doi 10.5281/zenodo.22026880) adds the Beta-Stieltjes representation.
+  Diagnostics are non-interval and no new hyperbolicity region is claimed.
+  **[FREE]**. *For: the prior instance of hunt #135's claim B
+  (`hunts/jensen_wedge/NOVELTY.md`).*
+- **Savva, J., "A Two-Thirds Hyperbolicity Wedge for Jensen Polynomials of
+  Riemann's Xi-Function"** (Zenodo preprint, Version 1.1, 3 September 2026,
+  doi 10.5281/zenodo.22293642; repository `aimathpapers/Jensen-2-Thirds`).
+  Theorem 1.1: an absolute `K > 0` with `n²log(n+2) ≥ K·d³` sufficient for
+  `J^{d,n}` to have `d` distinct negative zeros, by Holland's `₃F₂` family
+  with `D` free matching six coefficients. The author states substantial AI
+  assistance and no human or peer review; the Lean development is
+  conditional on typed literature inputs. `K` is not computed. Not checked
+  here. **[FREE]**. *For: the prior instance of hunt #135's claim A
+  (`hunts/jensen_wedge/NOVELTY.md`).*
+- **Planat, M., "Asymptotic Hyperbolicity of Jensen Polynomials and the
+  Finite-Strip Obstruction to the Riemann Hypothesis"** (Mathematics 14
+  (2026), 1884, doi 10.3390/math14111884) and **"Parity Bifurcation, PIII(D6)
+  Topology, and a Stieltjes Framework to Jensen Polynomial Hyperbolicity"**
+  (Mathematics 14 (2026), 2240, doi 10.3390/math14132240). The first states
+  hyperbolicity for `n ≥ C₀d⁴`, `C₀ ≈ 0.020`; its normalisation drops the
+  `1/(2n)!` of the Taylor coefficients in places, and its positive onset at
+  `d ≥ 9` contradicts GORTTW Corollary 1.3 for the standard family. Neither
+  cites GORTTW. **[FREE]**. *For: a cautionary read; see
+  `hunts/jensen_wedge/NOVELTY.md` §4 before citing either.*
+
 ## Reading orders
 
 - *Shortest honest path*: Bombieri → Conrey → Edwards chs. 1–3.

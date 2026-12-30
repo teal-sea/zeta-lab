@@ -19,6 +19,10 @@ S = {∞, 2} on windows ℓ = log c with c ∈ [2, 3), and measure its remainder
   Q_∞ = P + A.
 - **T_S(f) = Tr(ϑ_S(f) Π_S ϑ_S(f)*)**, with the product-ball projection
   Π_S = S_∞ ⊗ P_2 + 1 ⊗ (1 − P_2) of theory §7.3 item 2.
+  *Amended 2026-09-24 by the coordinator:* this product-ball Π_S defines no
+  operator on X_S and has infinite trace there (cutoff/, two_adic/), so T_S
+  was built on the module form (CCM arXiv:2310.18423 Thm 4.6); see
+  `c4_s2/RESULTS.md` line 1. The text above is kept as approved.
 - **R_S := Q − T_S.** C4 says Q ≥ T_S − (a remainder of bounded rank). The
   operational content measured here is the inertia of R_S (how many negative
   eigenvalues, and whether that count is stable in N) and its lowest
@@ -108,7 +112,7 @@ names. The controls are therefore defined on the construction's inputs:
 
 ## Limits
 
-- Python: `PYTHONPATH=<worktree root> /Users/thomas/zeta-lab/.venv/bin/python`.
+- Python: `PYTHONPATH=<worktree root> .venv/bin/python`.
   This worktree has no `.venv`.
 - Local runs under 10 minutes and a few GB each; four workers share a 16 GB
   laptop, so pytest runs with `-n 2` at most. Anything larger becomes a CI
@@ -131,3 +135,44 @@ first five lines say, each graded:
 2. what R_S measures on these cells;
 3. how the kill-controls came out;
 4. what is still open.
+
+## Follow-up, 2026-09-24: the compute proposals on Modal
+
+*Added by the coordinator.* The operator approved running the two compute
+proposals of `c4_s2/RESULTS.md` line 4 (a) and (b) on Modal, with a hard cap
+of 25 USD: no GitHub Actions, no push, no workflow file. A fifth folder,
+`modal/`, runs them and records outputs and cost only (its `BRIEF.md`). The
+grading stays with the owners: checker/ re-grades the R_S counts from the new
+N = 32 rows, and two_adic/ grades its accuracy run (s7b), each in its own
+folder. The Limits above still hold for everything run on the laptop; Modal
+is the only place the new runs may execute.
+
+## Follow-up 2, 2026-09-24: the rho fix, then N = 32 again
+
+*Added by the coordinator.* The operator approved the thread the Modal
+follow-up ended on: ΔT inverts its Gram matrix with `np.linalg.inv` in
+`two_adic/ta_mellin.rho`, and at N = 32 that matrix's condition passes 1/eps
+(1.1e17 to 2.8e18 at 280 to 364 modes). Same branch, same folders, same Modal
+cap (25 USD in total across both follow-ups; 0.741 spent). Order: two_adic/
+diagnoses and replaces that step with a stable route and pins it; modal/
+reruns the checker/ units under the new T_S digest; checker/ merges and
+re-grades the count. `modal/out/` stays as the record of the old route.
+Everything above still holds.
+
+## Follow-up, 2026-09-24 (evening): an error bound on ΔT
+
+*Added by the coordinator.* The operator approved replacing ΔT's response
+band with a proven bound ε ≥ ‖ΔT_exact − ΔT_stored‖ (spectral norm on the
+(2N+1)-dimensional space), carried by python-flint arb enclosures, and
+re-counting the negatives of the stored R_S below −ε by exact inertia at
+c = 2.9 (and 2.5, 2.2). Four new folders, each with its own `BRIEF.md`:
+`bound_trunc/` (the prolate-mode truncation tail), `bound_quad/` (the s
+cutoff, the w quadrature, the Gram step and float64 rounding),
+`assembler/` (combines them, recounts, writes `delta_t_bound/RESULTS.md`)
+and `referee/` (independent falsification tests written before it reads
+the others' code, and review of each derivation). Modal cap 25 USD for this
+follow-up, kept also under 25 USD cumulative (1.31 USD spent before it).
+The operator's grading ruling of the exact-inertia step holds: C4 fixes no
+rank bound, so no finite N refutes bounded rank; a growing count below −ε is
+evidence against it on this construction and rules out any remainder of
+rank below the count. Everything above still holds.

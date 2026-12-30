@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/abs/2611.34546v3",
+      "title": "",
+      "accessed": "2026-12-29",
+      "quotes": [
+        {
+          "text": "\\begin{lemma}\\label{lem:errorsum}\nAssume RH. Let $2\\le M\\le T$, and let $a_n,c_n$ be real numbers supported on $n\\le M$ with $|a_n|,|c_n|\\le K$. Put $\\mathcal A(s)=\\sum a_nn^{-s}$ and $\\mathcal C(s)=\\sum c_nn^{-s}$. Then\n\\[\n  \\sum_{0<\\gamma\\le T}\\mathcal A(\\rho)\\overline{\\mathcal C(\\rho)}=N(T)\\sum_n\\frac{a_nc_n}{n}-\\frac{T}{2\\pi}\\sum_{\\ell\\ge2}\\sum_{n\\ge1}\\frac{\\Lambda(\\ell)}{\\ell n}\\bigl(a_{\\ell n}c_n+a_nc_{\\ell n}\\bigr)+O\\bigl(K^2M\\log^3(2T)\\bigr).\n\\]",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "\\begin{proposition}\\label{prop:pairing}\nAssume RH. If $\\mathcal A$ and $\\mathcal C$ have kernels $\\mathcal K_A$ and $\\mathcal K_C$, then $\\EW\\mathcal A\\overline{\\mathcal C}\\to\\langle\\mathcal K_A,\\mathcal K_C\\rangle$, where, with $d\\mu_r(\\mathbf u)=\\prod_{i\\le r}u_i\\,du_i$,\n\\begin{multline*}\n  \\langle\\mathcal K_A,\\mathcal K_C\\rangle=\\sum_{r\\ge0}\\frac1{r!}\\int\\mathcal K_A^{(r)}\\mathcal K_C^{(r)}\\,d\\mu_r\\\\-\\sum_{r\\ge0}\\frac1{r!}\\iint\\Bigl[\\mathcal K_A^{(r+1)}(\\mathbf u,w)\\mathcal K_C^{(r)}(\\mathbf u)+\\mathcal K_A^{(r)}(\\mathbf u)\\mathcal K_C^{(r+1)}(\\mathbf u,w)\\Bigr]w\\,dw\\,d\\mu_r(\\mathbf u).\n\\end{multline*}\n\\end{proposition}",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "\\begin{theorem}\\label{thm:longmixed}\nAssume RH. Let $0<\\theta<\\frac12$, $0<\\psi<1$ and $d\\ge1$. Let $\\mathcal K$ be a bounded symmetric function on $[0,\\infty)^d$, continuous outside finitely many hyperplanes and supported in $\\{u_1+\\dots+u_d\\le\\psi\\}$, and put\n\\[\n  \\mathcal A(s)=\\sum_{p_1<\\dots<p_d}u_{p_1}\\cdots u_{p_d}\\,\\mathcal K(u_{p_1},\\dots,u_{p_d})\\,(p_1\\cdots p_d)^{-s}.\n\\]\nLet $P$ be a real polynomial with $P(0)=0$, and $f=f_P$. Then\n\\[\n  \\EW F_P\\overline{\\mathcal A}\\ \\to\\ \\frac1{d!}\\int_{[0,\\infty)^d}\\mathcal K(\\mathbf u)\\,D_d(\\mathbf u)\\,d\\mathbf u .\n\\]\n\\end{theorem}",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "\\begin{equation}\\label{eq:D1}\n  D_1(u)=f(0)\\Bigl(\\frac12-u-\\frac{u^2}2\\Bigr)+(1-u)I_f-\\frac{f(u)}2-\\int_u^\\theta f .\n\\end{equation}",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "Two limits are built into the method. The mollifier has length $T^\\theta$ with $\\theta<\\frac12$, and the witness has length $T^\\psi$ with $\\psi<1$.\n\nLet $H(\\theta)$ denote the hypothesis that Lemma~\\ref{lem:BHBW} and Theorem~\\ref{thm:longmixed} hold with the given $\\theta>\\frac12$. Under $H(\\theta)$ all of our certificates improve, and the mixed moments with long numerators become more valuable, since the detectors see more primes. The obstruction is the one already met by Conrey, Ghosh and Gonek. In the proof of Theorem~\\ref{thm:longmixed} the moduli are the mollifier variables, and for moduli beyond $T^{1/2}$ the term $R\\sqrt T$ of~\\eqref{eq:LSblock} exceeds the main term. Under GRH each character sum is bounded individually, but the number of characters is the problem, so GRH does not help either. What would be needed is square-root cancellation in the sum over characters of the products of the two character sums, beyond the large sieve.",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "\\begin{lemma}\\label{lem:unweight}\nLet $\\phi$ be a function on the zeros with $0\\le\\phi\\le1$ that depends only on $m_\\rho$. If $\\liminf_{T\\to\\infty}\\EW\\phi\\ge\\kappa$ for every $W$ as above, then $\\liminf_{T\\to\\infty}N(T)^{-1}\\sum_{0<\\gamma\\le T}\\phi(\\rho)\\ge\\kappa$.\n\\end{lemma}\n\n\\begin{proof}\nLet $\\delta>0$ and choose $W\\le\\1_{[1,2]}$ with $\\int(\\1_{[1,2]}-W)<\\delta$. Since $0\\le\\phi\\le1$ and $N(2T)-N(T)-N_W\\le\\frac{T}{2\\pi}L\\delta+O(T)$, the sum of $\\phi$ over $T<\\gamma\\le2T$ is at least $(\\kappa-2\\delta-o(1))(N(2T)-N(T))$. Sum this over the intervals $(T/2^{j},T/2^{j-1}]$, $1\\le j\\le M$, and use $N(T/2^M)\\le2^{-M}N(T)(1+o(1))$. Let $T\\to\\infty$, then $M\\to\\infty$ and $\\delta\\to0$.",
+          "added": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/abs/2612.38276",
+      "title": "",
+      "accessed": "2026-12-29",
+      "quotes": [
+        {
+          "text": "\\mathbb{C} \\) and \\( \\varepsilon > 0 \\). There exists a constant \\( C = C(\\varepsilon) > 0 \\) such that uniformly for complex-valued shifts \\( \\alpha,\\beta =\n\t\\mathsf{o}(1) \\) and positive shifts \\( \\gamma,\\delta \\) satisfying \n\t\\begin{equation} \\label{eq:ratio theorem denominator shift condition}\n\t\t\t\\frac{C}{(\\log T)^{\\frac{1}{2}-\\varepsilon}} \\le\n\t\t\t\\gamma,\\delta = \\mathsf{o}(1),",
+          "added": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/abs/2412.20099",
+      "title": "",
+      "accessed": "2026-12-29",
+      "quotes": [
+        {
+          "text": "\\begin{theorem}\\label{TPC_IntermediateAlpha}\nAssume RH and Conjecture \\ref{HLC}.\nUniformly for all prime powers $n$ and uniformly for $\\alpha$ such that \n\\begin{equation}\\label{RangeIntermediatealpha}1-\\frac{\\log n}{\\log T} \\leq \\alpha \\leq 2- 48\\frac{\\log n}{\\log T},\n\\end{equation}",
+          "added": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/abs/2612.29060v1",
+      "title": "",
+      "accessed": "2026-12-29",
+      "quotes": [
+        {
+          "text": "\\begin{hypothesis}\\label{K-supportCondition}\n    Fix $\\delta>0$. Let $q\\geq 1$ and $\\phi \\in C^{\\infty}_c(\\mathbb R^n)$ be such that\n    \\begin{equation}\\label{K-supportCondition1}\\tag{K1}\n        \\supp (\\phi^{(q)}) \\subseteq K(\\sigma):=\\Big\\{\\xi \\in \\mathbb R^n : \\sum_{j=1}^n|\\xi_j|\\le \\sigma\\Big\\}\n    \\end{equation}\n    for some $\\sigma > 0$. \n    \\begin{enumerate}[label=(\\roman*)]\n        \\item If $q = \\frac{a}{b}$ is rational with $(a,b)=1$, we assume that\n    \\begin{equation}\\label{K-supportConditionRat}\\tag{K2}\n        \\sigma \\leq 2 - \\frac{\\log (ab)}{\\log T} -\\delta.\n    \\end{equation}",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "\\begin{thm}\\label{MainTheorem}\n    Fix $\\delta>0$, let $q\\geq1$ and $\\phi$ satisfy Hypothesis~\\ref{K-supportCondition}.\n    \\begin{itemize}\n    \\item[(i)] If $q=\\frac{a}{b} \\in \\mathbb{Q}$ with $(a,b)=1$, $ab\\ll T^{\\sigma}$, and $\\omega(a)+\\omega(b)\\leq n$, then",
+          "added": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/abs/2007.14616",
+      "title": "",
+      "accessed": "2026-12-29",
+      "quotes": [
+        {
+          "text": "The average of $\\mathfrak{S}(k)$ was studied by Hardy and Littlewood in their initial paper and has been the subject of much further work. The best result known \\cite{FriedlanderGoldston1995} is \n\\begin{equation} \\label{SingAve} \\sum_{k\\le x} \\mathfrak{S}(k) = x - \\frac12 \\log x +O((\\log x)^{\\frac23})).\n\\end{equation}",
+          "added": "2026-12-29"
+        },
+        {
+          "text": "\\begin{lemma} \\label{G(s)lem} We have, for $\\sigma >-1$, \n\\begin{equation} \\label{G(s)lemma}\nF(s) \n= \\left(\\frac{4C_2}{2^{s+1}+1} \\right) \\frac{ \\zeta(s)\\zeta(s+1)}{\\zeta(2s+2)}\\mathcal{G}(s), \\quad \\text{and} \\quad G(s) \n= \\left(\\frac{2^{s+1}}{2^{s+1}+1} \\right) \\frac{ \\zeta(s)\\zeta(s+1)}{\\zeta(2s+2)}\\mathcal{G}(s),\\end{equation}\nwhere \n\\begin{equation} \\label{Gcal} \\mathcal{G}(s) = \\prod_{p>2}\\left(1+\\frac{2}{(p-2)(p^{s+1}+1)} \\right). \\end{equation}",
+          "added": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

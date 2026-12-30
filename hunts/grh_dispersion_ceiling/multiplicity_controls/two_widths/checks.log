@@ -1,0 +1,11 @@
+single-site squared integral for a=1: 11*pi/12
+normalized overlap: 144*(x**2 + 44)/(11*(x**2 + 4)*(x**2 + 9)*(x**2 + 16))
+one width minus two: 4*x**2*(11*x**2 + 239)/(11*(x**2 + 4)*(x**2 + 9)*(x**2 + 16))
+gap in widths 0 single 1.0 two 1.0 ratio 1.0
+gap in widths 1/10 single 0.9975062344139651 two 0.99600307669937 ratio 1.0015091898305941
+gap in widths 1 single 0.8 two 0.6930481283422459 ratio 1.154320987654321
+gap in widths 3 single 0.3076923076923077 two 0.11860139860139861 ratio 2.5943396226415096
+gap in widths 5 single 0.13793103448275862 two 0.02234385611420193 ratio 6.173107890499195
+gap in widths 10 single 0.038461538461538464 two 0.0014335553721823888 ratio 26.829475308641975
+gap in widths 20 single 0.009900990099009901 two 8.455801382282294e-05 ratio 117.09109109109109
+PASS: energy, explicit tail factor, overlap comparison, width control

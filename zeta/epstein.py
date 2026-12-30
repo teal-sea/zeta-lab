@@ -158,6 +158,8 @@ __all__ = [
     "epstein_functional_equation_defect",
     "epstein_class_group_defect",
     "Z_epstein",
+    "EPSTEIN_DIGITS_PER_UNIT_HEIGHT",
+    "epstein_count_dps",
     "SHIFTED_PRODUCT_SHIFT",
     "shifted_coefficient",
     "shifted_completed",
@@ -971,6 +973,15 @@ def epstein_completed(s, form: tuple[int, int, int], dps: int = DPS_DEFAULT):
     ``docs/03`` takes for ``xi``.  Each half becomes an upper incomplete gamma
     over lattice points, so no quadrature is involved and the representation is
     valid for every ``s`` apart from the poles at ``0`` and ``1``.
+
+    ``dps`` here is the working precision of the two lattice sums, and the
+    result carries about that many digits *at the scale of those sums*, not
+    relative to ``Lambda_Q(s)`` itself: at height ``t = Im s`` the value is
+    exponentially small and about ``EPSTEIN_DIGITS_PER_UNIT_HEIGHT * |t|``
+    digits cancel.  A caller who needs ``n`` correct relative digits at height
+    ``t`` passes ``n + ceil(EPSTEIN_DIGITS_PER_UNIT_HEIGHT * |t|)``, as
+    :func:`epstein_zeta` does, and as the interface's zero count does with
+    ``n = 20`` (issue #217).
     """
 
     a, b, c = (int(v) for v in form)
@@ -996,10 +1007,31 @@ def epstein_completed(s, form: tuple[int, int, int], dps: int = DPS_DEFAULT):
 
 
 def epstein_zeta(s, form: tuple[int, int, int], dps: int = DPS_DEFAULT):
-    """``zeta_Q(s) = sum_{(m,k) != 0} Q(m,k)^{-s}``, continued to all ``s``."""
+    """``zeta_Q(s) = sum_{(m,k) != 0} Q(m,k)^{-s}``, continued to all ``s``.
+
+    The value is ``Lambda_Q(s)`` from :func:`epstein_completed` divided by
+    ``(sqrt(d)/pi)^s Gamma(s)``.  At height ``t = Im s`` the Mellin split
+    behind ``Lambda_Q`` cancels about ``EPSTEIN_DIGITS_PER_UNIT_HEIGHT * |t|``
+    (``0.6822 |t|``) digits, and dividing by ``Gamma(s)`` does not give them
+    back, so the working precision is raised by
+    ``ceil(EPSTEIN_DIGITS_PER_UNIT_HEIGHT * |t|)`` digits on top of the guard,
+    the same height rule :func:`epstein_count_dps` applies to the zero count.
+    Without it the routine returned a number with no correct digit above a
+    height set by ``dps`` and said nothing (issue #217 measured a relative
+    error of ``2.3e36`` for the form ``(1,1,4)`` at ``5 + 120i``,
+    ``dps = 15``; ``tests/test_epstein_zeta_height.py`` pins that the
+    unlifted route fails at heights 60, 80 and 120).  The rule is the leading term
+    of the loss, which the issue measured to track the critical line within
+    about a digit and to over-provision to the right of it; it cannot rescue
+    relative accuracy right at a zero of ``zeta_Q``, where no rule can.
+    Internally :func:`epstein_completed` adds its own guard, so the lattice
+    sums run at ``dps + 20`` plus the height lift.
+    """
 
     a, b, c = (int(v) for v in form)
-    with mp.workdps(dps + _GUARD):
+    height = abs(float(mp.im(_num(s))))
+    lift = math.ceil(EPSTEIN_DIGITS_PER_UNIT_HEIGHT * height)
+    with mp.workdps(dps + _GUARD + lift):
         s = _num(s)
         d = mp.mpf(a) * c - mp.mpf(b) ** 2 / 4
         value = epstein_completed(s, form, dps=mp.dps) * mp.pi ** s
@@ -1084,6 +1116,26 @@ def Z_epstein(t, form: tuple[int, int, int], dps: int = DPS_DEFAULT):
         return _shrink(mp.re(value), dps)
 
 
+#: Digits lost evaluating the completed Epstein zeta at height ``t``: the
+#: ``Gamma(s)`` decay makes ``Lambda_Q`` exponentially small while the terms of
+#: its Mellin split stay ``O(10^-2)``, so about ``pi t / (2 ln 10) = 0.6822 t``
+#: digits cancel.  Measured in hunts/gate5_p6_b (preregistered rule), hit again
+#: independently by hunts/gate5_p6_c and hunts/r_f7cd45 (at t = 85.5 the count
+#: is stable between dps 60 and 100 and wrong at 20).
+EPSTEIN_DIGITS_PER_UNIT_HEIGHT = math.pi / (2 * math.log(10))
+
+
+def epstein_count_dps(s0, s1, guard: int = 20) -> int:
+    """The working precision a zero count in the box ``[s0, s1]`` needs.
+
+    ``guard + ceil(0.6822 * t_max)`` where ``t_max`` is the larger |Im| of the
+    two corners: the box's own height sets the floor, not the caller's habit.
+    Pure arithmetic on the corners, no evaluation.
+    """
+    t_max = max(abs(float(mp.im(_num(s0)))), abs(float(mp.im(_num(s1)))))
+    return guard + math.ceil(EPSTEIN_DIGITS_PER_UNIT_HEIGHT * t_max)
+
+
 def epstein_interface(
     form: tuple[int, int, int], dps: int = DPS_DEFAULT
 ) -> dict:
@@ -1120,11 +1172,19 @@ def epstein_interface(
         # absolute error floor sits near 1e-(D+13) and nothing correct appears
         # below D ~ 46.  `count_zeros_box`'s integrality check does not catch
         # it: noise winds to an integer as readily as signal does, so the cap
-        # returned a plausible wrong zero count rather than raising.  A caller
-        # who wants the cheap answer can still ask for dps=20 explicitly.
-        "count_zeros_box": lambda s0, s1, _f=(a, b, c), _d=dps: count_zeros_box(
-            s0, s1, dps=_d, fn=lambda z: epstein_completed(z, _f, dps=_d)
-        ),
+        # returned a plausible wrong zero count rather than raising.
+        #
+        # Removing the cap was not enough: the default is still 20 digits and
+        # the loss grows with the box height, so a caller who never thinks
+        # about dps gets the same plausible wrong integer above t ~ 30.  The
+        # count therefore runs at the larger of the caller's dps and the
+        # height floor of `epstein_count_dps` (hunts/gate5_p6_b, confirmed by
+        # hunts/gate5_p6_c and hunts/r_f7cd45).  Asking for more still works.
+        "count_zeros_box": lambda s0, s1, _f=(a, b, c), _d=dps: (
+            lambda _w: count_zeros_box(
+                s0, s1, dps=_w, fn=lambda z: epstein_completed(z, _f, dps=_w)
+            )
+        )(max(_d, epstein_count_dps(s0, s1))),
     }
 
 
@@ -1498,8 +1558,10 @@ def claim_euler_product_positivity(
 
     **Measured verdicts at** ``n_max = 200``: holds for zeta (most negative
     coefficient -9.2e-41, i.e. round-off); fails for Davenport-Heilbronn
-    immediately at ``n = 3`` (``Lambda_F = -6.78``); fails for the principal
-    Epstein form ``(1,1,6)`` at ``n = 48`` (``-19.88``); **undefined** for the
+    immediately at ``n = 3`` (``Lambda_F(3) = -kappa log 3 = -0.3121``; the
+    most negative up to 200 is ``-6.779`` at ``n = 156``); fails for the
+    principal Epstein form ``(1,1,6)`` at ``n = 48`` (``-7.742``; the most
+    negative up to 200 is ``-19.88`` at ``n = 144``); **undefined** for the
     non-principal form ``(2,1,3)``, which does not represent 1, so ``a_1 = 0``
     and there is no such series.  The claim **raises** there rather than
     returning a verdict it has not earned, and :func:`battery` records that as

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/abs/2611.34546v3",
+      "title": "",
+      "accessed": "2026-12-27",
+      "quotes": [
+        {
+          "text": "Under GRH each character sum is bounded individually, but the number of characters is the problem, so GRH does not help either.",
+          "added": "2026-12-27"
+        },
+        {
+          "text": "D_1(u)=f(0)\\Bigl(\\frac12-u-\\frac{u^2}2\\Bigr)+(1-u)I_f-\\frac{f(u)}2-\\int_u^\\theta f .",
+          "added": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/abs/2610.26841v2",
+      "title": "",
+      "accessed": "2026-12-27",
+      "quotes": [
+        {
+          "text": "We prove unconditionally that there exists a positive constant $c>0$ such that at least $13/20$ of the zeta zeros are $c$-isolated.",
+          "added": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/html/2611.39845v2",
+      "title": "",
+      "accessed": "2026-12-27",
+      "quotes": [
+        {
+          "text": "The count need\nnot distinguish a multiple zero from a cluster of simple zeros.",
+          "added": "2026-12-27"
+        },
+        {
+          "text": "\\log |I_N(\\gamma)|=-\\frac{\\pi}{m}N+\\frac{5}{4m}\\log N",
+          "added": "2026-12-27"
+        },
+        {
+          "text": "The number \\(n(C)\\) of zeros in \\(C\\), counted with multiplicity, is\n\\begin{equation}\\label{eq:maincount}\n n(C)=\\left\\lceil J_N(C)\\right\\rceil,\\qquad",
+          "added": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/abs/2207.00674",
+      "title": "Gaussian Fluctuation for Smoothed Local Correlations in CUE",
+      "accessed": "2026-12-27",
+      "quotes": [
+        {
+          "text": "k_1+k_2-N, &\\text{ if } k_1+k_2>N,\\hspace{2mm} 0\\leq k_1, k_2 \\leq N,",
+          "added": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

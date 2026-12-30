@@ -1,10 +1,10 @@
 # zeta-lab
 
-> A computational laboratory for the Riemann zeta function: verified numerics,
-> runnable demonstrations, and a written course covering the Riemann Hypothesis
-> from the harmonic series to the research frontier. It is an instrument for
-> building intuition, **not** a proof attempt, nothing computed here is
-> evidence for RH, and `docs/08` explains why no computation could be.
+> A computational and formal laboratory for the Riemann zeta function:
+> verified numerics, kernel-checked Lean, original mathematics toward RH and
+> useful intermediate results (the mandate since 2026-09-12, `ROADMAP.md`), and a
+> written course from the harmonic series to the research frontier. A finite
+> computation is never evidence for RH, and `docs/08` explains why.
 
 The generated public record of what is established, candidate or withdrawn is
 at <https://zeta.teal-sea.com>, built from this tree on every push.
@@ -19,7 +19,7 @@ constant, where RH ⟺ Λ = 0 and Λ ≥ 0 is a theorem.
 ## Start here
 
 - [README.md](README.md): front door, the door switchboard and quickstart.
-- [docs/README.md](docs/README.md): the index of all thirty-seven documents.
+- [docs/README.md](docs/README.md): the index of all forty-eight documents.
 - [docs/36-what-you-can-run.md](docs/36-what-you-can-run.md): the runnable
   demonstrations, the figure gallery, the repository map, the limitations.
 - [docs/doors/README.md](docs/doors/README.md): one short page per way in
@@ -35,6 +35,36 @@ constant, where RH ⟺ Λ = 0 and Λ ≥ 0 is a theorem.
   generated from Mathlib's own `docs/1000.yaml`, the famous theorems it
   records as wanted and unbuilt. The upstream track for `lean/`; judgment
   lives in ROADMAP.md. Regenerate with `python scripts/mathlib_gaps.py`.
+
+## Current results (October 2026)
+
+- [docs/45-rh-to-height-fifty.md](docs/45-rh-to-height-fifty.md): RH to height
+  100 for Mathlib's `riemannZeta`, kernel-checked (hunt #137): every zero with
+  0 < Re < 1 and 0 < Im <= 100 is on the line and simple, exactly 29 of them.
+  A finite theorem, reviewed by no person; nothing about RH itself.
+- [docs/47-the-davenport-heilbronn-zero.md](docs/47-the-davenport-heilbronn-zero.md):
+  `davenport_heilbronn_strip`, a zero of the Davenport-Heilbronn function off
+  the line, kernel-checked (hunt #145), replayed by Lean's kernel and accepted
+  on its dependency closure by the independent `con-ron --verified`; pending
+  external verification. It shows the functional equation alone cannot give RH.
+- [hunts/li_dh_onset_hardened/RESULTS.md](hunts/li_dh_onset_hardened/RESULTS.md):
+  the first negative Li coefficient of Davenport-Heilbronn, lambda_{328997},
+  hardened (hunt #151); not kernel-checked.
+- [docs/39-built-on-the-quasi-riemann-theorem.md](docs/39-built-on-the-quasi-riemann-theorem.md):
+  **start here.** Five results built here on top of OpenAI's zero-free
+  half-plane Re s > 7/8 (preprint of 2026-09-30), none yet reviewed by any
+  person and none formalized in Lean. A prime between n^7 and (n+1)^7 for
+  every n (`hunts/oct08_extensions/`) also uses Kadiri-Lumley-Ng's explicit
+  zero-density estimate; it is a written conditional candidate that passed an
+  independent written audit by a separate agent. Four are "proved, given that
+  theorem": complete class-number lists for every h <= 1500 (hunt #124), a
+  prime between n^9 and (n+1)^9 for every n from the half-plane alone (#126),
+  the least character nonresidue at most (log q)^8 (#125), Linnik's exponent
+  7/3 (#123).
+- [docs/38-the-quasi-riemann-claim.md](docs/38-the-quasi-riemann-claim.md): the
+  input, read against this tree; section 7 is the replay, in which Lean's kernel
+  and the independent NanoDa kernel accepted OpenAI's statements on this
+  laboratory's compute.
 
 ## The written course (docs/, in reading order)
 
@@ -127,14 +157,12 @@ constant, where RH ⟺ Λ = 0 and Λ ≥ 0 is a theorem.
 
 - Lean 4 + Mathlib package `ZetaLean`: theorems kernel-checked, never
   measured; zero `sorry`s required to count. Rungs 1 (ground-truth values and
-  the zero-free half-plane) and 2 (the κ derivation) are done; rung 3, the
-  Davenport–Heilbronn theorem, is mathematics-complete, analytic half,
-  square-contour minimum-modulus criterion, certified interval `exp`/`log`
-  and complex `exp`, `n^{-s}` enclosures, tail bounds at three orders
-  (`K^{-σ}`, `K^{-(σ+1)}`, `K^{-(σ+2)}`, the steeper two cut the required
-  certified terms ~800×), and worked instances (`DH(3/2 + 3i) ≠ 0`; the
-  order-2 pipeline end to end). What is left is one ~half-day offline
-  kernel run, priced in `HANDOFF.md`. Build: `cd lean && lake build`.
+  the zero-free half-plane) and 2 (the κ derivation) are done; rung 3 closed
+  on 2026-10-26: `davenport_heilbronn_strip`, a Davenport–Heilbronn zero in the
+  open critical strip, off the line, kernel-checked from 215 site theorems and
+  one assembly (`docs/47`), with the same-kernel replay and the independent
+  `con-ron --verified` acceptance recorded in hunt #145. Its grade is
+  kernel-checked, pending external verification. Build: `cd lean && lake build`.
 
 ## Optional
 

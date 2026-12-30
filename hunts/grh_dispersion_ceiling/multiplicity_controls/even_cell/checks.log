@@ -1,0 +1,4 @@
+p=5 q=3 X=10 K=1; raw pair: [L2, L13 + L17]
+principal, quadratic: [-2*C2 + L13/2 + L17/2 + L2/2, 2*C2 - L13/2 - L17/2 + L2/2]
+correct sum: L2 ; mean-only subtraction bias: -2*C2
+PASS: full-cell Parseval, covariance, sharp Cauchy, flat control
