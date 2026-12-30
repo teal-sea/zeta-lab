@@ -33,7 +33,7 @@ The proposed unsmoothed constant term fails at every odd jump. The calculation i
 
 ## Separate multiplicity notes
 
-[Four controls](multiplicity_controls/README.md) are recorded next to this phase calculation. They are four different finite or conditional calculations. They are not one detector, and the trigonometric pair ambiguity is not a statement about zeta. None of them supplies the missing energy bound on the signed discrepancy.
+[Four controls](multiplicity_controls/README.md) separate repeated zeros from three related questions about phases, matrix spectra and prime shifts. The two-width calculation assumes RH and reduces the contribution of well-separated pairs. Its energy bound remains open, as does the separate signed discrepancy estimate above.
 
 ## The doors
 

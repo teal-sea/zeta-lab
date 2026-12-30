@@ -1,6 +1,6 @@
 # Multiplicity controls
 
-Four separate notes. They are not the same detector, and none of them is a bound on the proportion of simple zeros of zeta. No certification is claimed.
+How do we distinguish one double zero from two nearby simple zeros? At a separation of ten base widths, combining two measurements cuts the normalized overlap from 3.85% to 0.143%. At a tenth of a width the overlap is still 99.6%. These are kernel values, not percentages of simple zeta zeros. The four notes below test distinct parts of the problem.
 
 | Directory | What it is | What it is not |
 |---|---|---|
@@ -11,16 +11,17 @@ Four separate notes. They are not the same detector, and none of them is a bound
 
 ## Replay
 
-From each directory, with Python 3. SymPy is required for the exact scripts. mpmath is required only for `two_widths/spot_check.py`. Both are optional for reading the notes. This supplement changes no project dependency list.
+From this directory, with Python 3, SymPy and mpmath:
 
-```
-python3 -IB check_two_widths.py
-python3 -IB spot_check.py
-python3 -IB check_real_rotation_control.py
-python3 -IB example.py
-python3 -IB check_repeated_spectra.py
-python3 -IB example.py
-python3 -IB check_even_cell.py
+```sh
+set -e
+python3 -IB two_widths/check_two_widths.py
+python3 -IB two_widths/spot_check.py
+python3 -IB real_rotation_control/check_real_rotation_control.py
+python3 -IB real_rotation_control/example.py
+python3 -IB repeated_spectra/check_repeated_spectra.py
+python3 -IB repeated_spectra/example.py
+python3 -IB even_cell/check_even_cell.py
 ```
 
 `example.py` under `real_rotation_control` checks a polynomial identity only. Captured output of the SymPy scripts is in each `checks.log`. `two_widths/spot_check.log` and `repeated_spectra/example.log` record the other two runs. Compare by running the script and reading the log. A numerical spot check is not an enclosure.
