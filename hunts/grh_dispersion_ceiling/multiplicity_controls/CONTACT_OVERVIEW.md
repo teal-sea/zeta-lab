@@ -68,8 +68,9 @@ They check SHA-256 `e8be39aea5de9a9fd7bb31efd5e5904a3e041b1786d94d5568b4af63b2cb
 before reading members as data. They neither extract nor execute source code.
 There is no default location. The optional floating scout requires NumPy/SciPy;
 it is not needed for the primary checks or the separation comparison.
-[Young's sampled mollified-moment estimate](https://arxiv.org/abs/1002.4403v1)
-is used through the stated fixed-support transfer, not claimed as a new estimate.
+[Young's continuous mollified second-moment estimate](https://arxiv.org/abs/1002.4403v1)
+is the source input. The fixed-support extension and sampled-detector transfer
+are derived here in [the mean-scale transfer](mean_scale_transfer/README.md).
 
 [Original file digests](ORIGINAL_SHA256.json) identify the frozen pre-conversion
 inputs. Historical execution receipts are retained as such. Their source digests
@@ -79,9 +80,10 @@ are not claims about the converted bytes. Public manifests and
 ## The doors
 
 **Active constraints.** At the stated intersection the square-only line
-`J <= r+q p` and center-price line `J <= R-m(p-d)_+` bind. Their positive
-combining weights are `q/(q+m)` and `m/(q+m)`; these are the shadow prices
-of the two constraints, not evidence that the kernel family is optimized.
+`J <= r+q p` and center-price line `J <= R-m(p-d)_+` bind. The square-only
+line receives weight `m/(q+m)` and the center-price line receives weight
+`q/(q+m)`. These are the shadow prices of the two constraints, not evidence
+that the kernel family is optimized.
 The original Xu dual fixes the source budget. The maximum in F(p) charges
 one exterior account once, not three times.
 

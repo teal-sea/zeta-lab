@@ -2,7 +2,7 @@
 
 ## Conditional theorem (2026-12-30)
 
-Assume RH, Young's fixed-support sampled-detector transfer and the granted Xu v3 fixed-parameter moments and evaluated dual, exactly as in `../mixed_neighbors` and `../contact_environment`. The upstream analytic inputs are assumed, not rechecked. All expectations use the SAME normalized dyadic zero-label list, including multiplicity. Put p=x_1, J=sum k x_k, and
+Assume RH, the sampled-detector transfer derived here from Young's continuous second moment and the granted Xu v3 fixed-parameter moments and evaluated dual, exactly as in `../mixed_neighbors` and `../contact_environment`. The upstream analytic inputs are assumed, not rechecked. All expectations use the SAME normalized dyadic zero-label list, including multiplicity. Put p=x_1, J=sum k x_k, and
 
     R=alpha U+beta V(9/5), gamma=beta (9/5)^2/4,
     Htail=sum_(k>=3) (k-1)(k-2)x_k.
