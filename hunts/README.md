@@ -1182,6 +1182,18 @@ too small. The D1 reading and the counts above are not established, and E2
 is unresolved again. A rerun at 13 nodes per panel, where the corrected bound
 equals the old radii, was launched on Actions and has not been read
 (`exact_gram/BOUNDS.md` s5, `RESULTS.md` correction, `RUNS.md` s12).
+2026-12-30: that rerun (run 40531548491, success) is read, and E2 is no longer
+unresolved at 280 modes. PREREG row D1 holds at c = 2.2, 2.5 and 2.9 with
+ε_q at most 9.2e−4. At c = 2.9 the counts are 5, 11, 23 on the full space and
+3, 8, 20 on V_4, the same as the withdrawn reading.
+In plain words: a simpler formula was subtracted from the Weil form, and the
+idea under test says the remainder has a fixed number of negative directions
+however large the matrix is. At c = 2.9 that number roughly doubles each time
+the matrix size doubles, and calculation error is ruled out as the cause for
+the version built from 280 functions. The exact formula needs infinitely
+many, and the effect of the rest has no bound, so this is evidence against the
+idea and not a disproof. The derivations behind the bound are unreviewed. No RH
+claim. A plain summary opens `weil_propagation/c4_s2/RESULTS.md`.
 
 ### Second Davenport-Heilbronn heat flow (`dh_minus_heat/`)
 

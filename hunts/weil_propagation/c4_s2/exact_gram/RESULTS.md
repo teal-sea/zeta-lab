@@ -1,3 +1,12 @@
+**Status, 2026-12-30 (the rerun is read; the paragraph after this one is kept as written and is superseded).**
+Run 40531548491, with the corrected Gauss bound at 13 nodes per panel, finished on 2026-10-28 and was
+read on 2026-12-30: **PREREG row D1 at c = 2.2, 2.5 and 2.9.** ε_q is at most 9.22e−4, 12.8 times below
+the 1.18e−2 scale, so **E2 closes at 280 modes**. At c = 2.9 the counts C_N(ε) on the full space are
+**5, 11, 23** at N = 8, 16, 32 (3, 8, 20 on V_4), the same as the withdrawn reading. They are statements
+about the 280-mode object R^(280) only: ε_t, the effect of the modes left out, has no bound, so D3 is not
+read and nothing is concluded about R_S. Grade: enclosure-carrying, resting on unreviewed derivations
+(BOUNDS.md P1 to P4 and s5, LEMMA.md s5). Details in the last section. Nothing here is a claim about RH.
+
 **Status, 2026-10-27 (correction; everything below this paragraph is kept as written).** The
 fourth unit's reading of run 40371181784 (PREREG row D1 at every c, ε_q a bound, the counts C_N(ε))
 is **not established**. The code's Gauss bound was the (n + 1)-point bound applied to n-point rules,
@@ -359,3 +368,74 @@ blocks seen times 13/12, 35 percent under the cap (RUNS.md s12).
    PREREG.
 3. **Information class:** unchanged. Every door stays inside the data the
    construction reads.
+
+## Update, 2026-12-30: the rerun with the corrected bound, read
+
+Everything above is kept as written. This section replaces the withdrawn
+reading of the fourth unit (items 2 to 4 there) with the rerun's. Nothing
+here is a claim about RH.
+
+1. **What was read.** Run 40531548491 (RUNS.md s12.2): all 338 blocks, all 22
+   dps-60 replays intersecting the production balls (PREREG s4 item 1; a miss
+   fails the job), and each Gram decided positive definite in balls (a
+   failure stops the job). The guard key in the logs is the one committed
+   before launch, and every artifact matched GitHub's digest. The rows were
+   produced by `read_rows.py`, unchanged, at the run's own commit 1f1b379d.
+2. **PREREG row D1 at every c.** ε_q is finite and below the 1.18e−2 scale
+   for every N:
+
+   | c | ε_q, max over N | below the scale by |
+   |---|---|---|
+   | 2.2 | 9.22e−4 | 12.8× |
+   | 2.5 | 7.83e−4 | 15.1× |
+   | 2.9 | 6.66e−4 | 17.7× |
+
+   So **E2 closes at 280 modes**: every error of the rebuild except the
+   modes left out is now inside a stated bound.
+3. **The counts C_N(ε) = n_−(R_centre + εI)**. On the full space and on H
+   they are exact rational inertia. On V_4 they are decided by ball pivots:
+
+   | c | N = 8 (full, H, V_4) | N = 16 | N = 32 |
+   |---|---|---|---|
+   | 2.2 | 4, 4, 2 | 7, 6, 4 | 18, 18, 16 |
+   | 2.5 | 5, 5, 3 | 10, 9, 8 | 21, 20, 20 |
+   | 2.9 | 5, 5, 3 | 11, 10, 8 | 23, 22, 20 |
+
+   These are the fourth unit's counts, unchanged. The centres of the two
+   runs agree to 1.2e−14 entrywise and the radii are the same size, which is
+   what BOUNDS.md s5 predicts: the corrected bound at 13 nodes is the old
+   formula at 12. What changed is that ε_q now rests on a bound that holds
+   for the rule used.
+4. **What this does not say.** By PREREG s2.3 the counts are lower bounds on
+   the negative count of R^(280) = Q − T∞ − ΔT_280,exact. ε_t is null, so D3
+   is not read, no growth G is stated, and the grade of the 4, 10, 20 count
+   as a statement about R_S does not change. At c = 2.2 and N = 32 the
+   record's own mode rule asks for 364 modes, not 280, so the 18 there is
+   the count least likely to carry over.
+5. **The stored-row comparison** (PREREG s4 item 2, float64, measured):
+   ‖centre(ΔT_rb(2.9, 32)) − ΔT_stored(280, 2266)‖₂ = 5.15e−3, inside
+   band + ε_q = 8.87e−3, as before.
+6. **Deviations.** S' = 2,700 stays a deviation from PREREG s1, and ρ is
+   still formed with the ball inverse, not by triangular solves (correction,
+   item 4). The other two deviations of run 40371181784 are gone.
+7. **Pinned** (`test_read_rows.py`): both files by sha256, the D1 rule
+   re-applied to the recorded ε with a planted fault, the agreement with the
+   first run's centres, and the counts recomputed from the centres.
+
+ALIGNMENT s5: E2 at 280 modes **closed, on unreviewed derivations**; ε_t
+**unresolved**, and obstructed on the full window space along
+bound_trunc/'s route (LEMMA.md).
+
+### The doors (updated)
+
+1. **Active constraint:** ε_t, the truncation lemma, alone. No further
+   compute at 280 modes moves the reading. Inside ε_q the a posteriori tail
+   is 6.62e−4 of 6.66e−4 at (2.9, 32).
+2. **Frozen constants:** nvec = 280, the truncation side's to decide.
+   S' = 2,700, a genuine trade: the tail falls about as S'^−3 against cost
+   linear in S'. A smaller ε could only raise the N = 32 counts, by at most
+   2, 4 and 9 at c = 2.9, 2.5 and 2.2 (R_centre has 25, 25 and 27 negative
+   eigenvalues).
+3. **Information class:** S' stays inside the data already read. ε_t needs a
+   new derivation, possibly on H only, which changes the space counted on
+   and not the data.

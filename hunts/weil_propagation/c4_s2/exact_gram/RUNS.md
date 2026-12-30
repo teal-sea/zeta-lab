@@ -770,3 +770,39 @@ should, and left its downloads behind, so the error path now deletes them.
 
 The outcome is not recorded yet. It belongs in a later dated section, from
 those files, with its runner times against the price of s12.
+
+### 12.2 Run 40531548491: the outcome (recorded 2026-12-30)
+
+**Terminal outcome: success**, 2026-10-27T15:29:50Z to 2026-10-28T04:01:13Z
+(12.52 h wall, attempt 1). All 36 jobs succeeded. All 88 shard processes
+exited 0, 85 of them with blocks (338 blocks, 22 replays).
+
+**Who read it.** The watcher of s12.1 wrote its outcome on the box, and
+nothing from there reached the repository. This entry was made from the
+artifacts on GitHub two months later: 35 zips, every SHA-256 equal to
+GitHub's digest, read by `read_rows.py` in a clean worktree at the run's head
+commit 1f1b379d (101 s on one core). The guard key in the logs of all 34
+computing jobs is the one s12 records (`aac8a184...`, `b2e7787b...`).
+
+| item | priced (s12) | measured |
+|---|---|---|
+| shard processes, CPU (user + system) | about 143 core-hours | 151.6 core-hours |
+| shard jobs, runner time | at most 5,000 min | 3,576 min |
+| Gram jobs, runner time | about 900 min | 396 min |
+| wall | 11 to 18 h | 12.52 h |
+| worst job | 227 min | 188.7 min, 46 % under the cap |
+| worst replay block | 6,500 s | 6,603 s |
+| worst contended block | 1,788 s | 1,803 s |
+| peak RSS per shard process | 1.44 GiB | 1.48 GiB |
+
+The headroom rule held. Two unit prices were slightly low (replay and
+contended blocks, by 1.6 % and 0.8 %), and the job price absorbed them.
+The CPU of the Gram jobs and of the 22 table builds was not extracted. Cost:
+0 USD, on GitHub-hosted runners of a public repository.
+
+**Files.** `rows_40531548491.json` (sha256 ac31b244...) and
+`centres_40531548491.json` (sha256 5ddaee82...). The run's `gram.json` is not
+committed (20 MB, sha256
+8eb43f0c0e061e5b1a5ca65ddedab05cd74dd37eb6dd426a4e41c2aef9f0ea3d). **It and the
+shard checkpoints expire on GitHub on 2027-01-25**; the rows and centres
+kept here are enough to recompute every count, but not ε_q.

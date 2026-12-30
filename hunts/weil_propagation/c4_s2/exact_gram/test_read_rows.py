@@ -157,3 +157,67 @@ def test_n8_counts_recomputed_from_the_centres():
 @pytest.mark.parametrize("kk", [k for k in PINNED if not k.endswith("|8")])
 def test_n16_n32_counts_recomputed_from_the_centres(kk):
     assert _recount(kk) == PINNED[kk]
+
+# The rerun 40531548491 at the corrected Gauss bound (RUNS.md s12.2, RESULTS 2026-12-30): the result of record
+RERUN_ROWS = os.path.join(HERE, "rows_40531548491.json")
+RERUN_CENTRES = os.path.join(HERE, "centres_40531548491.json")
+
+
+def _load(path):
+    import json
+
+    return json.load(open(path))
+
+
+def test_the_rerun_files_by_digest():
+    assert _sha(RERUN_ROWS) == "ac31b244bea92456944359b9cda6831a7e7396f16ac59091a3c7114f6015987a"
+    assert _sha(RERUN_CENTRES) == "5ddaee823ad9b7ffcb3863d7b14fc6d1cc7e4bd9719f2ac021898ee7eff8a02a"
+    assert len(_load(RERUN_ROWS)["checkpoints_sha256"]) == 85  # 338 blocks in shards of 4; 85 to 87 hold none
+
+
+def test_the_rerun_reads_d1_with_the_same_counts():
+    r = _load(RERUN_ROWS)
+    assert r["is_bound"] is True and set(r["cells"]) == set(PINNED)
+    for c, (v, times) in {"2.2": (9.22e-4, 12.8), "2.5": (7.83e-4, 15.1), "2.9": (6.66e-4, 17.7)}.items():
+        row = r["rows"][c]
+        assert row["row"] == "D1" and "%.2e" % row["eps_q_max"] == "%.2e" % v
+        assert round(1.18e-2 / row["eps_q_max"], 1) == times
+        q = max(fmpq(*r["cells"][f"{c}|{N}"]["eps"]) for N in (8, 16, 32))
+        assert RR.row(q, True, True) == "D1" and RR.row(q + RR.SCALE, True, True) == "D2"  # planted
+    for kk, want in PINNED.items():
+        C = r["cells"][kk]["C"]
+        assert (C["full"], C["H"], C["V4"]) == want and C["V4_by"] == "balls"
+    assert [r["cells"][f"{c}|32"]["C"]["centre_full"] for c in ("2.9", "2.5", "2.2")] == [25, 25, 27]
+    assert "%.2e" % r["cells"]["2.9|32"]["e1_aposteriori"] == "6.62e-04"
+    sc = r["stored_comparison"]
+    assert ("%.2e" % sc["norm2"], "%.2e" % sc["band_plus_eps_q"], sc["exceeds"]) == ("5.15e-03", "8.87e-03", False)
+
+
+def test_the_two_runs_agree_on_the_centres():
+    a, b = _load(RUN_CENTRES), _load(RERUN_CENTRES)
+    q = lambda me: fmpq(me[0]) * fmpq(2) ** me[1]  # noqa: E731
+    d = max(abs(q(x) - q(y)) for kk in PINNED for ra, rb in zip(a[kk], b[kk], strict=True)
+            for x, y in zip(ra, rb, strict=True))
+    assert 0 < d < fmpq(125, 10 ** 16)  # 1.2e-14: two different quadratures, not one file copied
+
+
+def _recount_rerun(kk, shift=None):
+    D = RR.centres_from({kk: _load(RERUN_CENTRES)[kk]})[kk]
+    c, N = kk.split("|")
+    R, _, _ = RR.r_centre(D, c, int(N))
+    if shift is not None:
+        R = [[R[i][j] + (shift if i == j else 0) for j in range(len(R))] for i in range(len(R))]
+    C = RR.counts(R, fmpq(*_load(RERUN_ROWS)["cells"][kk]["eps"]), int(N), c)
+    return C["full"], C["H"], C["V4"]
+
+
+def test_rerun_n8_counts_recomputed_from_the_centres():
+    for c in ("2.2", "2.5", "2.9"):
+        assert _recount_rerun(f"{c}|8") == PINNED[f"{c}|8"]
+    assert _recount_rerun("2.9|8", fmpq(-1, 100))[0] == 6  # planted: a shift of the scale's size is seen
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("kk", [k for k in PINNED if not k.endswith("|8")])
+def test_rerun_n16_n32_counts_recomputed_from_the_centres(kk):
+    assert _recount_rerun(kk) == PINNED[kk]
