@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "name": "exact double",
+      "d": "0",
+      "radius": "1/100000000",
+      "transition_radius": "0",
+      "exact_winding": 1,
+      "permutation": [
+        1,
+        0
+      ],
+      "rouche_margin": "1/25000000",
+      "min_sheet_gap": 0.0003999999960000001,
+      "max_step_over_min_gap": 0.0007671437474003268,
+      "max_equation_residual": 7.771561172449631e-16
+    },
+    {
+      "name": "tiny split below",
+      "d": "2000/999999",
+      "radius": "1/4000000",
+      "transition_radius": "1/1000000",
+      "exact_winding": 0,
+      "permutation": [
+        0,
+        1
+      ],
+      "rouche_margin": "342857142857/114285485714400000",
+      "min_sheet_gap": 0.0034641059452688873,
+      "max_step_over_min_gap": 0.00025566335223759775,
+      "max_equation_residual": 8.881803862939959e-16
+    },
+    {
+      "name": "tiny split above",
+      "d": "2000/999999",
+      "radius": "1/250000",
+      "transition_radius": "1/1000000",
+      "exact_winding": 1,
+      "permutation": [
+        1,
+        0
+      ],
+      "rouche_margin": "83333333333/6944430555562500",
+      "min_sheet_gap": 0.00692823787142316,
+      "max_step_over_min_gap": 0.001026202177719301,
+      "max_equation_residual": 8.881835184013406e-16
+    },
+    {
+      "name": "tinier split below",
+      "d": "2000000/999999999999",
+      "radius": "1/4000000000000",
+      "transition_radius": "1/1000000000000",
+      "exact_winding": 0,
+      "permutation": [
+        0,
+        1
+      ],
+      "rouche_margin": "48979591836734693877551/16326530612212244897959200000000000",
+      "min_sheet_gap": 3.4641016151420856e-06,
+      "max_step_over_min_gap": 0.00025566323497353596,
+      "max_equation_residual": 6.661338147762551e-16
+    },
+    {
+      "name": "tinier split above",
+      "d": "2000000/999999999999",
+      "radius": "1/250000000000",
+      "transition_radius": "1/1000000000000",
+      "exact_winding": 1,
+      "permutation": [
+        1,
+        0
+      ],
+      "rouche_margin": "83333333333333333333333/6944444444430555555555562500000000",
+      "min_sheet_gap": 6.928203230338603e-06,
+      "max_step_over_min_gap": 0.001022657000100334,
+      "max_equation_residual": 6.661338147760602e-16
+    },
+    {
+      "name": "same fixed radius double",
+      "d": "0",
+      "radius": "1/10000",
+      "transition_radius": "0",
+      "exact_winding": 1,
+      "permutation": [
+        1,
+        0
+      ],
+      "rouche_margin": "1/2500",
+      "min_sheet_gap": 0.039996000399960006,
+      "max_step_over_min_gap": 0.0007826415759275223,
+      "max_equation_residual": 8.881996844238075e-16
+    },
+    {
+      "name": "same fixed radius tiny split",
+      "d": "2000/999999",
+      "radius": "1/10000",
+      "transition_radius": "1/1000000",
+      "exact_winding": 1,
+      "permutation": [
+        1,
+        0
+      ],
+      "rouche_margin": "101010101/255075502500",
+      "min_sheet_gap": 0.03980351763357559,
+      "max_step_over_min_gap": 0.0007903097067516791,
+      "max_equation_residual": 8.881787156497895e-16
+    },
+    {
+      "name": "changed separation control",
+      "d": "20/99",
+      "radius": "1/10000",
+      "transition_radius": "1/100",
+      "exact_winding": 0,
+      "permutation": [
+        0,
+        1
+      ],
+      "rouche_margin": "98999899/2450250000",
+      "min_sheet_gap": 0.40205513060913245,
+      "max_step_over_min_gap": 7.747338318955408e-06,
+      "max_equation_residual": 9.040127065045565e-16
+    }
+  ],
+  "rejected_controls": [
+    {
+      "name": "critical endpoint",
+      "reason": "loop hits critical value or degree loss"
+    },
+    {
+      "name": "degree loss at infinity",
+      "reason": "loop hits critical value or degree loss"
+    },
+    {
+      "name": "wrong permutation lesion",
+      "reason": "wrong exact winding"
+    }
+  ],
+  "status": "PASS: 8 continuation cases, 3 rejected controls; floating replay plus exact rational Rouche guards"
+}

@@ -1,0 +1,14 @@
+{
+  "final_replay_exit": 0,
+  "stdout_byte_equal_ignoring_terminal_newline": true,
+  "one_core": 0,
+  "address_space_bytes": 629145600,
+  "adaptive_nodes": 2136,
+  "changed_controls_rejected": 1,
+  "development_failures": {
+    "argument_range_guard": 1,
+    "timeout_120_seconds": 1
+  },
+  "evidence": "own exact interval arithmetic execution; analytic population argument not independently reviewed",
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json."
+}

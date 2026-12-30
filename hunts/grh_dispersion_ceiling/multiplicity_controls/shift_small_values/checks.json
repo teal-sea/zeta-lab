@@ -1,0 +1,93 @@
+{
+  "evidence": "finite floating scouts plus exact rational exponent checks; not interval or zeta verification",
+  "controls": {
+    "isolated_doubles": {
+      "labels": 4,
+      "bad_labels": 4,
+      "active_grid_points": 81,
+      "minimum_detector_ratio": 2.347009209365698
+    },
+    "overlapping_dense_block": {
+      "labels": 7,
+      "bad_labels": 6,
+      "active_grid_points": 73,
+      "minimum_detector_ratio": 358379.46463479736
+    },
+    "separated_simple": {
+      "labels": 5,
+      "bad_labels": 0,
+      "active_grid_points": 0,
+      "minimum_detector_ratio": null
+    }
+  },
+  "exponents": {
+    "p": "3/4",
+    "holder_r": "5/4",
+    "holder_s": "5",
+    "negative_k": "15/32",
+    "log_loss_D": "225/256",
+    "scale_gain": "1/2"
+  },
+  "changed_double_exponent": [
+    {
+      "h": 0.02,
+      "p": 0.375,
+      "double_window_integral": 0.8862672023101785,
+      "rescaled": 2.356715612821568
+    },
+    {
+      "h": 0.02,
+      "p": 0.5,
+      "double_window_integral": 2.492741382468528,
+      "rescaled": 2.492741382468528
+    },
+    {
+      "h": 0.02,
+      "p": 0.75,
+      "double_window_integral": 19.760272103001576,
+      "rescaled": 2.7945244804247547
+    },
+    {
+      "h": 0.01,
+      "p": 0.375,
+      "double_window_integral": 0.7452859465189688,
+      "rescaled": 2.3568010991143806
+    },
+    {
+      "h": 0.01,
+      "p": 0.5,
+      "double_window_integral": 2.492861085445693,
+      "rescaled": 2.492861085445693
+    },
+    {
+      "h": 0.01,
+      "p": 0.75,
+      "double_window_integral": 27.94724100488425,
+      "rescaled": 2.794724100488425
+    },
+    {
+      "h": 0.005,
+      "p": 0.375,
+      "double_window_integral": 0.6267139605571879,
+      "rescaled": 2.3568224585517847
+    },
+    {
+      "h": 0.005,
+      "p": 0.5,
+      "double_window_integral": 2.492890994167257,
+      "rescaled": 2.492890994167257
+    },
+    {
+      "h": 0.005,
+      "p": 0.75,
+      "double_window_integral": 39.52407263102816,
+      "rescaled": 2.794773977750964
+    }
+  ],
+  "adverse_capped_pointwise": {
+    "active_labels": 6,
+    "false_rhs": 1.9999999999999998,
+    "rejected": true
+  },
+  "assertions": "passed"
+}

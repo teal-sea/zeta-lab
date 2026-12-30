@@ -1,0 +1,14 @@
+{
+  "address_space_MiB": 600,
+  "checks": "exact rational convolution, joint moment table, self-only completion, derivative-square exclusion, changed case, two expected lesion rejections",
+  "cpu_limit": 1,
+  "exit_code": 0,
+  "independent_review": false,
+  "source_code_executed": false,
+  "wall_seconds": 0.7522118149936432,
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json.",
+  "original_source_sha256": {
+    "xu-2611.34546v3.tgz": "e8be39aea5de9a9fd7bb31efd5e5904a3e041b1786d94d5568b4af63b2cb34e4",
+    "xu-2611.34546v3.txt": "3b11b8e0d06d713bc9d977bbdaace7ce08e8eaa46c7db52466db84ee5fc95c3a"
+  }
+}

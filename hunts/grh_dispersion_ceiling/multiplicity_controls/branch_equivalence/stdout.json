@@ -1,0 +1,53 @@
+{
+  "arithmetic": "stdlib Fraction, exact",
+  "changed_adverse_controls_rejected": [
+    "segment_constant_changed_to_1_over_64",
+    "fixed_scale_equality_t=1/100",
+    "fixed_scale_equality_t=1/11",
+    "fixed_scale_equality_t=1/3",
+    "fixed_scale_equality_t=3/5",
+    "count_distinct_critical_values_for_triple_site",
+    "drop_tie_mass_for_triple_site",
+    "omit_bad_seed_payment_crowded_cell",
+    "replace_occupancy_by_one_per_bad_cell"
+  ],
+  "counts": {
+    "cell_occupancy_and_tail_cases": 100,
+    "retained_link_masks_with_repeats": 1372,
+    "two_site_exact_fixtures": 4,
+    "whole_segment_rational_samples": 505
+  },
+  "reverse_loss_coefficient": "1005/4",
+  "scope": "finite mechanisms only; not asymptotic verification",
+  "status": "PASS",
+  "two_site_records": [
+    {
+      "critical_height": "10001/9999",
+      "critical_modulus": "1/10000",
+      "gap": "400/9999",
+      "peak": "10000/99990001",
+      "t": "1/100"
+    },
+    {
+      "critical_height": "61/60",
+      "critical_modulus": "1/121",
+      "gap": "11/30",
+      "peak": "121/14521",
+      "t": "1/11"
+    },
+    {
+      "critical_height": "5/4",
+      "critical_modulus": "1/9",
+      "gap": "3/2",
+      "peak": "9/73",
+      "t": "1/3"
+    },
+    {
+      "critical_height": "17/8",
+      "critical_modulus": "9/25",
+      "gap": "15/4",
+      "peak": "225/481",
+      "t": "3/5"
+    }
+  ]
+}

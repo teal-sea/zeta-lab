@@ -1,0 +1,8 @@
+{
+  "child_exit_code": 0,
+  "elapsed_seconds": 0.6602344169950811,
+  "max_rss_kib": 18700,
+  "stderr": "",
+  "stdout_json_valid": true,
+  "record": "Original execution record; source hashes refer to original bytes, not the public replay."
+}

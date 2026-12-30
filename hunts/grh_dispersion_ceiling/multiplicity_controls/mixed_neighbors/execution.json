@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "seconds": 0.5759485620073974,
+  "maxrss_KiB": 17076,
+  "cores": 1,
+  "address_space_MiB": 630,
+  "successful_math_executions": 2,
+  "same_stdout_replay": true,
+  "changed_floor_rejected": true,
+  "internal_changed_controls_rejected": 3,
+  "prior_launcher_failures": 1,
+  "prior_checker_failures": 1,
+  "prior_failures": [
+    "/usr/bin/time absent, exit 127 before math execution",
+    "new zero-t density fixture used integer division to float; assertion failed; repaired by Q(0), no theorem change"
+  ],
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json.",
+  "original_checker_sha256": "4e22124bf75226bda2b8c7dcdc0eeaab9fc5f1d6443b912f4000f968d17cf810"
+}

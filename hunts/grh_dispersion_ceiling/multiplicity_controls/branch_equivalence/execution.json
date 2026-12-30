@@ -1,0 +1,13 @@
+{
+  "address_space_limit_bytes": 629145600,
+  "affinity": [
+    0
+  ],
+  "elapsed_seconds": 0.23341095900104847,
+  "exit_code": 0,
+  "max_rss_kib": 12128,
+  "replay_equal": true,
+  "replay_exit_code": 0,
+  "stderr": "",
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json."
+}

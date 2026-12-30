@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "replay_exit": 0,
+  "replay_identical": true,
+  "seconds_two_runs": 5.486689501005458,
+  "maxrss_KiB": 17060,
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_MiB": 630,
+  "development": "One initial incidence-only run and two center-dual runs passed; final five-control version replayed twice; no unexpected failures",
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json.",
+  "original_sha256": {
+    "check_price.py": "7fa95773683a59b6cc63b30dc84ee40a0947dfb2bd145d6d1f9bbdbb0c067a7d",
+    "README.md": "9aa57beb6e0940db31cb82ecb1d39f6498e2c842f40fd38808bc5108578aa19f",
+    "stdout.json": "7775aad6a41f01af2059298b52ca87b87e1504017c65a8f6b4ce1b9b3e3da528"
+  }
+}

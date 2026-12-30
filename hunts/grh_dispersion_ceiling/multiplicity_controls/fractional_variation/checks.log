@@ -1,0 +1,28 @@
+averaged_cutoff=0.1 J= 7.120364583394 averaged_lower= -0.560182291697
+baseline_repetition_and_tiny_gap h= 2/5 p= 1/20 degree= 16
+  N= 6 D= 5 S= 4 V_p= 3.8586174170395808 edge= 0.9704900673140297
+  internal_peak_sum= 2.8881273497255511 midpoint_lower= 2.8790283940369074
+  repeated_fraction= 1/3 variation_upper= 0.7236308385487965
+  uniform_1000_panels_half_TV= 3.8422488033801757
+  averaged_cutoff=0.1 J= 8.514823242163 averaged_lower= 2.999914851768
+changed_width_power_multiplicity_edges h= 3/7 p= 1/1000000 degree= 18
+  N= 7 D= 5 S= 4 V_p= 4.9998111910832171 edge= 0.9999990220805887
+  internal_peak_sum= 3.9998121690026284 midpoint_lower= 3.9998119953157928
+  repeated_fraction= 3/7 variation_upper= 0.5714827962389126
+  uniform_1000_panels_half_TV= 0.0000410542702864
+  changed tiny gap=1e-40, weighted peak= 0.9998157262323185
+  averaged_cutoff=0.1 J= 0.576261296808 averaged_lower= -3.841741978717
+zero_internal_sites_edge_only h= 1/3 p= 2/3 degree= 16
+  N= 0 D= 0 S= 0 V_p= 0.3455480718327772 edge= 0.3455480718327772
+  internal_peak_sum= 0.0000000000000000 midpoint_lower= 0.0000000000000000
+  repeated_fraction= NA variation_upper= NA
+  uniform_1000_panels_half_TV= 0.3455480118922152
+  averaged_cutoff=0.1 J= 7.220728734047 averaged_lower= -23.069095780156
+endpoint_roots_excluded h= 1/2 p= 1/3 degree= 16
+  N= 4 D= 3 S= 2 V_p= 1.9900732588305062 edge= 1.3628011581452340
+  internal_peak_sum= 0.6272721006852721 midpoint_lower= 0.6003203417595765
+  repeated_fraction= 1/2 variation_upper= 1.0000000000000000
+  uniform_1000_panels_half_TV= 1.8823215378705655
+PASS: exact rational derivative identities and sign; Decimal peak, exponent, midpoint and edge checks.
+Limits: finite products only; Decimal arithmetic has no outward rounding; no actual zeta integral or uniform spacing bound was computed.
+exit_code=0

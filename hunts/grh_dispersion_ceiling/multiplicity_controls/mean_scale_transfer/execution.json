@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "stdout_matches_saved": true,
+  "elapsed_seconds": 0.5875781890063081,
+  "user_seconds": 0.5710649999999999,
+  "system_seconds": 0.008686,
+  "max_rss_KiB": 17892,
+  "address_space_cap_MiB": 600,
+  "affinity_cores": 1,
+  "resource_probe_issue": "Initial /usr/bin/time probe unavailable (FileNotFoundError); replaced by stdlib resource.getrusage with enforced caps.",
+  "evidence_grade": "Ordinary analytic argument conditional on RH and named source inputs; finite diagnostics only; no independent analytic review.",
+  "record": "Original execution metrics and original digests; public bytes and fresh runs are identified separately by PUBLIC_SHA256SUMS and PUBLIC_REPLAY.json."
+}

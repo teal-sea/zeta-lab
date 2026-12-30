@@ -1,0 +1,49 @@
+{
+  "witnesses": [
+    {
+      "h": "4/25",
+      "t": "7/2000",
+      "p": "1/4",
+      "mu": "317055/8192",
+      "variance": "26629374775/58720256",
+      "margin": "64562116575/1879048192",
+      "positive": true,
+      "A_display": 2.690209546303805,
+      "naive_2_over_p": 8.0,
+      "outside_incidence_floor_display": 0.006363796691656575,
+      "verified_incidence_floor": "63/10000"
+    },
+    {
+      "h": "4/25",
+      "t": "7/2000",
+      "p": "170717/625000",
+      "mu": "317055/8192",
+      "variance": "26629374775/58720256",
+      "margin": "298876929679/3758096384",
+      "positive": true,
+      "A_display": 2.690209546303805,
+      "naive_2_over_p": 7.322059314538095,
+      "outside_incidence_floor_display": 0.015160405298633694,
+      "verified_incidence_floor": "3/200"
+    }
+  ],
+  "scaling": {
+    "m0": "7/10",
+    "j0": "-1/2",
+    "q0": "591/1400"
+  },
+  "changed_control": {
+    "h": "4/25",
+    "t": "1/100",
+    "p": "1/4",
+    "mu": "-675955/2048",
+    "variance": "8703793775/3670016",
+    "margin": "2989515083575/117440512",
+    "positive": false,
+    "A_display": 1.5915494309189535,
+    "naive_2_over_p": 8.0,
+    "outside_incidence_floor_display": -4.144053478442616
+  },
+  "lesions_rejected": 1,
+  "segregated_control": "outside dyad need not mean singleton"
+}
