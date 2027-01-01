@@ -1,0 +1,156 @@
+{
+  "date_utc": "2027-01-01",
+  "scope": "hunts/grh_dispersion_ceiling/signed_derivative",
+  "python_version": "Python 3.13.5",
+  "numpy_version": "2.2.4",
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "small-divisors/check.py",
+      "cwd": ".",
+      "command": [
+        "python3",
+        "-IB",
+        "hunts/grh_dispersion_ceiling/signed_derivative/derivative-gain/small-divisors/check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.753,
+      "stdout_sha256": "aaf2a0497e5347530d051851a78e8002c26677a1893713d0f430e0fc92ce9b53",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "attached/check.py",
+      "cwd": ".",
+      "command": [
+        "python3",
+        "-IB",
+        "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/attached/check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.08,
+      "stdout_sha256": "7bd7de6c487991a3c313061a1693f347676447f0501f0046a9a20b460c663ae5",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": null
+    },
+    {
+      "check": "transition/check.py",
+      "cwd": ".",
+      "command": [
+        "python3",
+        "-IB",
+        "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/transition/check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.966,
+      "stdout_sha256": "9b04b9bc13c924fc93e5449abb258fc365a5a240122cb789c88741605036b1bf",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "regroup/check.py",
+      "cwd": ".",
+      "command": [
+        "python3",
+        "-IB",
+        "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/regroup/check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.034,
+      "stdout_sha256": "61e85ae20b376a4421379d954016b9be53864d3430ee413a6945a2c5cbd5ed9d",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "power-range/check.py",
+      "cwd": ".",
+      "command": [
+        "python3",
+        "-IB",
+        "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/power-range/check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.217,
+      "stdout_sha256": "e7b53a724deb86d7df709c5c73efdc6cfbd63fe2571da9437b7133837ec065da",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "full-coefficients/check.py",
+      "cwd": ".",
+      "command": [
+        "python3",
+        "-IB",
+        "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/full-coefficients/check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.801,
+      "stdout_sha256": "f4a4bc13696ca073344b309d5fcb37222c5784d890358e9d74b27db1e4e759fa",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "derivative-gain/finite/check.py",
+      "cwd": "hunts/grh_dispersion_ceiling/signed_derivative/derivative-gain/finite",
+      "command": [
+        "python3",
+        "-B",
+        "check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.233,
+      "stdout_sha256": "b783f0e8fe7820146321125c23c64fb4206a132216c411f025541b62dd926446",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "derivative-gain/finite/verify_capture.py",
+      "cwd": "hunts/grh_dispersion_ceiling/signed_derivative/derivative-gain/finite",
+      "command": [
+        "python3",
+        "-B",
+        "verify_capture.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.074,
+      "stdout_sha256": "e6b5366e9c95f1ecefed33eda680503c2d5fb5f0eb5859e80a92d1cd6aedca15",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "signed-prime-pairs/finite/check_pairs.py",
+      "cwd": "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/finite",
+      "command": [
+        "python3",
+        "-B",
+        "check_pairs.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.247,
+      "stdout_sha256": "3e184b7d8fee516df32a7505fa09ee455b85fe80c546f92f7d9e9f5791feb73a",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    },
+    {
+      "check": "signed-prime-pairs/finite/verify_capture.py",
+      "cwd": "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/finite",
+      "command": [
+        "python3",
+        "-B",
+        "verify_capture.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.238,
+      "stdout_sha256": "b1d40204f329323ed70b4be81b14a698acbdc020b68e72701de1d4a81e353080",
+      "stderr_bytes": 0,
+      "matches_captured_stdout": true
+    }
+  ],
+  "adverse_outside_range_check": {
+    "check": "signed-prime-pairs/attached/check.py --require-inside",
+    "expected_nonzero_exit": true,
+    "actual_exit_code": 1,
+    "expected_error_seen": true
+  },
+  "replay_note": "All ten checks were run from a clean export of the committed tree with the flags shown, PYTHONPATH unset, one core, a 1 GiB address-space limit and a 100 s timeout. Where a captured stdout file exists the fresh stdout matched it byte for byte."
+}

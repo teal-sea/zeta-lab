@@ -1,0 +1,6 @@
+started_utc=2026-12-30T20:36:03Z
+affinity_available=pid 3596413's current affinity list: 0-15
+thread_limit=1
+command=taskset -c 0 timeout -k 2s 97s prlimit --as=891289600:891289600 --cpu=97:98 -- /usr/bin/python3 -B -u center.py 256
+exit_status=0
+finished_utc=2026-12-30T20:36:04Z

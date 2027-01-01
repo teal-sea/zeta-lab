@@ -1,0 +1,5 @@
+HB: 1152 exact coefficients; wrong sign and above-range controls detected
+Masks: 6859 triples; individual omitted-mask mismatches [864, 864, 864]; wrong coefficient conjugation detected
+Endpoints: 21 half-integer window controls, both product ties and empty window; r-dividing power retained
+Grouping: 29970 grid partitions in order and 2 exact threshold/stress cases
+Ledger: Type I 91/100; prime powers exponent 1 with L^7 total; sieve L^207; adverse term grows as T^(4 delta)

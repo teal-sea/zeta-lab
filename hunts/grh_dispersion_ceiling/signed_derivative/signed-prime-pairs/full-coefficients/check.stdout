@@ -1,0 +1,8 @@
+HB and signed convolution: 128 integers (includes prime powers and nonzero four-factor terms)
+CRT: even nonreal induced mode, cosine parity and Gauss multiplier (exact mod Phi_21)
+Coprimality: 1568 masked triples, two Mobius factors and shifted phase at every triple
+Long smooth variable: 15 unit-multiplier interval controls with exact center mass
+Sharp endpoints: 47988 exact reversals, integer q half-shifts, both ties exercised
+Exponent and sieve budgets: 900 exact shifts, 2445 partition fixtures, endpoint saturation
+Offset: nonzero finite band reindexed exactly; 635 totient and restricted Mobius identities
+PASS: finite exact controls only

@@ -1,0 +1,29 @@
+$ python3 -I -B check.py
+exit=0
+[stdout]
+PASS ratio grouping, p|r deletion, both signs, principal cancellation and primitive-mask Parseval (d=15)
+PASS induced character on a modulus with gcd(f,k)>1 (d=75, f=5, k=15)
+PASS decisive lesions: subtraction sign, one-sign replacement, reversed character orientation, omitted k mask
+PASS real/integer endpoint conventions, thin-strip counting, coefficient scaling, taper and log phases
+PASS exact power bounds, target normalization, conductor expansion and high/low log budgets
+PASS outside-range control: exponent D²/N=-9/50; D²/(PY)=1/50 (no saving from this bound)
+PASS finite controls complete; no analytic theorem proved by this program
+[stderr]
+$ python3 -I -B check.py --require-inside
+exit=1
+[stdout]
+PASS ratio grouping, p|r deletion, both signs, principal cancellation and primitive-mask Parseval (d=15)
+PASS induced character on a modulus with gcd(f,k)>1 (d=75, f=5, k=15)
+PASS decisive lesions: subtraction sign, one-sign replacement, reversed character orientation, omitted k mask
+PASS real/integer endpoint conventions, thin-strip counting, coefficient scaling, taper and log phases
+PASS exact power bounds, target normalization, conductor expansion and high/low log budgets
+PASS outside-range control: exponent D²/N=-9/50; D²/(PY)=1/50 (no saving from this bound)
+[stderr]
+Traceback (most recent call last):
+  File "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/attached/check.py", line 197, in <module>
+    budget(sys.argv[1] if len(sys.argv) > 1 else '')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/attached/check.py", line 189, in budget
+    assert conductor <= 0, 'outside-range lesion rejected by high-conductor exponent'
+           ^^^^^^^^^^^^^^
+AssertionError: outside-range lesion rejected by high-conductor exponent
