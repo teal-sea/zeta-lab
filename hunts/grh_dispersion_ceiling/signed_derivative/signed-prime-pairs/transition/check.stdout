@@ -1,0 +1,9 @@
+collision: 14665 eligible triples; 3824741 ordered same-frequency pairs
+adverse: legal d=5 maximum class 209; dropping (p,r)=1 gives 13 at j=0
+adverse: allowing p=d=67 reduces its frequency to denominator 1
+density: injective d=257,r=3; prime energy 13, all admissible integers 43, ratio 43/13
+spacing: 490 distinct reduced fractions, minimum circular gap 1/1560
+sharp endpoint: prime 1409 at lower (open); same-frequency membership 0/1
+sharp endpoint: prime 2801 at upper (closed); same-frequency membership 1/0
+losses: T*(L^(5/2) + L^2*B_* + L*B_*^2); B=L or either low-block half-log lesion reaches L^3
+PASS: finite structural controls; not an asymptotic test

@@ -1,0 +1,7 @@
+partition_grid_denominator=25 partitions=31603 endpoint_fixtures=2
+mixed_exponents=-23/50,-3/5,-3/50,-1/5
+prime_power_exponent=19/20 smooth_exponents=43/50,2/5
+heath_brown_order=6 cutoff=3 coefficients_checked=3645
+crt_induction=pass missing_multiplier_lesion=rejected centered_periods=50
+half_integer_cutoffs=pass moving_window_integer_ties=76
+PASS: exact finite illustrations (not verification of analytic bounds)

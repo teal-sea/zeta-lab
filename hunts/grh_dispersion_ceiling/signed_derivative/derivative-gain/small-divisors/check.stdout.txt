@@ -1,0 +1,3 @@
+partition: 510 fixtures, 29985 accepted pairs, 1268 integral lower cuts, 1710 integral upper cuts, 4404 terminal singleton rectangles
+unit expansion: 21778 (q,d,m) cases, 32854 exact transformed phase/sign terms
+loss ledger: final log exponents -B-7, -B-7, -B-5; both divisor tails save T^(-3/400)

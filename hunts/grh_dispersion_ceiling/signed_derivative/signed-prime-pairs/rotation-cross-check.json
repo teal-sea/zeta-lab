@@ -1,0 +1,101 @@
+{
+  "method": "Using saved complete unit rotations for each q in finite/t<T>.stdout, group outputs by the common residue mod gcd(q,h) for each pair of distinct conductors. Average the products of conditional means over units of this gcd and subtract the product of means. Coprime pairs have zero covariance by CRT. Add twice the off-diagonal covariance sum to the saved independent variance. The large-band control [covariance,q,h] demonstrates why the common-rotation identity is restricted to the full projection. All values binary64.",
+  "rows": [
+    {
+      "T": 512,
+      "noncoprime_pairs": 24,
+      "max_abs_full_covariance": 7.800016274766904e-34,
+      "max_abs_large_band_covariance_example": [
+        -0.07221116329593877,
+        26,
+        39
+      ],
+      "common_rms": 3.3086892934870473,
+      "independent_rms": 3.3086892934870473
+    },
+    {
+      "T": 1024,
+      "noncoprime_pairs": 30,
+      "max_abs_full_covariance": 9.163574675394244e-32,
+      "max_abs_large_band_covariance_example": [
+        -0.3882427599967498,
+        35,
+        42
+      ],
+      "common_rms": 12.341693381896038,
+      "independent_rms": 12.341693381896038
+    },
+    {
+      "T": 2048,
+      "noncoprime_pairs": 79,
+      "max_abs_full_covariance": 4.45563892633987e-31,
+      "max_abs_large_band_covariance_example": [
+        -0.9952725188509549,
+        58,
+        87
+      ],
+      "common_rms": 17.12766270121139,
+      "independent_rms": 17.12766270121139
+    },
+    {
+      "T": 3072,
+      "noncoprime_pairs": 172,
+      "max_abs_full_covariance": 5.125501435122056e-31,
+      "max_abs_large_band_covariance_example": [
+        2.828523574984188,
+        62,
+        93
+      ],
+      "common_rms": 21.09560960934919,
+      "independent_rms": 21.09560960934919
+    },
+    {
+      "T": 4096,
+      "noncoprime_pairs": 219,
+      "max_abs_full_covariance": 3.798511629315304e-30,
+      "max_abs_large_band_covariance_example": [
+        2.518370144420722,
+        74,
+        111
+      ],
+      "common_rms": 30.86168600959908,
+      "independent_rms": 30.86168600959908
+    },
+    {
+      "T": 8192,
+      "noncoprime_pairs": 525,
+      "max_abs_full_covariance": 3.993245102293861e-29,
+      "max_abs_large_band_covariance_example": [
+        -4.6055156521243825,
+        130,
+        195
+      ],
+      "common_rms": 48.69662918988432,
+      "independent_rms": 48.69662918988432
+    },
+    {
+      "T": 12288,
+      "noncoprime_pairs": 753,
+      "max_abs_full_covariance": 1.0626141796182748e-28,
+      "max_abs_large_band_covariance_example": [
+        -9.633075818506423,
+        154,
+        231
+      ],
+      "common_rms": 69.10275226009934,
+      "independent_rms": 69.10275226009934
+    },
+    {
+      "T": 16384,
+      "noncoprime_pairs": 1195,
+      "max_abs_full_covariance": 1.0511594045518546e-28,
+      "max_abs_large_band_covariance_example": [
+        -9.477573477315717,
+        170,
+        255
+      ],
+      "common_rms": 78.70236468515229,
+      "independent_rms": 78.70236468515229
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+gauss {'q': 1, 'primitive': 1, 'max_error': 0.0}
+gauss {'q': 2, 'primitive': 0, 'max_error': np.float64(1.2246467991473532e-16)}
+gauss {'q': 3, 'primitive': 1, 'max_error': np.float64(2.1013291412030175e-15)}
+gauss {'q': 5, 'primitive': 3, 'max_error': np.float64(4.0943002132167226e-15)}
+gauss {'q': 6, 'primitive': 0, 'max_error': np.float64(9.930136612989092e-16)}
+gauss {'q': 7, 'primitive': 5, 'max_error': np.float64(1.751761662244535e-14)}
+gauss {'q': 10, 'primitive': 0, 'max_error': np.float64(6.280369834735101e-16)}
+gauss {'q': 15, 'primitive': 3, 'max_error': np.float64(9.607118501968132e-15)}
+gauss {'q': 21, 'primitive': 5, 'max_error': np.float64(2.6826076134758657e-14)}
+gauss {'q': 30, 'primitive': 0, 'max_error': np.float64(7.160723346098895e-15)}
+gauss {'q': 35, 'primitive': 15, 'max_error': np.float64(2.7318959079941075e-13)}
+PASS exact pi bracket and integer endpoints
+tiny 20 direct -0.0009830447802786357 production -0.0009830447802788855 controls {'changed_sign': 0.013553252916838725, 'no_proper': -0.41655456665298063, 'no_unit_indicator': 0.9190760782476537, 'wrong_gauss': -0.0009830447802788578}
+tiny 32 direct -0.8022264816556716 production -0.8022264816556738 controls {'changed_sign': -0.4004642501365297, 'no_proper': -4.836973186276641, 'no_unit_indicator': -5.634206834888447, 'wrong_gauss': -0.6477015929630646}
+tiny 64 direct 0.6749450995304832 production 0.6749450995304727 controls {'changed_sign': 1.330484727281337, 'no_proper': -13.867941702860492, 'no_unit_indicator': 5.937583882155142, 'wrong_gauss': -1.088557808667391}
+PASS {'absolute_tolerance': 2e-10, 'relative_tolerance': 2e-12, 'max_errors': {'gauss': np.float64(2.7318959079941075e-13), 'coefficients': np.float64(2.842170943040401e-14), 'height': 3.730349362740526e-14}, 'worst_wrong_convention': (51.4490843661298, (35, 17, -23.002440682123826, 28.446643684005977)), 'gauss_residues': 135, 'nonunits': 63, 'coefficient_values': 726, 'conductor_windows': 8, 'mutation_gaps': {'changed_sign': 0.6555396277508643, 'no_proper': 14.542886802390964, 'no_unit_indicator': 5.262638782624669, 'wrong_gauss': 1.7635029081978637}}

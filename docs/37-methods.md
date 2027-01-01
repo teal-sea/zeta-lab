@@ -52,7 +52,7 @@ stays out of this file. No em dashes.
 - **Weil positivity, Gram forms and kernels** (57). Weil-form truncations, window
   optima, incidence laws, cell-table and interval certificates for kernel inequalities,
   and the ceilings on what out-of-band positivity can buy.
-- **Higher xi derivatives and moments** (15). Exact resolvent identities for xi
+- **Higher xi derivatives and moments** (17). Exact resolvent identities for xi
   derivatives, resummed Lambda-convolutions, mean-value inputs and the moment
   obstructions to counting simple zeros.
 - **Heat flow and de Bruijn-Newman constants** (14). Backward heat flow of xi-type
@@ -3147,6 +3147,10 @@ inputs and the moment obstructions to counting simple zeros.
   index (`gauss_positivity`, reused in `jensen_wedge`)
 - lemma: Explicit complex-saddle remainder for the xi moment weight on a sector
   (`jensen_wedge`)
+- control: Subtract residue means before comparing divisor pieces of a primitive
+  projection (`grh_dispersion_ceiling`)
+- obstruction: Regrouping factors cannot move a two-polynomial large sieve past
+  D^4 = XY (`grh_dispersion_ceiling`)
 
 ### Exact distinct-cycle Möbius corrections with overlap statistics
 
@@ -3609,6 +3613,52 @@ Why it travels: Anything that needs log M_z, or log gamma(n), with an explicit e
 complex shift (explicit Turan-type or Jensen-type thresholds, effective forms of GORTTW
 section 3) gets one from one contraction and one Laplace bound, with derivatives by
 Cauchy, wherever R_min >= 10 (here from x_0 of about 7.9e5).
+
+### Subtract residue means before comparing divisor pieces of a primitive projection
+
+control | [signed derivative study](../hunts/grh_dispersion_ceiling/signed_derivative/OVERVIEW.md) | grade: exact identity with finite arithmetic checks; the signed tail is open
+
+For squarefree q > 1 the projection of an additive phase onto primitive characters
+splits over divisors: on units m it is the sum over d r = q of phi(d) e(-m rbar/d),
+with rbar the inverse of r modulo d. The average of the d-th piece over the units is
+mu(d), and these averages sum to zero. Splitting the projection into d = q and d < q
+therefore produces two large opposite offsets for any input coefficients, before any
+arithmetic is used. At height 4096 the two pieces of one derivative-moment sum were
+about -14,149 and +14,165. After subtracting the exact means they were +4.95 and
++11.59, with the same total. Read cancellation between divisor ranges only after this
+subtraction. The means cancel only on the complete divisor sum, so a truncated range
+keeps a real offset that has to be bounded separately.
+
+Evidence: hunts/grh_dispersion_ceiling/signed_derivative/derivative-gain/README.md,
+Centered-residual.md and centering/ (618 divisor means checked across seven heights)
+Prior art: unsearched. The divisor form of the primitive projection is classical.
+Reused in: the prime-pair experiment and the divisor-range estimates of the same study
+Why it travels: any split of a character projection by conductor or divisor carries
+these constant modes, and an apparent cancellation between the pieces can be the
+identity sum over d | q of mu(d) = 0 and nothing else.
+
+### Regrouping factors cannot move a two-polynomial large sieve past D^4 = XY
+
+obstruction | [signed derivative study](../hunts/grh_dispersion_ceiling/signed_derivative/OVERVIEW.md) | grade: ordinary written derivation with exact exponent checks, not reviewed outside the hunt
+
+Setting: characters of conductor f ~ F dividing d ~ D, a cofactor r ~ R = Y/D, and
+coefficients supported on products m = u v with U V ~ X. Conjugating one of the two
+character polynomials inside the absolute value lets the multiplicative large sieve act
+on one ordinary Dirichlet convolution, with normalized loss
+sqrt(1/F + F/(U R) + F/V + F^3/(V U R)). Keep all four terms: requiring F^2 <= V first
+gives up a power. At F ~ D the last term is D^4/(X Y), which does not depend on how the
+factors of m are divided between u and v. The estimate saves a power exactly for
+D < (X Y)^(1/4) and nothing beyond. With Y = T^(3/5) and X = Y T the edge is
+D = T^(11/20), and at D = Y the loss is T^(1/10). This limits the estimate. It is not a
+lower bound for the signed sum.
+
+Evidence: hunts/grh_dispersion_ceiling/signed_derivative/signed-prime-pairs/regroup/README.md,
+power-range/README.md and full-coefficients/README.md, with the exponent ledgers in their check.py
+Prior art: unsearched. The large sieve and the Heath-Brown identity are classical.
+Reused in: the prime-pair estimate and the full-coefficient estimate of the same study
+Why it travels: compute the mixed term before tuning a factor decomposition. If D^4
+exceeds X Y no decomposition helps, and the next gain has to come from cancellation
+between different characters or conductors.
 
 ## Heat flow and de Bruijn-Newman constants
 

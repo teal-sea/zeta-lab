@@ -39,6 +39,10 @@ The proposed unsmoothed constant term fails at every odd jump. The calculation i
 
 The [reader overview](multiplicity_controls/CONTACT_OVERVIEW.md) gives the conditional ordered-contact and prime-energy ceiling 0.288128519585, its hypotheses, exact every-refit scalar separation, executable checks and limits. It is not a new proportion of simple zeros or an upstream proof.
 
+## Signed derivative-moment top-conductor result (31 December 2026)
+
+The [reader overview](signed_derivative/OVERVIEW.md) records the unconditional working analytic reduction of the top-conductor ($q \asymp T^{3/5}$) signed derivative-moment sum through divisor cutoff $d \le T^{11/20 - \varepsilon}$ on the full uncut arithmetic coefficients, the exact $D^4/(XY)$ sieve barrier at exponent $11/20$, the global norm obstruction, the common-rotation orthogonality identity for the prime-pair sum only, and the eight-height finite prime-pair experiment (5,832,526 eligible pairs). The derivation was AI-assisted. It is not a novelty claim, not a new proportion of simple zeros, and not a proof extending Bui and Heath-Brown's moment theorem.
+
 ## The doors
 
 **Active constraints.** The first obstruction is the amount of phase information the linear averages contain. Their sharp abstract lower bound is $1/400$, so optimizing those same averages cannot reach $7/50$. The next constraint is cancellation in the signed difference between the prime weights near a product and the comparison series. Even solving that problem would leave the three long detector moments. The arithmetic transition estimate removes only one part of one moment.
@@ -48,3 +52,5 @@ The [reader overview](multiplicity_controls/CONTACT_OVERVIEW.md) gives the condi
 **Information class.** Changing the cutoff and taper rearranges the existing data. Controlling the signed difference needs new information about primes near products of two primes. The first useful test is to retain both signs of each shift and compare their sum with the smooth reference by product size. A bound on absolute values separately cannot supply that cancellation. A finite comparison can reject a proposed error estimate at a stated height, but cannot establish it in the limit.
 
 For the contact-price supplement, the [separate doors inventory](multiplicity_controls/CONTACT_OVERVIEW.md#the-doors) identifies the binding square/center-price intersection, its combining weights, frozen kernels and radii, and the extra arithmetic information still needed for a zero-density conclusion.
+
+For the signed derivative-moment supplement, the [separate doors inventory](signed_derivative/OVERVIEW.md#the-doors) identifies the binding $D^4/(XY)$ barrier at $d = T^{11/20}$, the frozen length and taper choices, and the archimedean-arithmetic information needed on the remaining narrow tail $d > T^{11/20 - \varepsilon}$, which forces $r < q/Z \le Y/Z = T^{1/20 + \varepsilon}$. The exact condition is $r < q/Z$; $r < Y/Z$ does not imply the tail.

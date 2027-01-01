@@ -1,0 +1,6 @@
+{"T":32,"actual":-0.048248893701507985,"b_over_q":-0.014324271404607004,"coefficient":-4.587118808217803,"delta":0.0445788698329991,"kind":"wrong_gauss_fixture","m":39,"p":3,"q":7,"s":13,"wrong":-0.0036700238685088843}
+{"T":32,"actual":-0.048248893701507985,"kind":"absolute_b_fixture","p":3,"positive_b_example":{"T":128,"actual":-0.08333106297583713,"p":7,"q":15,"s":47},"q":7,"s":13,"wrong":0.048248893701507985}
+{"T":512,"actual":0.0,"kind":"omitted_unit_fixture","m":2933,"p":7,"q":35,"s":419,"wrong":-0.07582397879344252}
+{"T":32,"actual_coefficient":-0.0,"kind":"standalone_cut_fixture","m":35,"p":5,"q":6,"s":7,"uncut_coefficient":-10.19632682719373}
+{"attempted_T":4097,"kind":"old_guard","message":"The bounded implementation accepts integer heights 7 through 4096."}
+{"kind":"pass","max_abs_error":5.773159728050814e-15,"tested_pairs":147,"tested_q":12,"tested_rotated_sums":352,"tiny_heights":[32,64,128]}
